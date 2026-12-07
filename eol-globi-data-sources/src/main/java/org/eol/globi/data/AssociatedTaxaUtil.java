@@ -45,6 +45,7 @@ public final class AssociatedTaxaUtil {
             "^[rR]esting on",
             "^[Vv]isiting",
             "^[Cc]aught after [Vv]isiting",
+            "^[gG]rowing with",
             "[Ff]eeding on")
             + ")([ ])(?<targetTaxonName>[^;:]+)$");
     public static final Pattern TREE_TRUNK_PATTERN_0 = Pattern.compile("(.*)(?<" + DatasetImporterForTSV.INTERACTION_TYPE_NAME + ">[Oo]n|[Oo]ver)\\s+(?<" + DatasetImporterForTSV.TARGET_BODY_PART_NAME + ">bark)\\s+(of)(?<" + TaxonUtil.TARGET_TAXON_NAME + ">.*)");
