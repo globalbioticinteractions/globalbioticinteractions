@@ -59,6 +59,16 @@ public class AssociatedTaxaUtilTest {
     }
 
     @Test
+    public void associatedTaxaGrowingOn() {
+        String associatedTaxa = "growing with Vaccinium uliginosum";
+        List<Map<String, String>> properties = parseAssociatedTaxa(associatedTaxa);
+
+        assertThat(properties.size(), is(1));
+        assertThat(properties.get(0).get(TaxonUtil.TARGET_TAXON_NAME), is("Vaccinium uliginosum"));
+        assertThat(properties.get(0).get(INTERACTION_TYPE_NAME), is("growing with"));
+    }
+
+    @Test
     public void associatedTaxaOnFlowerOf() {
         String associatedTaxa = "on flower of Donnellsmithia Hintonii";
         List<Map<String, String>> properties = parseAssociatedTaxa(associatedTaxa);

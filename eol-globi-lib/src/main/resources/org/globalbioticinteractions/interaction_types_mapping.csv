@@ -130,6 +130,7 @@ share roost with,,coRoostsWith,http://purl.obolibrary.org/obo/RO_0002801
 roost in,,hasRoost,http://purl.obolibrary.org/obo/RO_0008509
 share roosts,,coRoostsWith,http://purl.obolibrary.org/obo/RO_0002801
 (collected with),,coOccursWith,http://purl.obolibrary.org/obo/RO_0008506
+growing with,,coOccursWith,http://purl.obolibrary.org/obo/RO_0008506
 related to,,ecologicallyRelatedTo,http://purl.obolibrary.org/obo/RO_0002321
 serve as reservoir for,,reservoirHostOf,http://purl.obolibrary.org/obo/RO_0002802
 cause disease on,,pathogenOf,http://purl.obolibrary.org/obo/RO_0002556
