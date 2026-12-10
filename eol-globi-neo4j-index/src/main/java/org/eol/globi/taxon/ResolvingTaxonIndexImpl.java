@@ -27,7 +27,10 @@ import java.util.Map;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
-import static org.eol.globi.domain.PropertyAndValueDictionary.*;
+import static org.eol.globi.domain.PropertyAndValueDictionary.EXTERNAL_ID;
+import static org.eol.globi.domain.PropertyAndValueDictionary.EXTERNAL_IDS;
+import static org.eol.globi.domain.PropertyAndValueDictionary.NAME;
+import static org.eol.globi.domain.PropertyAndValueDictionary.NAME_IDS;
 
 public class ResolvingTaxonIndexImpl implements ResolvingTaxonIndex {
 
@@ -238,7 +241,10 @@ public class ResolvingTaxonIndexImpl implements ResolvingTaxonIndex {
     }
 
     private TaxonNode createNoMatch(Taxon taxon) {
-        return taxonNodeFor(TaxonUtil.copyNoMatchTaxon(taxon), NodeLabel.Taxon, NodeLabel.Taxon_Resolved);
+        return taxonNodeFor(
+                TaxonUtil.copyNoMatchTaxon(taxon),
+                NodeLabel.Taxon_Resolved
+        );
     }
 
 
