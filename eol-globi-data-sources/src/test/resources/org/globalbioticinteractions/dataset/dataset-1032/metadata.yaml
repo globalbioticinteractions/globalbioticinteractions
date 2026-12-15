@@ -1,0 +1,86 @@
+alias: TITAN
+attempt: 19
+citation: '<div class="csl-entry">Tavakilian, G., &amp; Chevillotte, H. (2025). <span
+  style="font-style: italic">Cerambycidae database</span> (Version 2024-11-30). https://doi.org/10.48580/d38m</div>'
+completeness: 99
+confidence: 5
+contact:
+  email: gerard.tavakilian@mnhn.fr
+  family: Tavakilian
+  given: Gerard
+  name: Tavakilian G.
+  orcid: 0000-0002-3310-1903
+  orcidAsUrl: https://orcid.org/0000-0002-3310-1903
+contributor:
+- address: Champaign, Illinois, United States of America
+  city: Champaign
+  country: US
+  department: Illinois Natural History Survey
+  email: gdower@illinois.edu
+  family: Ower
+  given: Geoff
+  name: Ower G.
+  note: COL Pipeline Developer
+  orcid: 0000-0002-9770-2345
+  orcidAsUrl: https://orcid.org/0000-0002-9770-2345
+  organisation: University of Illinois Urbana-Champaign
+  rorid: 047426m28
+  state: Illinois
+created: '2019-11-20T11:07:46.255777'
+createdBy: 103
+creator:
+- address: Paris, France
+  city: Paris
+  country: FR
+  email: gerard.tavakilian@mnhn.fr
+  family: Tavakilian
+  given: Gerard
+  name: Tavakilian G.
+  orcid: 0000-0002-3310-1903
+  orcidAsUrl: https://orcid.org/0000-0002-3310-1903
+  organisation: "Mus\xE9um national d'Histoire naturelle (MNHN)"
+  rorid: 03wkt5x30
+- address: Paris, France
+  city: Paris
+  country: FR
+  email: herve.chevillotte@ird.fr
+  family: Chevillotte
+  given: Herve
+  name: Chevillotte H.
+  organisation: "Institut de Recherche pour le D\xE9veloppement (IRD)"
+  rorid: 05q3vnk25
+description: "The database represents more than 99% of valid described species and\
+  \ subspecies of world\u2019s Cerambycidae. It contains over 39K species, 19K bibliographic\
+  \ references and 53K types. When it's possible, the authors included information\
+  \ on geographic distribution, host and visited plants, parasites, predators, mimics,\
+  \ and common names in different languages. All suggestions for enrichment and improvement\
+  \ of the content are welcome. This version of data has been crawled in CoLDP format\
+  \ from the original TITAN website by Geoff Ower, CoL Database Manager."
+doi: 10.48580/d38m
+geographicScope: Global
+imported: '2025-04-15T17:03:09.263823'
+issued: '2026-04-07'
+key: 1032
+label: Cerambycidae database (2024-11-30)
+lastImportAttempt: '2025-04-15T17:03:09.322068'
+lastImportState: finished
+license: cc by
+logo: https://github.com/Sp2000/colplus-repo/raw/master/logos/TITAN.png
+modified: '2026-02-10T15:26:18.030202'
+modifiedBy: 102
+origin: external
+private: false
+released: '2026-04-07'
+size: 104395
+taxonomicGroupScope:
+- eukaryotes
+- animals
+- arthropods
+- insects
+- coleoptera
+taxonomicScope: Longhorn beetles, timber beetles
+title: Cerambycidae database
+type: taxonomic
+url: http://titan.gbif.fr/
+version: '2026-04-07'
+versionDoi: 10.48580/d38m.v19
