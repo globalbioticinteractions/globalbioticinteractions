@@ -623,7 +623,7 @@ public class DatasetImporterForMetaTableTest {
         importer.importStudy();
 
         assertThat(warnings.size(), is(Matchers.greaterThan(0)));
-        assertThat(warnings.iterator().next(), is("found [18] column definitions, but only [6] values: assuming undefined values are empty."));
+        assertThat(warnings.iterator().next(), is("expected [18] column definitions, but found only [6] values: assuming undefined values are empty."));
         assertThat(links.size(), is(1));
 
         Map<String, String> sample1 = links.get(0);

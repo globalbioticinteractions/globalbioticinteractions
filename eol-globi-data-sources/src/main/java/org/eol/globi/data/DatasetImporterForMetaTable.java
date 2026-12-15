@@ -303,13 +303,16 @@ public class DatasetImporterForMetaTable extends DatasetImporterWithListener {
         try {
             while ((line = csvParse.getLine()) != null) {
                 Map<String, String> mappedLine = new TreeMap<>(defaults);
-                if (line.length < columnNames.size()) {
-                    if (importLogger != null) {
-                        importLogger.warn(null, "found [" + columnNames.size() + "] column definitions, but only [" + line.length + "] values: assuming undefined values are empty.");
-                    }
-                } else if (line.length > columnNames.size()) {
-                    if (importLogger != null) {
-                        importLogger.warn(null, "found [" + line.length + "] columns, but only [" + columnNames.size() + "] columns are defined: ignoring remaining undefined columns.");
+                if (line.length != columnNames.size()) {
+                    String msg = "expected [" + columnNames.size() + "] column definitions";
+                    if (line.length < columnNames.size()) {
+                        if (importLogger != null) {
+                            importLogger.warn(null, msg + ", but found only [" + line.length + "] values: assuming undefined values are empty.");
+                        }
+                    } else {
+                        if (importLogger != null) {
+                            importLogger.warn(null, msg + ", but  found [" + line.length + "] values: ignoring remaining undefined columns.");
+                        }
                     }
                 }
 
