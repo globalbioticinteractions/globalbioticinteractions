@@ -623,14 +623,7 @@ public class DatasetImporterForMetaTableTest {
         });
         importer.importStudy();
 
-        assertThat(warnings.size(), is(Matchers.greaterThan(0)));
-        Iterator<String> iterator = warnings.iterator();
-        assertThat(iterator.next(), is("expected [18] column definitions in [Taxon.tsv], but found only [6] values: assuming undefined values are empty."));
-        assertThat(iterator.next(), is("expected [21] column definitions in [Name.tsv], but found only [15] values: assuming undefined values are empty."));
-        assertThat(iterator.next(), is("expected [5] column definitions in [Reference.tsv], but found [6] values: ignoring remaining undefined columns."));
-        assertThat(iterator.next(), is("expected [8] column definitions in [SpeciesInteraction.tsv], but found only [4] values: assuming undefined values are empty."));
-        assertThat(iterator.next(), is("no matching values for foreign key [targetTaxonId:Foeniculum vulgare Hill] found."));
-        assertThat(iterator.hasNext(), is(false));
+        assertThat(warnings.size(), is(0));
         assertThat(links.size(), is(1));
 
         Map<String, String> sample1 = links.get(0);
@@ -638,8 +631,8 @@ public class DatasetImporterForMetaTableTest {
         assertThat(sample1.get("sourceTaxonId"), is("7426"));
         assertThat(sample1.get("sourceNameId"), is("7426"));
         assertThat(sample1.get("sourceTaxonName"), is("Agapanthia cardui"));
-        assertThat(sample1.get("interactionTypeName"), is("-1"));
-        assertThat(sample1.get("targetTaxonName"), is("eats"));
+        assertThat(sample1.get("interactionTypeName"), is("eats"));
+        assertThat(sample1.get("targetTaxonName"), is("Foeniculum vulgare Hill"));
         assertThat(sample1.get("citation"), is("Afromoths, online database of Afrotropical moth species (Lepidoptera)."));
         assertThat(sample1.get("referenceCitation"), startsWith("@misc{ChecklistBankDataset1032, version = {2026-04-07}, url = {http://titan.gbif.fr/}, title = {Cerambycidae database}, author = {{Tavakilian}, {Gerard} and {Chevillotte}, {Herve}}, year = 2026, month = 4}. Accessed at <https://example.org>"));
     }

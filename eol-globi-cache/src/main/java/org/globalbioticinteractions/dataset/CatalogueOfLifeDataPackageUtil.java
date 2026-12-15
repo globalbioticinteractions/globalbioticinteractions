@@ -38,6 +38,7 @@ public class CatalogueOfLifeDataPackageUtil {
             List<String> nameUsageCandidates = Arrays.asList("nameusage", "name-usage", "nameUsage", "NameUsage", "name_usage");
             List<String> speciesInteractionCandidates = Arrays.asList("speciesinteraction", "species-interaction", "speciesInteraction", "SpeciesInteraction", "species_interaction");
             List<String> referenceCandidates = Arrays.asList("reference", "Reference");
+            List<String> citationDistributionCandidates = Arrays.asList("CitationDistribution");
 
             TreeMap<String, String> namesDetected = new TreeMap<String, String>() {
                 {
@@ -51,10 +52,13 @@ public class CatalogueOfLifeDataPackageUtil {
                             detectTableCandidates(origDataset, speciesInteractionCandidates, extensions, availableFilenames));
                     put("reference.csv",
                             detectTableCandidates(origDataset, referenceCandidates, extensions, availableFilenames));
+                    put("CitationDistribution.tsv",
+                            detectTableCandidates(origDataset, citationDistributionCandidates, extensions, availableFilenames));
                 }
             };
 
             JsonNode configNode = new ObjectMapper(new YAMLFactory()).readTree(config);
+
 
             InputStream schemaStream = isNotNameUsageSchema(namesDetected)
                     ? getSchemaNoneNameUsage(namesDetected)
@@ -172,7 +176,11 @@ public class CatalogueOfLifeDataPackageUtil {
         if (namesDetected.containsKey("taxon.csv")) {
             String actualFilename = namesDetected.get("taxon.csv");
             if (StringUtils.endsWith(actualFilename, ".tsv")) {
-                schemaResource = "coldp/coldp-schema-non-name-usage-taxonworks.json";
+                if (StringUtils.isNoneBlank(namesDetected.get("CitationDistribution.tsv"))) {
+                    schemaResource = "coldp/coldp-schema-non-name-usage-taxonworks-geoff.json";
+                } else {
+                    schemaResource = "coldp/coldp-schema-non-name-usage-taxonworks.json";
+                }
             } else {
                 schemaResource = "coldp/coldp-schema-non-name-usage-hobern.json";
             }
