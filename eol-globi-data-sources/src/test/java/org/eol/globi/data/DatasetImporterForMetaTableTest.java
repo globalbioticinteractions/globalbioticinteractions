@@ -30,6 +30,7 @@ import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -623,7 +624,13 @@ public class DatasetImporterForMetaTableTest {
         importer.importStudy();
 
         assertThat(warnings.size(), is(Matchers.greaterThan(0)));
-        assertThat(warnings.iterator().next(), is("expected [18] column definitions, but found only [6] values: assuming undefined values are empty."));
+        Iterator<String> iterator = warnings.iterator();
+        assertThat(iterator.next(), is("expected [18] column definitions in [Taxon.tsv], but found only [6] values: assuming undefined values are empty."));
+        assertThat(iterator.next(), is("expected [21] column definitions in [Name.tsv], but found only [15] values: assuming undefined values are empty."));
+        assertThat(iterator.next(), is("expected [5] column definitions in [Reference.tsv], but found [6] values: ignoring remaining undefined columns."));
+        assertThat(iterator.next(), is("expected [8] column definitions in [SpeciesInteraction.tsv], but found only [4] values: assuming undefined values are empty."));
+        assertThat(iterator.next(), is("no matching values for foreign key [targetTaxonId:Foeniculum vulgare Hill] found."));
+        assertThat(iterator.hasNext(), is(false));
         assertThat(links.size(), is(1));
 
         Map<String, String> sample1 = links.get(0);

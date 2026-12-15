@@ -304,14 +304,15 @@ public class DatasetImporterForMetaTable extends DatasetImporterWithListener {
             while ((line = csvParse.getLine()) != null) {
                 Map<String, String> mappedLine = new TreeMap<>(defaults);
                 if (line.length != columnNames.size()) {
-                    String msg = "expected [" + columnNames.size() + "] column definitions";
+                    String resourceURI = config.hasNonNull("url") ? (" in [" + config.get("url").asText() + "]") : "";
+                    String msg = "expected [" + columnNames.size() + "] column definitions" + resourceURI;
                     if (line.length < columnNames.size()) {
                         if (importLogger != null) {
                             importLogger.warn(null, msg + ", but found only [" + line.length + "] values: assuming undefined values are empty.");
                         }
                     } else {
                         if (importLogger != null) {
-                            importLogger.warn(null, msg + ", but  found [" + line.length + "] values: ignoring remaining undefined columns.");
+                            importLogger.warn(null, msg + ", but found [" + line.length + "] values: ignoring remaining undefined columns.");
                         }
                     }
                 }
