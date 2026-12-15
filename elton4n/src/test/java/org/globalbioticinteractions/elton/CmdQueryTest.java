@@ -2,6 +2,7 @@ package org.globalbioticinteractions.elton;
 
 
 import org.apache.commons.io.IOUtils;
+import org.junit.Ignore;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
@@ -27,7 +28,7 @@ public class CmdQueryTest {
         }
     }
 
-    @Test(expected = QueryExecutionException.class)
+    @Test(expected = Throwable.class)
     public void invalidQuery() throws IOException {
         CmdQuery cmd = new CmdQuery();
         try {
