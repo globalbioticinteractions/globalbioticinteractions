@@ -17,6 +17,7 @@ import org.eol.globi.util.ResourceServiceLocal;
 import org.globalbioticinteractions.dataset.CatalogueOfLifeDataPackageUtil;
 import org.globalbioticinteractions.dataset.DatasetImpl;
 import org.globalbioticinteractions.dataset.DatasetWithResourceMapping;
+import org.hamcrest.Matchers;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
@@ -31,9 +32,12 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
 
 import static org.eol.globi.data.DatasetImporterForTSV.INTERACTION_TYPE_NAME;
 import static org.hamcrest.CoreMatchers.nullValue;
+import static org.hamcrest.CoreMatchers.startsWith;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.core.Is.is;
 import static org.junit.Assert.assertFalse;
@@ -561,6 +565,76 @@ public class DatasetImporterForMetaTableTest {
         assertThat(sample1.get("targetTaxonName"), is("Isoodon macrourus (Gould, 1842)"));
         assertThat(sample1.get("citation"), is("Emerson, K.C. &amp; Price, R.D. (1981) <i>A host-parasite list of the Mallophaga on mammals.</i> 12(1), 1–72."));
         assertThat(sample1.get("referenceCitation"), is("Emerson, K.C. &amp; Price, R.D. (1981) <i>A host-parasite list of the Mallophaga on mammals.</i> 12(1), 1–72."));
+    }
+
+    @Test
+    public void importRecordsCatalogueOfLifeDataPackageDerived1032() throws IOException, StudyImporterException, URISyntaxException {
+        String resourcePath = "/org/globalbioticinteractions/dataset/dataset-1032";
+
+        ResourceService service = new ResourceService() {
+            @Override
+            public InputStream retrieve(URI resourceName) throws IOException {
+                String resource = resourceName.toString();
+                String resourceClasspath = resourcePath + StringUtils.prependIfMissing(resource, "/");
+                InputStream resourceAsStream = getClass().getResourceAsStream(resourceClasspath);
+                if (resourceAsStream == null) {
+                    throw new IOException("no [" + resourceClasspath + "] found");
+                }
+                return resourceAsStream;
+            }
+        };
+        DatasetImpl dataset = new DatasetImpl("urn:lsid:checklistbank.org:dataset:1133", service, URI.create("https://example.org"));
+        JsonNode config = CatalogueOfLifeDataPackageUtil
+                .datasetFor(
+                        service,
+                        URI.create("/metadata.yaml")
+                );
+        dataset.setConfig(config);
+
+
+        DatasetImporterForMetaTable importer = new DatasetImporterForMetaTable(null, null);
+        importer.setDataset(dataset);
+        List<Map<String, String>> links = new ArrayList<>();
+        Set<String> warnings = new TreeSet<String>();
+        importer.setLogger(new ImportLogger() {
+            @Override
+            public void warn(LogContext ctx, String message) {
+                warnings.add(message);
+            }
+
+            @Override
+            public void info(LogContext ctx, String message) {
+
+            }
+
+            @Override
+            public void severe(LogContext ctx, String message) {
+
+            }
+        });
+        importer.setInteractionListener(new InteractionListener() {
+            @Override
+            public void on(Map<String, String> interaction) throws StudyImporterException {
+                if (interaction.containsKey(INTERACTION_TYPE_NAME)) {
+                    links.add(interaction);
+                }
+            }
+        });
+        importer.importStudy();
+
+        assertThat(warnings.size(), is(Matchers.greaterThan(0)));
+        assertThat(warnings.iterator().next(), is("found [18] column definitions, but only [6] values: assuming undefined values are empty."));
+        assertThat(links.size(), is(1));
+
+        Map<String, String> sample1 = links.get(0);
+
+        assertThat(sample1.get("sourceTaxonId"), is("7426"));
+        assertThat(sample1.get("sourceNameId"), is("7426"));
+        assertThat(sample1.get("sourceTaxonName"), is("Agapanthia cardui"));
+        assertThat(sample1.get("interactionTypeName"), is("-1"));
+        assertThat(sample1.get("targetTaxonName"), is("eats"));
+        assertThat(sample1.get("citation"), is("Afromoths, online database of Afrotropical moth species (Lepidoptera)."));
+        assertThat(sample1.get("referenceCitation"), startsWith("@misc{ChecklistBankDataset1032, version = {2026-04-07}, url = {http://titan.gbif.fr/}, title = {Cerambycidae database}, author = {{Tavakilian}, {Gerard} and {Chevillotte}, {Herve}}, year = 2026, month = 4}. Accessed at <https://example.org>"));
     }
 
     @Test
