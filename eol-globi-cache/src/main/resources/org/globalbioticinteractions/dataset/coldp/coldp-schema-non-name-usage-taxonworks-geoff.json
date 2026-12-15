@@ -1,5 +1,5 @@
 {
-  "citation" : "Afromoths, online database of Afrotropical moth species (Lepidoptera).",
+  "citation" : "Tavakilian, G., & Chevillotte, H. (2026). Cerambycidae database (Version 2026-04-07). https://doi.org/10.48580/d38m",
   "format" : "application/coldp",
   "@context" : [ "http://www.w3.org/ns/csvw", {
     "@language" : "en"
@@ -10,7 +10,6 @@
     } ],
     "rdfs:comment" : [ "inspired by https://www.w3.org/TR/2015/REC-tabular-data-model-20151217/" ],
     "url" : "taxon.csv",
-    "dcterms:bibliographicCitation" : "De Prins, J., & De Prins, W. (2026). Afromoths, online database of Afrotropical moth species (Lepidoptera) (Version 2026-03-01). Belgian Biodiversity Platform, Belspo, Brussels, Belgium. https://www.afromoths.net/",
     "delimiter" : ",",
     "headerRowCount" : 1,
     "null" : [ "" ],
@@ -55,7 +54,6 @@
     } ],
     "rdfs:comment" : [ "inspired by https://www.w3.org/TR/2015/REC-tabular-data-model-20151217/" ],
     "url" : "name.csv",
-    "dcterms:bibliographicCitation" : "De Prins, J., & De Prins, W. (2026). Afromoths, online database of Afrotropical moth species (Lepidoptera) (Version 2026-03-01). Belgian Biodiversity Platform, Belspo, Brussels, Belgium. https://www.afromoths.net/",
     "delimiter" : ",",
     "headerRowCount" : 1,
     "null" : [ "" ],
@@ -130,7 +128,6 @@
       } ],
       "rdfs:comment" : [ "inspired by https://www.w3.org/TR/2015/REC-tabular-data-model-20151217/" ],
       "url" : "speciesinteractions.csv",
-      "dcterms:bibliographicCitation" : "De Prins, J., & De Prins, W. (2026). Afromoths, online database of Afrotropical moth species (Lepidoptera) (Version 2026-03-01). Belgian Biodiversity Platform, Belspo, Brussels, Belgium. https://www.afromoths.net/",
       "delimiter" : ",",
       "headerRowCount" : 1,
       "null" : [ "-1" ],
@@ -178,7 +175,6 @@
     } ],
     "rdfs:comment" : [ "inspired by https://www.w3.org/TR/2015/REC-tabular-data-model-20151217/" ],
     "url" : "reference.csv",
-    "dcterms:bibliographicCitation" : "De Prins, J., & De Prins, W. (2026). Afromoths, online database of Afrotropical moth species (Lepidoptera) (Version 2026-03-01). Belgian Biodiversity Platform, Belspo, Brussels, Belgium. https://www.afromoths.net/",
     "delimiter" : ",",
     "headerRowCount" : 1,
     "null" : [ "" ],

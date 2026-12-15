@@ -633,7 +633,7 @@ public class DatasetImporterForMetaTableTest {
         assertThat(sample1.get("sourceTaxonName"), is("Agapanthia cardui"));
         assertThat(sample1.get("interactionTypeName"), is("eats"));
         assertThat(sample1.get("targetTaxonName"), is("Foeniculum vulgare Hill"));
-        assertThat(sample1.get("citation"), is("Afromoths, online database of Afrotropical moth species (Lepidoptera)."));
+        assertThat(sample1.get("citation"), is("Tavakilian, G., & Chevillotte, H. (2026). Cerambycidae database (Version 2026-04-07). https://doi.org/10.48580/d38m"));
         assertThat(sample1.get("referenceCitation"), startsWith("@misc{ChecklistBankDataset1032, version = {2026-04-07}, url = {http://titan.gbif.fr/}, title = {Cerambycidae database}, author = {{Tavakilian}, {Gerard} and {Chevillotte}, {Herve}}, year = 2026, month = 4}. Accessed at <https://example.org>"));
     }
 
