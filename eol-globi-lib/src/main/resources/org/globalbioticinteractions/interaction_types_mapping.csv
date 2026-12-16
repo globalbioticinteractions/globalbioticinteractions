@@ -38,6 +38,7 @@ consumption,,eats,http://purl.obolibrary.org/obo/RO_0002470
 consume,,eats,http://purl.obolibrary.org/obo/RO_0002470
 feed on,,eats,http://purl.obolibrary.org/obo/RO_0002470
 flower predator,,eats,http://purl.obolibrary.org/obo/RO_0002470
+visitsFlowerOf,,visitsFlowersOf,http://purl.obolibrary.org/obo/RO_0002622
 flower visitor,,visitsFlowersOf,http://purl.obolibrary.org/obo/RO_0002622
 flower of,,visitsFlowersOf,http://purl.obolibrary.org/obo/RO_0002622
 flowers of,,visitsFlowersOf,http://purl.obolibrary.org/obo/RO_0002622
