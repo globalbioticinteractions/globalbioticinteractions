@@ -98,7 +98,9 @@ public class ReportControllerTest extends Neo4jTestBase {
                 "report.nTaxa as number_of_distinct_taxa, " +
                 "report.nStudies as number_of_studies, " +
                 "report.nSources as number_of_sources, " +
-                "report.nTaxaNoMatch as number_of_distinct_taxa_no_match"));
+                "report.nTaxaNoMatch as number_of_distinct_taxa_no_match " +
+                "SKIP 0 " +
+                "LIMIT 1024"));
 
         validate(source);
 
