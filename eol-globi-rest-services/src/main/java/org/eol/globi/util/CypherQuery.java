@@ -5,8 +5,10 @@ import org.apache.commons.lang3.StringUtils;
 import java.util.Collections;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.regex.Pattern;
 
 public class CypherQuery {
+    public static final Pattern LIMIT_PATTERN = Pattern.compile(".*LIMIT [0-9]+$", Pattern.CASE_INSENSITIVE);
     private final String query;
 
     private final Map<String, String> params;
@@ -45,7 +47,8 @@ public class CypherQuery {
     }
 
     public String getQuery() {
-        return (StringUtils.containsIgnoreCase(query, " LIMIT ") ? query : appendOffsetAndLimit())
+        return (LIMIT_PATTERN.matcher(query).matches()
+                ? query : appendOffsetAndLimit())
                 .replaceAll("\\s+", " ");
     }
 

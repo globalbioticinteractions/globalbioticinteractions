@@ -122,16 +122,16 @@ public class TaxonSearchImpl implements TaxonSearch {
                 scientificName,
                 null,
                 node -> {
-            String link = null;
-            String externalId = textOrNull(node, 0);
-            String externalUrl = textOrNull(node,1);
-            if (StringUtils.isNotBlank(externalId)) {
-                link = externalId;
-            } else if (StringUtils.isNotBlank(externalUrl)) {
-                link = externalUrl;
-            }
-            return link;
-        });
+                    String link = null;
+                    String externalId = textOrNull(node, 0);
+                    String externalUrl = textOrNull(node, 1);
+                    if (StringUtils.isNotBlank(externalId)) {
+                        link = externalId;
+                    } else if (StringUtils.isNotBlank(externalUrl)) {
+                        link = externalUrl;
+                    }
+                    return link;
+                });
     }
 
     @RequestMapping(value = "/findCloseMatches", method = RequestMethod.GET, produces = "application/json;charset=UTF-8")
@@ -181,10 +181,14 @@ public class TaxonSearchImpl implements TaxonSearch {
                 selectors);
 
         return CypherQueryBuilder.createPagedQuery(request,
-                new CypherQuery(exactQuery + " LIMIT 1 UNION " + fuzzyQuery.toString(),
+                new CypherQuery(exactQuery + " LIMIT 1 UNION " + fuzzyQuery,
                         new TreeMap<String, String>() {{
                             put("taxonName", taxonName);
-                        }}), 30);
+                        }},
+                        CypherUtil.CYPHER_VERSION_5,
+                        0L,
+                        30L
+                ), 30);
     }
 
     @RequestMapping(value = "/taxonLinks/**", method = RequestMethod.GET, produces = "application/json;charset=UTF-8")
