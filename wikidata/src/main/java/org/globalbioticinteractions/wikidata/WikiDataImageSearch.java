@@ -110,12 +110,12 @@ public class WikiDataImageSearch implements ImageSearch {
         StopWatch stopWatch = new StopWatch();
         stopWatch.start();
         try {
-            LOG.info("request [" + request + "] sent ...");
+            LOG.info("sent request: [" + request + "]");
             HttpGet httpGet = HttpUtil.httpGetJson(request);
             return HttpUtil.executeAndRelease(httpGet, HttpUtil.getFailFastHttpClient());
         } finally {
             stopWatch.stop();
-            LOG.info("request [" + request + "] completed in " + stopWatch.getTime(TimeUnit.MILLISECONDS) + "ms");
+            LOG.info(" completed (" + stopWatch.getTime(TimeUnit.MILLISECONDS) + "ms) request: [" + request + "]");
         }
     }
 

@@ -25,7 +25,7 @@ public class IndexerTimed implements IndexerNeo4j {
             indexer.index();
         } finally {
             stopWatch.stop();
-            LOG.info(linkName + " completed in [" + stopWatch.getTime(TimeUnit.SECONDS) + "]s");
+            LOG.info("completed (" + stopWatch.getTime(TimeUnit.SECONDS) + "s) " + linkName);
         }
     }
 }
