@@ -27,7 +27,9 @@ public class TaxonSearchUtilTest extends Neo4jTestBase {
                         "MATCH (someTaxon:Taxon { name: $pathQuery })-[:SAME_AS*0..1]-(taxon:Taxon) " +
                         "WHERE taxon.externalId IS NOT NULL " +
                         "WITH DISTINCT(taxon.externalId) as externalId, taxon.externalUrl as externalUrl " +
-                        "RETURN externalId as taxon_external_id,externalUrl as taxon_external_url"));
+                        "RETURN externalId as taxon_external_id,externalUrl as taxon_external_url " +
+                        "SKIP 0 " +
+                        "LIMIT 30"));
         assertThat(query.getParams().toString(), Is.is("{pathQuery=Animalia}"));
         validate(query);
     }
@@ -54,7 +56,9 @@ public class TaxonSearchUtilTest extends Neo4jTestBase {
                 "MATCH (someTaxon:Taxon { externalId: $pathQuery })-[:SAME_AS*0..1]-(taxon:Taxon) " +
                 "WHERE taxon.externalId IS NOT NULL " +
                 "WITH DISTINCT(taxon.externalId) as externalId, taxon.externalUrl as externalUrl " +
-                "RETURN externalId as taxon_external_id,externalUrl as taxon_external_url"));
+                "RETURN externalId as taxon_external_id,externalUrl as taxon_external_url " +
+                "SKIP 0 " +
+                "LIMIT 30"));
         assertThat(query.getParams().toString(), Is.is("{pathQuery=EOL:123}"));
         validate(query);
     }
@@ -65,7 +69,9 @@ public class TaxonSearchUtilTest extends Neo4jTestBase {
         assertThat(query.getVersionedQuery(), Is.is("CYPHER 5 " +
                 "MATCH (someTaxon:Taxon { externalId: $pathQuery })-[:SAME_AS*0..1]-(taxon:Taxon) " +
                 "WHERE taxon.externalId IS NOT NULL WITH DISTINCT(taxon.externalId) as externalId, taxon.externalUrl as externalUrl " +
-                "RETURN externalId as taxon_external_id,externalUrl as taxon_external_url"));
+                "RETURN externalId as taxon_external_id,externalUrl as taxon_external_url " +
+                "SKIP 0 " +
+                "LIMIT 30"));
         assertThat(query.getParams().toString(), Is.is("{pathQuery=http://taxon-concept.plazi.org/id/Animalia/Caridae_Dana_1852}"));
         validate(query);
     }
@@ -78,7 +84,9 @@ public class TaxonSearchUtilTest extends Neo4jTestBase {
                 "MATCH (someTaxon:Taxon { externalId: $pathQuery })-[:SAME_AS*0..1]-(taxon:Taxon) " +
                 "WHERE taxon.externalId IS NOT NULL " +
                 "WITH DISTINCT(taxon.externalId) as externalId, taxon.externalUrl as externalUrl " +
-                "RETURN externalId as taxon_external_id,externalUrl as taxon_external_url"));
+                "RETURN externalId as taxon_external_id,externalUrl as taxon_external_url " +
+                "SKIP 0 " +
+                "LIMIT 30"));
         assertThat(query.getParams().toString(), Is.is("{pathQuery=FOO:1}"));
         validate(query);
     }
@@ -89,7 +97,10 @@ public class TaxonSearchUtilTest extends Neo4jTestBase {
         assertThat(query.getVersionedQuery(), Is.is(
                 "CYPHER 5 " +
                         "MATCH (someTaxon:Taxon { name: $pathQuery })-[:SAME_AS*0..1]-(taxon:Taxon) " +
-                        "WHERE taxon.externalId IS NOT NULL WITH DISTINCT(taxon.externalId) as externalId, taxon.externalUrl as externalUrl RETURN externalId as taxon_external_id,externalUrl as taxon_external_url SKIP 0 LIMIT 30"));
+                        "WHERE taxon.externalId IS NOT NULL WITH DISTINCT(taxon.externalId) as externalId, taxon.externalUrl as externalUrl " +
+                        "RETURN externalId as taxon_external_id,externalUrl as taxon_external_url " +
+                        "SKIP 0 " +
+                        "LIMIT 30"));
         assertThat(query.getParams().toString(), Is.is("{pathQuery=Enhydra lutris}"));
         validate(query);
     }
