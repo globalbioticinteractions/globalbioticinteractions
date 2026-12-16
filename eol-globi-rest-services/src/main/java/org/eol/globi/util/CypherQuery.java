@@ -45,7 +45,12 @@ public class CypherQuery {
     }
 
     public String getQuery() {
-        return (query + " SKIP " + offset + " LIMIT " + limit).replaceAll("\\s+", " ");
+        return (StringUtils.containsIgnoreCase(query, " LIMIT ") ? query : appendOffsetAndLimit())
+                .replaceAll("\\s+", " ");
+    }
+
+    private String appendOffsetAndLimit() {
+        return query + " SKIP " + offset + " LIMIT " + limit;
     }
 
     public String getVersionedQuery() {
