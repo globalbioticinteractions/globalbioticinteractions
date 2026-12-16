@@ -29,7 +29,7 @@ public class CypherQuery {
     }
 
     public CypherQuery(String query, Map<String, String> params, String version) {
-        this(query, params, version, 0L, 4096L);
+        this(query, params, version, 0L, 1024L);
     }
 
     public CypherQuery(String query, Map<String, String> params, String version, Long offset, Long limit) {
