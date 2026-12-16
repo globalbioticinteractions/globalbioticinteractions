@@ -12,6 +12,9 @@ public class CypherQuery {
     private final Map<String, String> params;
 
     private final String version;
+    private final Long offset;
+
+    private final Long limit;
 
     public CypherQuery(String query) {
         this(query, Collections.emptyMap());
@@ -26,9 +29,15 @@ public class CypherQuery {
     }
 
     public CypherQuery(String query, Map<String, String> params, String version) {
+        this(query, params, version, 0L, 4096L);
+    }
+
+    public CypherQuery(String query, Map<String, String> params, String version, Long offset, Long limit) {
         this.query = query;
         this.params = params == null ? Collections.emptyMap() : new TreeMap<>(params);
         this.version = version;
+        this.offset = offset;
+        this.limit = limit;
     }
 
     public Map<String, String> getParams() {
@@ -36,7 +45,7 @@ public class CypherQuery {
     }
 
     public String getQuery() {
-        return query.replaceAll("\\s+", " ");
+        return (query + " SKIP " + offset + " LIMIT " + limit).replaceAll("\\s+", " ");
     }
 
     public String getVersionedQuery() {
@@ -45,5 +54,13 @@ public class CypherQuery {
 
     public String getVersion() {
         return version;
+    }
+
+    public Long getLimit() {
+        return limit;
+    }
+
+    public Long getOffset() {
+        return offset;
     }
 }

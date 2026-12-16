@@ -788,7 +788,7 @@ public class CypherQueryBuilder {
     }
 
     public static CypherQuery createPagedQuery(CypherQuery query, long offset, long limit) {
-        return new CypherQuery(query.getQuery() + " SKIP " + offset + " LIMIT " + limit, query.getParams(), query.getVersion());
+        return new CypherQuery(query.getQuery(), query.getParams(), query.getVersion(), offset, limit);
     }
 
     static long getPagedQueryLongProperty(HttpServletRequest request, String paramName, long defaultValue) {
