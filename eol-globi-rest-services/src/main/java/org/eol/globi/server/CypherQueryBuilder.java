@@ -418,10 +418,6 @@ public class CypherQueryBuilder {
         return new CypherQuery(query, taxonName1);
     }
 
-    public static CypherQuery locations() {
-        return locations(null);
-    }
-
     public static CypherQuery buildInteractionQuery(final String sourceTaxonName, final String interactionType, final String targetTaxonName, final Map parameterMap, QueryType queryType) {
         final Map paramMapModified = new TreeMap<ParamName, String[]>(parameterMap);
         List<String> sourceTaxa = CypherQueryBuilder.putSourceTaxonName(sourceTaxonName, paramMapModified);
@@ -429,21 +425,6 @@ public class CypherQueryBuilder {
         return CypherQueryBuilder.buildInteractionQuery(sourceTaxa, interactionType, targetTaxa, paramMapModified, queryType);
     }
 
-
-    public static CypherQuery locations(Map parameterMap) {
-        StringBuilder query = new StringBuilder();
-        final List<String> accordingTo = collectAccordingTo(parameterMap);
-        if (accordingTo != null && !accordingTo.isEmpty()) {
-            appendStartClause2(parameterMap, Collections.emptyList(), Collections.emptyList(), query);
-            query.append(" MATCH (study:Reference)-[:" + createArgumentSelector(parameterMap) + "]->(specimen:Specimen)-[:COLLECTED_AT]->(location:Location)");
-            query.append(" WITH DISTINCT(location) as loc");
-        } else {
-
-            query.append("START " + ALL_LOCATIONS_INDEX_SELECTOR);
-        }
-        query.append(" RETURN loc.latitude as latitude, loc.longitude as longitude, loc.footprintWKT as footprintWKT");
-        return new CypherQuery(query.toString(), getParams(null, null, false, parameterMap));
-    }
 
     public static List<String> putTargetTaxonName(String targetTaxonName, Map paramMapModified) {
         List<String> targetTaxa = new ArrayList<String>() {{

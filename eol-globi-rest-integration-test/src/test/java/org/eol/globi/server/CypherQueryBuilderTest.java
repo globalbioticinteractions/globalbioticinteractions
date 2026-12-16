@@ -27,7 +27,6 @@ import static org.eol.globi.domain.InteractType.SYMBIONT_OF;
 import static org.eol.globi.server.CypherQueryBuilder.appendMatchAndWhereClause;
 import static org.eol.globi.server.CypherQueryBuilder.buildInteractionQuery;
 import static org.eol.globi.server.CypherQueryBuilder.createInteractionTypeSelector;
-import static org.eol.globi.server.CypherQueryBuilder.locations;
 import static org.eol.globi.server.CypherQueryBuilder.spatialInfo;
 import static org.eol.globi.server.QueryType.MULTI_TAXON_ALL;
 import static org.eol.globi.server.QueryType.MULTI_TAXON_DISTINCT;
@@ -170,12 +169,12 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = buildInteractionQuery(params, MULTI_TAXON_ALL);
-        assertThat(query.getVersionedQuery(), is(EXPECTED_CYPHER_VERSION +
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
                 EXPECTED_MATCH_CLAUSE_SPATIAL +
                 "WHERE loc.lnglat IS NOT NULL AND point.withinBBox(loc.lnglat, POINT({longitude: -67.87, latitude: 12.79}), POINT({longitude: -57.08, latitude: 23.32})) " +
                 "AND " + hasTargetTaxon("Arthropoda") +
                 "AND (sourceTaxon.externalIds IS NOT NULL AND (sourceTaxon.externalIds CONTAINS '| ' + $source_taxon_name_0 + ' |' OR sourceTaxon.externalIds CONTAINS '| ' + $source_taxon_name_1 + ' |')) " +
-                EXPECTED_RETURN_CLAUSE));
+                EXPECTED_RETURN_CLAUSE);
         assertThat(query.getParams().toString(), is(is("{" +
                 "source_taxon_name_0=Actinopterygii, " +
                 "source_taxon_name_1=Chordata, " +
@@ -194,14 +193,14 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = buildInteractionQuery(params, MULTI_TAXON_ALL);
-        assertThat(query.getVersionedQuery(), is(EXPECTED_CYPHER_VERSION +
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
                 EXPECTED_MATCH_CLAUSE_SPATIAL +
                 "WHERE loc.lnglat IS NOT NULL AND point.withinBBox(loc.lnglat, POINT({longitude: -67.87, latitude: 12.79}), POINT({longitude: -57.08, latitude: 23.32})) " +
                 "AND " + hasTargetTaxon("Arthropoda") +
                 "AND (sourceTaxon.externalIds IS NOT NULL AND " +
                 "(sourceTaxon.externalIds CONTAINS '| ' + $source_taxon_name_0 + ' |' " +
                 "OR sourceTaxon.externalIds CONTAINS '| ' + $source_taxon_name_1 + ' |')) " +
-                EXPECTED_RETURN_CLAUSE));
+                EXPECTED_RETURN_CLAUSE);
         assertThat(query.getParams().toString(), is(is(
                 "{" +
                         "source_taxon_name_0=Rocky Mounatain juniper (Juniperus scopulorum Sarg.)- forming witches' brooms with juvensecent foliage on 2 trees., " +
@@ -221,10 +220,10 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         query = CypherQueryBuilder.buildInteractionTypeQuery(params);
 
         String concatInteractionTypes = InteractUtil.allInteractionsCypherClause();
-        assertThat(query.getVersionedQuery(), is(EXPECTED_CYPHER_VERSION +
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
                 "MATCH (sourceTaxon:Taxon)-[rel:" + concatInteractionTypes + "]->(otherTaxon:Taxon) " +
                 "WHERE (sourceTaxon.externalIds IS NOT NULL AND (sourceTaxon.externalIds CONTAINS '| ' + $source_taxon_name_0 + ' |' OR sourceTaxon.externalIds CONTAINS '| ' + $source_taxon_name_1 + ' |')) " +
-                "RETURN distinct(type(rel)) as interaction_type"));
+                "RETURN distinct(type(rel)) as interaction_type");
         assertThat(query.getParams().toString(), is(is("{source_taxon_name_0=Actinopterygii, source_taxon_name_1=Chordata}")));
     }
 
@@ -239,12 +238,12 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = buildInteractionQuery(params, MULTI_TAXON_DISTINCT);
-        assertThat(query.getVersionedQuery(), is(EXPECTED_CYPHER_VERSION +
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
                 EXPECTED_MATCH_CLAUSE_SPATIAL +
                 "WHERE loc.lnglat IS NOT NULL AND point.withinBBox(loc.lnglat, POINT({longitude: -67.87, latitude: 12.79}), POINT({longitude: -57.08, latitude: 23.32})) " +
                 "AND " + hasTargetTaxon("Arthropoda") +
                 "AND (sourceTaxon.externalIds IS NOT NULL AND (sourceTaxon.externalIds CONTAINS '| ' + $source_taxon_name_0 + ' |' OR sourceTaxon.externalIds CONTAINS '| ' + $source_taxon_name_1 + ' |')) " +
-                EXPECTED_RETURN_CLAUSE_DISTINCT));
+                EXPECTED_RETURN_CLAUSE_DISTINCT);
         assertThat(query.getParams().toString(), is(is("{" +
                 "source_taxon_name_0=Actinopterygii, " +
                 "source_taxon_name_1=Chordata, " +
@@ -270,12 +269,11 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         }};
 
         query = buildInteractionQuery(fieldParams, SINGLE_TAXON_DISTINCT);
-        assertThat(query.getVersionedQuery(), is(
-                "CYPHER 5 " +
-                        "MATCH (sourceTaxon:Taxon)<-[:CLASSIFIED_AS]-(sourceSpecimen:Specimen)-[interaction:PREYS_UPON|PARASITE_OF|HAS_HOST|HAS_RESERVOIR_HOST|INTERACTS_WITH|TROPHICALLY_INTERACTS_WITH|HOST_OF|RESERVOIR_HOST_OF|POLLINATES|PERCHING_ON|ATE|SYMBIONT_OF|PREYED_UPON_BY|POLLINATED_BY|EATEN_BY|HAS_PARASITE|PERCHED_ON_BY|HAS_PATHOGEN|PATHOGEN_OF|ACQUIRES_NUTRIENTS_FROM|PROVIDES_NUTRIENTS_FOR|HAS_VECTOR|VECTOR_OF|VISITED_BY|VISITS|FLOWERS_VISITED_BY|VISITS_FLOWERS_OF|INHABITED_BY|INHABITS|ADJACENT_TO|CREATES_HABITAT_FOR|HAS_HABITAT|LIVED_ON_BY|LIVES_ON|LIVED_INSIDE_OF_BY|LIVES_INSIDE_OF|LIVED_NEAR_BY|LIVES_NEAR|LIVED_UNDER_BY|LIVES_UNDER|LIVES_WITH|ENDOPARASITE_OF|HAS_ENDOPARASITE|HYPERPARASITE_OF|HAS_HYPERPARASITE|ECTOPARASITE_OF|HAS_ECTOPARASITE|KLEPTOPARASITE_OF|HAS_KLEPTOPARASITE|PARASITOID_OF|HAS_PARASITOID|ENDOPARASITOID_OF|HAS_ENDOPARASITOID|ECTOPARASITOID_OF|HAS_ECTOPARASITOID|GUEST_OF|HAS_GUEST_OF|FARMED_BY|FARMS|DAMAGED_BY|DAMAGES|DISPERSAL_VECTOR_OF|HAS_DISPERAL_VECTOR|KILLED_BY|KILLS|EPIPHITE_OF|HAS_EPIPHITE|LAYS_EGGS_ON|HAS_EGGS_LAYED_ON_BY|LAYS_EGGS_IN|HAS_EGGS_LAYED_IN_BY|CO_OCCURS_WITH|CO_ROOSTS_WITH|HAS_ROOST|ROOST_OF|COMMENSALIST_OF|MUTUALIST_OF|AGGRESSOR_OF|HAS_AGGRESSOR|ALLELOPATH_OF|HAS_ALLELOPATH|HEMIPARASITE_OF|ROOTPARASITE_OF|HAS_ECTOMYCORRHIZAL_HOST|ECTOMYCORRHIZAL_HOST_OF|HAS_ARBUSCULAR_MYCORRHIZAL_HOST|ARBUSCULAR_MYCORRHIZAL_HOST_OF|RELATED_TO]->(targetSpecimen:Specimen)-[:CLASSIFIED_AS]->(targetTaxon:Taxon), " +
-                        "(sourceSpecimen:Specimen)<-[collected_rel:COLLECTED]-(study:Reference)-[:IN_DATASET]->(dataset:Dataset) " +
-                        "WHERE (sourceTaxon.externalIds IS NOT NULL AND (sourceTaxon.externalIds CONTAINS '| ' + $source_taxon_name_0 + ' |')) " +
-                        "RETURN collect(distinct(targetTaxon.name)) as target_taxon_name"));
+        assertVersionedQuery("CYPHER 5 " +
+                "MATCH (sourceTaxon:Taxon)<-[:CLASSIFIED_AS]-(sourceSpecimen:Specimen)-[interaction:PREYS_UPON|PARASITE_OF|HAS_HOST|HAS_RESERVOIR_HOST|INTERACTS_WITH|TROPHICALLY_INTERACTS_WITH|HOST_OF|RESERVOIR_HOST_OF|POLLINATES|PERCHING_ON|ATE|SYMBIONT_OF|PREYED_UPON_BY|POLLINATED_BY|EATEN_BY|HAS_PARASITE|PERCHED_ON_BY|HAS_PATHOGEN|PATHOGEN_OF|ACQUIRES_NUTRIENTS_FROM|PROVIDES_NUTRIENTS_FOR|HAS_VECTOR|VECTOR_OF|VISITED_BY|VISITS|FLOWERS_VISITED_BY|VISITS_FLOWERS_OF|INHABITED_BY|INHABITS|ADJACENT_TO|CREATES_HABITAT_FOR|HAS_HABITAT|LIVED_ON_BY|LIVES_ON|LIVED_INSIDE_OF_BY|LIVES_INSIDE_OF|LIVED_NEAR_BY|LIVES_NEAR|LIVED_UNDER_BY|LIVES_UNDER|LIVES_WITH|ENDOPARASITE_OF|HAS_ENDOPARASITE|HYPERPARASITE_OF|HAS_HYPERPARASITE|ECTOPARASITE_OF|HAS_ECTOPARASITE|KLEPTOPARASITE_OF|HAS_KLEPTOPARASITE|PARASITOID_OF|HAS_PARASITOID|ENDOPARASITOID_OF|HAS_ENDOPARASITOID|ECTOPARASITOID_OF|HAS_ECTOPARASITOID|GUEST_OF|HAS_GUEST_OF|FARMED_BY|FARMS|DAMAGED_BY|DAMAGES|DISPERSAL_VECTOR_OF|HAS_DISPERAL_VECTOR|KILLED_BY|KILLS|EPIPHITE_OF|HAS_EPIPHITE|LAYS_EGGS_ON|HAS_EGGS_LAYED_ON_BY|LAYS_EGGS_IN|HAS_EGGS_LAYED_IN_BY|CO_OCCURS_WITH|CO_ROOSTS_WITH|HAS_ROOST|ROOST_OF|COMMENSALIST_OF|MUTUALIST_OF|AGGRESSOR_OF|HAS_AGGRESSOR|ALLELOPATH_OF|HAS_ALLELOPATH|HEMIPARASITE_OF|ROOTPARASITE_OF|HAS_ECTOMYCORRHIZAL_HOST|ECTOMYCORRHIZAL_HOST_OF|HAS_ARBUSCULAR_MYCORRHIZAL_HOST|ARBUSCULAR_MYCORRHIZAL_HOST_OF|RELATED_TO]->(targetSpecimen:Specimen)-[:CLASSIFIED_AS]->(targetTaxon:Taxon), " +
+                "(sourceSpecimen:Specimen)<-[collected_rel:COLLECTED]-(study:Reference)-[:IN_DATASET]->(dataset:Dataset) " +
+                "WHERE (sourceTaxon.externalIds IS NOT NULL AND (sourceTaxon.externalIds CONTAINS '| ' + $source_taxon_name_0 + ' |')) " +
+                "RETURN collect(distinct(targetTaxon.name)) as target_taxon_name");
         assertThat(query.getParams().toString(), is(is("{source_taxon_name_0=Donald duckus}")));
     }
 
@@ -341,54 +339,51 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
 
 
         query = buildInteractionQuery(params, MULTI_TAXON_ALL);
-        assertThat(query.getVersionedQuery(),
-                is(
-                        "CYPHER 5 " +
-                                "MATCH (sourceTaxon:Taxon)<-[:CLASSIFIED_AS]-(sourceSpecimen:Specimen)-[interaction:PREYS_UPON|PARASITE_OF|ATE|ENDOPARASITE_OF|HYPERPARASITE_OF|ECTOPARASITE_OF|KLEPTOPARASITE_OF|PARASITOID_OF|ENDOPARASITOID_OF|ECTOPARASITOID_OF|FARMS]->(targetSpecimen:Specimen)-[:CLASSIFIED_AS]->(targetTaxon:Taxon), (sourceSpecimen:Specimen)<-[collected_rel:COLLECTED]-(study:Reference)-[:IN_DATASET]->(dataset:Dataset) " +
-                                "WHERE (sourceTaxon.externalIds IS NOT NULL AND (sourceTaxon.externalIds CONTAINS '| ' + $source_taxon_name_0 + ' |')) " +
-                                "OPTIONAL MATCH (sourceSpecimen:Specimen)-[:COLLECTED_AT]->(loc:Location) " +
-                                "RETURN " +
-                                "sourceTaxon.name as source_taxon_name," +
-                                "sourceTaxon.path as source_taxon_path," +
-                                "sourceTaxon.pathIds as source_taxon_path_ids," +
-                                "sourceSpecimen.occurrenceId as source_specimen_occurrence_id," +
-                                "sourceSpecimen.institutionCode as source_specimen_institution_code," +
-                                "sourceSpecimen.collectionCode as source_specimen_collection_code," +
-                                "sourceSpecimen.catalogNumber as source_specimen_catalog_number," +
-                                "sourceSpecimen.lifeStageId as source_specimen_life_stage_id," +
-                                "sourceSpecimen.lifeStageLabel as source_specimen_life_stage," +
-                                "sourceSpecimen.physiologicalStateId as source_specimen_physiological_state_id," +
-                                "sourceSpecimen.physiologicalStateLabel as source_specimen_physiological_state," +
-                                "sourceSpecimen.bodyPartId as source_specimen_body_part_id," +
-                                "sourceSpecimen.bodyPartLabel as source_specimen_body_part," +
-                                "null as source_specimen_sex_id," +
-                                "sourceSpecimen.sexLabel as source_specimen_sex," +
-                                "sourceSpecimen.basisOfRecordLabel as source_specimen_basis_of_record," +
-                                "interaction.label as interaction_type," +
-                                "targetTaxon.name as target_taxon_name," +
-                                "targetTaxon.path as target_taxon_path," +
-                                "targetTaxon.pathIds as target_taxon_path_ids," +
-                                "targetSpecimen.occurrenceId as target_specimen_occurrence_id," +
-                                "targetSpecimen.institutionCode as target_specimen_institution_code," +
-                                "targetSpecimen.collectionCode as target_specimen_collection_code," +
-                                "targetSpecimen.catalogNumber as target_specimen_catalog_number," +
-                                "targetSpecimen.lifeStageId as target_specimen_life_stage_id," +
-                                "targetSpecimen.lifeStageLabel as target_specimen_life_stage," +
-                                "targetSpecimen.physiologicalStateId as target_specimen_physiological_state_id," +
-                                "targetSpecimen.physiologicalStateLabel as target_specimen_physiological_state," +
-                                "targetSpecimen.bodyPartId as target_specimen_body_part_id," +
-                                "targetSpecimen.bodyPartLabel as target_specimen_body_part," +
-                                "null as target_specimen_sex_id," +
-                                "targetSpecimen.sexLabel as target_specimen_sex," +
-                                "targetSpecimen.basisOfRecordLabel as target_specimen_basis_of_record," +
-                                "loc.latitude as latitude," +
-                                "loc.longitude as longitude," +
-                                "collected_rel.eventDate as event_date," +
-                                "study.citation as study_citation," +
-                                "study.externalId as study_url," +
-                                "dataset.citation as study_source_citation," +
-                                "dataset.archiveURI as study_source_archive_uri"
-                ));
+        assertVersionedQuery("CYPHER 5 " +
+                "MATCH (sourceTaxon:Taxon)<-[:CLASSIFIED_AS]-(sourceSpecimen:Specimen)-[interaction:PREYS_UPON|PARASITE_OF|ATE|ENDOPARASITE_OF|HYPERPARASITE_OF|ECTOPARASITE_OF|KLEPTOPARASITE_OF|PARASITOID_OF|ENDOPARASITOID_OF|ECTOPARASITOID_OF|FARMS]->(targetSpecimen:Specimen)-[:CLASSIFIED_AS]->(targetTaxon:Taxon), (sourceSpecimen:Specimen)<-[collected_rel:COLLECTED]-(study:Reference)-[:IN_DATASET]->(dataset:Dataset) " +
+                "WHERE (sourceTaxon.externalIds IS NOT NULL AND (sourceTaxon.externalIds CONTAINS '| ' + $source_taxon_name_0 + ' |')) " +
+                "OPTIONAL MATCH (sourceSpecimen:Specimen)-[:COLLECTED_AT]->(loc:Location) " +
+                "RETURN " +
+                "sourceTaxon.name as source_taxon_name," +
+                "sourceTaxon.path as source_taxon_path," +
+                "sourceTaxon.pathIds as source_taxon_path_ids," +
+                "sourceSpecimen.occurrenceId as source_specimen_occurrence_id," +
+                "sourceSpecimen.institutionCode as source_specimen_institution_code," +
+                "sourceSpecimen.collectionCode as source_specimen_collection_code," +
+                "sourceSpecimen.catalogNumber as source_specimen_catalog_number," +
+                "sourceSpecimen.lifeStageId as source_specimen_life_stage_id," +
+                "sourceSpecimen.lifeStageLabel as source_specimen_life_stage," +
+                "sourceSpecimen.physiologicalStateId as source_specimen_physiological_state_id," +
+                "sourceSpecimen.physiologicalStateLabel as source_specimen_physiological_state," +
+                "sourceSpecimen.bodyPartId as source_specimen_body_part_id," +
+                "sourceSpecimen.bodyPartLabel as source_specimen_body_part," +
+                "null as source_specimen_sex_id," +
+                "sourceSpecimen.sexLabel as source_specimen_sex," +
+                "sourceSpecimen.basisOfRecordLabel as source_specimen_basis_of_record," +
+                "interaction.label as interaction_type," +
+                "targetTaxon.name as target_taxon_name," +
+                "targetTaxon.path as target_taxon_path," +
+                "targetTaxon.pathIds as target_taxon_path_ids," +
+                "targetSpecimen.occurrenceId as target_specimen_occurrence_id," +
+                "targetSpecimen.institutionCode as target_specimen_institution_code," +
+                "targetSpecimen.collectionCode as target_specimen_collection_code," +
+                "targetSpecimen.catalogNumber as target_specimen_catalog_number," +
+                "targetSpecimen.lifeStageId as target_specimen_life_stage_id," +
+                "targetSpecimen.lifeStageLabel as target_specimen_life_stage," +
+                "targetSpecimen.physiologicalStateId as target_specimen_physiological_state_id," +
+                "targetSpecimen.physiologicalStateLabel as target_specimen_physiological_state," +
+                "targetSpecimen.bodyPartId as target_specimen_body_part_id," +
+                "targetSpecimen.bodyPartLabel as target_specimen_body_part," +
+                "null as target_specimen_sex_id," +
+                "targetSpecimen.sexLabel as target_specimen_sex," +
+                "targetSpecimen.basisOfRecordLabel as target_specimen_basis_of_record," +
+                "loc.latitude as latitude," +
+                "loc.longitude as longitude," +
+                "collected_rel.eventDate as event_date," +
+                "study.citation as study_citation," +
+                "study.externalId as study_url," +
+                "dataset.citation as study_source_citation," +
+                "dataset.archiveURI as study_source_archive_uri");
         assertThat(query.getParams().toString(), is(is("{source_taxon_name_0=Enhydra lutris}")));
     }
 
@@ -415,14 +410,11 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
 
 
         query = buildInteractionQuery(params, MULTI_TAXON_ALL);
-        assertThat(query.getVersionedQuery(),
-                is(
-                        "CYPHER 5 " +
-                                "MATCH (sourceTaxon:Taxon)<-[:CLASSIFIED_AS]-(sourceSpecimen:Specimen)-[interaction:PREYS_UPON|PARASITE_OF|ATE|ENDOPARASITE_OF|HYPERPARASITE_OF|ECTOPARASITE_OF|KLEPTOPARASITE_OF|PARASITOID_OF|ENDOPARASITOID_OF|ECTOPARASITOID_OF|FARMS]->(targetSpecimen:Specimen)-[:CLASSIFIED_AS]->(targetTaxon:Taxon), (sourceSpecimen:Specimen)<-[collected_rel:COLLECTED]-(study:Reference)-[:IN_DATASET]->(dataset:Dataset) " +
-                                "WHERE (sourceTaxon.externalIds IS NOT NULL AND (sourceTaxon.externalIds CONTAINS '| ' + $source_taxon_name_0 + ' |')) " +
-                                "OPTIONAL MATCH (sourceSpecimen:Specimen)-[:COLLECTED_AT]->(loc:Location) " +
-                                "RETURN null as source_specimen_sex_id"
-                ));
+        assertVersionedQuery("CYPHER 5 " +
+                "MATCH (sourceTaxon:Taxon)<-[:CLASSIFIED_AS]-(sourceSpecimen:Specimen)-[interaction:PREYS_UPON|PARASITE_OF|ATE|ENDOPARASITE_OF|HYPERPARASITE_OF|ECTOPARASITE_OF|KLEPTOPARASITE_OF|PARASITOID_OF|ENDOPARASITOID_OF|ECTOPARASITOID_OF|FARMS]->(targetSpecimen:Specimen)-[:CLASSIFIED_AS]->(targetTaxon:Taxon), (sourceSpecimen:Specimen)<-[collected_rel:COLLECTED]-(study:Reference)-[:IN_DATASET]->(dataset:Dataset) " +
+                "WHERE (sourceTaxon.externalIds IS NOT NULL AND (sourceTaxon.externalIds CONTAINS '| ' + $source_taxon_name_0 + ' |')) " +
+                "OPTIONAL MATCH (sourceSpecimen:Specimen)-[:COLLECTED_AT]->(loc:Location) " +
+                "RETURN null as source_specimen_sex_id");
         assertThat(query.getParams().toString(), is(is("{source_taxon_name_0=Enhydra lutris}")));
     }
 
@@ -448,12 +440,12 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
 
 
         query = buildInteractionQuery(params, MULTI_TAXON_DISTINCT);
-        assertThat(query.getVersionedQuery(), is(EXPECTED_CYPHER_VERSION +
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
                 EXPECTED_MATCH_CLAUSE_SPATIAL +
                 "WHERE loc.lnglat IS NOT NULL AND point.withinBBox(loc.lnglat, POINT({longitude: -67.87, latitude: 12.79}), POINT({longitude: -57.08, latitude: 23.32})) " +
                 "AND " + hasTargetTaxon("Arthropoda") +
                 "AND (sourceTaxon.externalIds IS NOT NULL AND (sourceTaxon.externalIds CONTAINS '| ' + $source_taxon_name_0 + ' |' OR sourceTaxon.externalIds CONTAINS '| ' + $source_taxon_name_1 + ' |')) " +
-                "WITH distinct targetTaxon, interaction.label as iType, sourceTaxon RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name"));
+                "WITH distinct targetTaxon, interaction.label as iType, sourceTaxon RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name");
         assertThat(query.getParams().toString(), is(is("{" +
                 "source_taxon_name_0=Actinopterygii, " +
                 "source_taxon_name_1=Chordata, " +
@@ -492,11 +484,10 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
 
 
         query = buildInteractionQuery(params, MULTI_TAXON_DISTINCT);
-        assertThat(query.getVersionedQuery(), is(
-                EXPECTED_ACCORDING_TO_MATCH_CLAUSE +
-                        EXPECTED_MATCH_CLAUSE_DISTINCT +
-                        "WHERE " + hasTargetTaxon("Arthropoda") + "AND " + hasTaxon("Arthropoda", "source") +
-                        "WITH distinct targetTaxon, interaction.label as iType, sourceTaxon RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name"));
+        assertVersionedQuery(EXPECTED_ACCORDING_TO_MATCH_CLAUSE +
+                EXPECTED_MATCH_CLAUSE_DISTINCT +
+                "WHERE " + hasTargetTaxon("Arthropoda") + "AND " + hasTaxon("Arthropoda", "source") +
+                "WITH distinct targetTaxon, interaction.label as iType, sourceTaxon RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name");
         assertThat(query.getParams().toString(),
                 is(is("{" +
                         "according_to_0=foo, " +
@@ -516,12 +507,11 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = buildInteractionQuery(params, MULTI_TAXON_DISTINCT);
-        assertThat(query.getVersionedQuery(), is(
-                EXPECTED_ACCORDING_TO_MATCH_CLAUSE +
-                        EXPECTED_MATCH_CLAUSE_DISTINCT +
-                        "WHERE " + hasTargetTaxon("Arthropoda") +
-                        "WITH distinct targetTaxon, interaction.label as iType, sourceTaxon " +
-                        "RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name"));
+        assertVersionedQuery(EXPECTED_ACCORDING_TO_MATCH_CLAUSE +
+                EXPECTED_MATCH_CLAUSE_DISTINCT +
+                "WHERE " + hasTargetTaxon("Arthropoda") +
+                "WITH distinct targetTaxon, interaction.label as iType, sourceTaxon " +
+                "RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name");
         assertThat(query.getParams().toString(), is(is("{" +
                 "according_to_0=foo, " +
                 "target_taxon_name_0=Arthropoda" +
@@ -539,12 +529,11 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = buildInteractionQuery(params, MULTI_TAXON_DISTINCT);
-        assertThat(query.getVersionedQuery(), is(
-                EXPECTED_ACCORDING_TO_MATCH_CLAUSE +
-                        EXPECTED_MATCH_CLAUSE_DISTINCT +
-                        "WHERE " + hasTargetTaxon("Arthropoda") +
-                        "WITH distinct targetTaxon, interaction.label as iType, sourceTaxon " +
-                        "RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name"));
+        assertVersionedQuery(EXPECTED_ACCORDING_TO_MATCH_CLAUSE +
+                EXPECTED_MATCH_CLAUSE_DISTINCT +
+                "WHERE " + hasTargetTaxon("Arthropoda") +
+                "WITH distinct targetTaxon, interaction.label as iType, sourceTaxon " +
+                "RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name");
         assertThat(query.getParams().toString(), is(is("{" +
                 "according_to_0=http://inaturalist.org/bla, " +
                 "target_taxon_name_0=Arthropoda" +
@@ -562,15 +551,14 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = buildInteractionQuery(params, MULTI_TAXON_DISTINCT);
-        assertThat(query.getVersionedQuery(), is(
-                EXPECTED_CYPHER_VERSION +
-                        "MATCH (x:Reference)-[:IN_DATASET|HAS_DOI|HAS_EXTERNAL_ID*]->(externalId:ExternalId) " +
-                        "WHERE externalId.externalId IN [$according_to_0, $according_to_1, $according_to_2] " +
-                        "WITH x as study " +
-                        EXPECTED_MATCH_CLAUSE_DISTINCT +
-                        "WHERE " + hasTargetTaxon("Arthropoda") +
-                        "WITH distinct targetTaxon, interaction.label as iType, sourceTaxon " +
-                        "RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name"));
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
+                "MATCH (x:Reference)-[:IN_DATASET|HAS_DOI|HAS_EXTERNAL_ID*]->(externalId:ExternalId) " +
+                "WHERE externalId.externalId IN [$according_to_0, $according_to_1, $according_to_2] " +
+                "WITH x as study " +
+                EXPECTED_MATCH_CLAUSE_DISTINCT +
+                "WHERE " + hasTargetTaxon("Arthropoda") +
+                "WITH distinct targetTaxon, interaction.label as iType, sourceTaxon " +
+                "RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name");
         assertThat(new TreeMap<>(query.getParams()).toString(), is(is(
                 "{" +
                         "according_to_0=10.1234/4325, " +
@@ -592,9 +580,8 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = buildInteractionQuery(params, QueryType.forParams(params));
-        assertThat(query.getVersionedQuery(), is(
-                EXPECTED_ACCORDING_TO_MATCH_CLAUSE +
-                        "MATCH (sourceTaxon:Taxon)<-[:CLASSIFIED_AS]-(sourceSpecimen:Specimen)-[interaction:PREYS_UPON|PARASITE_OF|HAS_HOST|HAS_RESERVOIR_HOST|INTERACTS_WITH|TROPHICALLY_INTERACTS_WITH|HOST_OF|RESERVOIR_HOST_OF|POLLINATES|PERCHING_ON|ATE|SYMBIONT_OF|PREYED_UPON_BY|POLLINATED_BY|EATEN_BY|HAS_PARASITE|PERCHED_ON_BY|HAS_PATHOGEN|PATHOGEN_OF|ACQUIRES_NUTRIENTS_FROM|PROVIDES_NUTRIENTS_FOR|HAS_VECTOR|VECTOR_OF|VISITED_BY|VISITS|FLOWERS_VISITED_BY|VISITS_FLOWERS_OF|INHABITED_BY|INHABITS|ADJACENT_TO|CREATES_HABITAT_FOR|HAS_HABITAT|LIVED_ON_BY|LIVES_ON|LIVED_INSIDE_OF_BY|LIVES_INSIDE_OF|LIVED_NEAR_BY|LIVES_NEAR|LIVED_UNDER_BY|LIVES_UNDER|LIVES_WITH|ENDOPARASITE_OF|HAS_ENDOPARASITE|HYPERPARASITE_OF|HAS_HYPERPARASITE|ECTOPARASITE_OF|HAS_ECTOPARASITE|KLEPTOPARASITE_OF|HAS_KLEPTOPARASITE|PARASITOID_OF|HAS_PARASITOID|ENDOPARASITOID_OF|HAS_ENDOPARASITOID|ECTOPARASITOID_OF|HAS_ECTOPARASITOID|GUEST_OF|HAS_GUEST_OF|FARMED_BY|FARMS|DAMAGED_BY|DAMAGES|DISPERSAL_VECTOR_OF|HAS_DISPERAL_VECTOR|KILLED_BY|KILLS|EPIPHITE_OF|HAS_EPIPHITE|LAYS_EGGS_ON|HAS_EGGS_LAYED_ON_BY|LAYS_EGGS_IN|HAS_EGGS_LAYED_IN_BY|CO_OCCURS_WITH|CO_ROOSTS_WITH|HAS_ROOST|ROOST_OF|COMMENSALIST_OF|MUTUALIST_OF|AGGRESSOR_OF|HAS_AGGRESSOR|ALLELOPATH_OF|HAS_ALLELOPATH|HEMIPARASITE_OF|ROOTPARASITE_OF|HAS_ECTOMYCORRHIZAL_HOST|ECTOMYCORRHIZAL_HOST_OF|HAS_ARBUSCULAR_MYCORRHIZAL_HOST|ARBUSCULAR_MYCORRHIZAL_HOST_OF|RELATED_TO]->(targetSpecimen:Specimen)-[:CLASSIFIED_AS]->(targetTaxon:Taxon), (sourceSpecimen:Specimen)<-[collected_rel:COLLECTED]-(study:Reference)-[:IN_DATASET]->(dataset:Dataset) OPTIONAL MATCH (sourceSpecimen:Specimen)-[:COLLECTED_AT]->(loc:Location) RETURN sourceTaxon.name as source_taxon_name,sourceSpecimen.sexLabel as source_specimen_sex"));
+        assertVersionedQuery(EXPECTED_ACCORDING_TO_MATCH_CLAUSE +
+                "MATCH (sourceTaxon:Taxon)<-[:CLASSIFIED_AS]-(sourceSpecimen:Specimen)-[interaction:PREYS_UPON|PARASITE_OF|HAS_HOST|HAS_RESERVOIR_HOST|INTERACTS_WITH|TROPHICALLY_INTERACTS_WITH|HOST_OF|RESERVOIR_HOST_OF|POLLINATES|PERCHING_ON|ATE|SYMBIONT_OF|PREYED_UPON_BY|POLLINATED_BY|EATEN_BY|HAS_PARASITE|PERCHED_ON_BY|HAS_PATHOGEN|PATHOGEN_OF|ACQUIRES_NUTRIENTS_FROM|PROVIDES_NUTRIENTS_FOR|HAS_VECTOR|VECTOR_OF|VISITED_BY|VISITS|FLOWERS_VISITED_BY|VISITS_FLOWERS_OF|INHABITED_BY|INHABITS|ADJACENT_TO|CREATES_HABITAT_FOR|HAS_HABITAT|LIVED_ON_BY|LIVES_ON|LIVED_INSIDE_OF_BY|LIVES_INSIDE_OF|LIVED_NEAR_BY|LIVES_NEAR|LIVED_UNDER_BY|LIVES_UNDER|LIVES_WITH|ENDOPARASITE_OF|HAS_ENDOPARASITE|HYPERPARASITE_OF|HAS_HYPERPARASITE|ECTOPARASITE_OF|HAS_ECTOPARASITE|KLEPTOPARASITE_OF|HAS_KLEPTOPARASITE|PARASITOID_OF|HAS_PARASITOID|ENDOPARASITOID_OF|HAS_ENDOPARASITOID|ECTOPARASITOID_OF|HAS_ECTOPARASITOID|GUEST_OF|HAS_GUEST_OF|FARMED_BY|FARMS|DAMAGED_BY|DAMAGES|DISPERSAL_VECTOR_OF|HAS_DISPERAL_VECTOR|KILLED_BY|KILLS|EPIPHITE_OF|HAS_EPIPHITE|LAYS_EGGS_ON|HAS_EGGS_LAYED_ON_BY|LAYS_EGGS_IN|HAS_EGGS_LAYED_IN_BY|CO_OCCURS_WITH|CO_ROOSTS_WITH|HAS_ROOST|ROOST_OF|COMMENSALIST_OF|MUTUALIST_OF|AGGRESSOR_OF|HAS_AGGRESSOR|ALLELOPATH_OF|HAS_ALLELOPATH|HEMIPARASITE_OF|ROOTPARASITE_OF|HAS_ECTOMYCORRHIZAL_HOST|ECTOMYCORRHIZAL_HOST_OF|HAS_ARBUSCULAR_MYCORRHIZAL_HOST|ARBUSCULAR_MYCORRHIZAL_HOST_OF|RELATED_TO]->(targetSpecimen:Specimen)-[:CLASSIFIED_AS]->(targetTaxon:Taxon), (sourceSpecimen:Specimen)<-[collected_rel:COLLECTED]-(study:Reference)-[:IN_DATASET]->(dataset:Dataset) OPTIONAL MATCH (sourceSpecimen:Specimen)-[:COLLECTED_AT]->(loc:Location) RETURN sourceTaxon.name as source_taxon_name,sourceSpecimen.sexLabel as source_specimen_sex");
         assertThat(query.getParams().toString(), is(is("{" +
                 "according_to_0=https://arctos.database.museum/guid/MSB:Mamm:79902" +
                 "}")));
@@ -616,14 +603,14 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = buildInteractionQuery(params, QueryType.forParams(params));
-        assertThat(query.getVersionedQuery(), is(EXPECTED_CYPHER_VERSION +
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
                 "MATCH (sourceTaxon:Taxon)<-[:CLASSIFIED_AS]-(sourceSpecimen:Specimen)-[interaction:PATHOGEN_OF]->(targetSpecimen:Specimen)-[:CLASSIFIED_AS]->(targetTaxon:Taxon), " +
                 "(sourceSpecimen:Specimen)<-[collected_rel:COLLECTED]-(study:Reference)-[:IN_DATASET]->(dataset:Dataset) " +
                 "OPTIONAL MATCH (sourceSpecimen:Specimen)-[:COLLECTED_AT]->(loc:Location) " +
                 "RETURN " +
                 "sourceTaxon.name as source_taxon_name" +
                 ",targetTaxon.name as target_taxon_name" +
-                ",collected_rel.eventDate as event_date"));
+                ",collected_rel.eventDate as event_date");
         assertThat(query.getParams().toString(), is(is("{}")));
 
     }
@@ -639,14 +626,14 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = buildInteractionQuery(params, QueryType.forParams(params));
-        assertThat(query.getVersionedQuery(), is(EXPECTED_CYPHER_VERSION +
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
                 "MATCH (sourceTaxon:Taxon)<-[:CLASSIFIED_AS]-(sourceSpecimen:Specimen)-[interaction:PATHOGEN_OF]->(targetSpecimen:Specimen)-[:CLASSIFIED_AS]->(targetTaxon:Taxon), " +
                 "(sourceSpecimen:Specimen)<-[collected_rel:COLLECTED]-(study:Reference)-[:IN_DATASET]->(dataset:Dataset) " +
                 "OPTIONAL MATCH (sourceSpecimen:Specimen)-[:COLLECTED_AT]->(loc:Location) " +
                 "RETURN " +
                 "sourceTaxon.name as source_taxon_name" +
                 ",targetTaxon.name as target_taxon_name" +
-                ",collected_rel.eventDate as event_date"));
+                ",collected_rel.eventDate as event_date");
         assertThat(query.getParams().toString(), is(is("{}")));
 
     }
@@ -663,7 +650,7 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = buildInteractionQuery(params, QueryType.forParams(params));
-        assertThat(query.getVersionedQuery(), is(EXPECTED_CYPHER_VERSION +
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
                 "MATCH (sourceTaxon:Taxon)<-[:CLASSIFIED_AS]-(sourceSpecimen:Specimen)-[interaction:PATHOGEN_OF]->(targetSpecimen:Specimen)-[:CLASSIFIED_AS]->(targetTaxon:Taxon), " +
                 "(sourceSpecimen:Specimen)<-[collected_rel:COLLECTED]-(study:Reference)-[:IN_DATASET]->(dataset:Dataset) " +
                 "WHERE (sourceTaxon.externalIds IS NOT NULL AND (sourceTaxon.externalIds CONTAINS '| ' + $source_taxon_name_0 + ' |')) " +
@@ -671,7 +658,7 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
                 "RETURN " +
                 "sourceTaxon.name as source_taxon_name" +
                 ",targetTaxon.name as target_taxon_name" +
-                ",collected_rel.eventDate as event_date"));
+                ",collected_rel.eventDate as event_date");
         assertThat(query.getParams().toString(),
                 is("{source_taxon_name_0=Ariopsis felis}"));
 
@@ -689,12 +676,11 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = buildInteractionQuery(params, MULTI_TAXON_DISTINCT);
-        assertThat(query.getVersionedQuery(), is(
-                EXPECTED_ACCORDING_TO_MATCH_CLAUSE +
-                        EXPECTED_MATCH_CLAUSE_DISTINCT +
-                        "WHERE " + hasTargetTaxon("Arthropoda") +
-                        "WITH distinct targetTaxon, interaction.label as iType, sourceTaxon " +
-                        "RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name"));
+        assertVersionedQuery(EXPECTED_ACCORDING_TO_MATCH_CLAUSE +
+                EXPECTED_MATCH_CLAUSE_DISTINCT +
+                "WHERE " + hasTargetTaxon("Arthropoda") +
+                "WITH distinct targetTaxon, interaction.label as iType, sourceTaxon " +
+                "RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name");
         assertThat(query.getParams().toString(), is(is("{" +
                 "according_to_0=http://inaturalist.org/bla, " +
                 "target_taxon_name_0=Arthropoda" +
@@ -711,10 +697,10 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = buildInteractionQuery(params, MULTI_TAXON_DISTINCT_BY_NAME_ONLY);
-        assertThat(query.getVersionedQuery(), is(EXPECTED_CYPHER_VERSION +
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
                 "MATCH (sourceTaxon:Taxon)-[interaction:" + InteractUtil.interactionsCypherClause(RELATED_TO) + "]->(targetTaxon:Taxon) " +
                 "WHERE (targetTaxon.externalIds IS NOT NULL AND (targetTaxon.externalIds CONTAINS '| ' + $target_taxon_name_0 + ' |')) " +
-                "RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name"));
+                "RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name");
         Map<String, String> expected = new HashMap<String, String>() {{
             put("target_taxon_name_0", "Arthropoda");
         }};
@@ -768,11 +754,10 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = buildInteractionQuery(params, MULTI_TAXON_DISTINCT_BY_NAME_ONLY);
-        assertThat(query.getVersionedQuery(), is(EXPECTED_CYPHER_VERSION +
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
                 "MATCH (sourceTaxon:Taxon)-[interaction:" + InteractUtil.interactionsCypherClause(RELATED_TO) + "]->(targetTaxon:Taxon) " +
                 "WHERE (targetTaxon.externalIds IS NOT NULL AND (targetTaxon.externalIds CONTAINS '| ' + $target_taxon_name_0 + ' |')) " +
-                "RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name,interaction.count as number_of_interactions"
-        ));
+                "RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name,interaction.count as number_of_interactions");
         Map<String, String> expected = new HashMap<String, String>() {{
             put("target_taxon_name_0", "Arthropoda");
         }};
@@ -790,14 +775,14 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = buildInteractionQuery(params, MULTI_TAXON_DISTINCT);
-        assertThat(query.getVersionedQuery(), is(EXPECTED_CYPHER_VERSION +
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
                 "MATCH (study:Reference)-[:IN_DATASET]->(dataset:Dataset) WHERE dataset.namespace IN [$according_to_0] " +
                 "WITH study " +
                 "MATCH (sourceTaxon:Taxon)<-[:CLASSIFIED_AS]-(sourceSpecimen:Specimen)-[interaction:" + createInteractionTypeSelector(Collections.emptyList()) + "]" +
                 "->(targetSpecimen:Specimen)-[:CLASSIFIED_AS]->(targetTaxon:Taxon), (sourceSpecimen:Specimen)<-[collected_rel:COLLECTED]-(study:Reference)-[:IN_DATASET]->(dataset:Dataset) " +
                 "WHERE (targetTaxon.externalIds IS NOT NULL AND (targetTaxon.externalIds CONTAINS '| ' + $target_taxon_name_0 + ' |')) " +
                 "WITH distinct targetTaxon, interaction.label as iType, sourceTaxon, count(interaction) as interactionCount, count(distinct(id(study))) as studyCount, count(distinct(dataset.citation)) as sourceCount " +
-                "RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name,interactionCount as number_of_interactions,studyCount as number_of_studies,sourceCount as number_of_sources"));
+                "RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name,interactionCount as number_of_interactions,studyCount as number_of_studies,sourceCount as number_of_sources");
         Map<String, String> expected = new TreeMap<String, String>() {{
             put("according_to_0", "some/namespace");
             put("target_taxon_name_0", "Arthropoda");
@@ -816,7 +801,7 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = buildInteractionQuery(params, MULTI_TAXON_DISTINCT);
-        assertThat(query.getVersionedQuery(), is(EXPECTED_CYPHER_VERSION +
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
                 "MATCH (study:Reference)-[:IN_DATASET]->(dataset:Dataset) WHERE dataset.namespace IN [$according_to_0] " +
                 "WITH study " +
                 "MATCH (sourceTaxon:Taxon)<-[:CLASSIFIED_AS]-(sourceSpecimen:Specimen)-[interaction:" + createInteractionTypeSelector(Collections.emptyList()) + "]" +
@@ -833,7 +818,7 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
                 "targetTaxon.name as target_taxon_name," +
                 "interactionCount as number_of_interactions," +
                 "studyCount as number_of_studies," +
-                "sourceCount as number_of_sources"));
+                "sourceCount as number_of_sources");
         Map<String, String> expected = new TreeMap<String, String>() {{
             put("according_to_0", "some/namespace");
             put("target_taxon_name_0", "Arthropoda");
@@ -853,25 +838,24 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = buildInteractionQuery(params, MULTI_TAXON_DISTINCT);
-        assertThat(query.getVersionedQuery(), is(
-                EXPECTED_ACCORDING_TO_MATCH_CLAUSE +
-                        "MATCH (sourceTaxon:Taxon)<-[:CLASSIFIED_AS]-(sourceSpecimen:Specimen)-[interaction:" + createInteractionTypeSelector(Collections.emptyList()) + "]" +
-                        "->(targetSpecimen:Specimen)-[:CLASSIFIED_AS]->(targetTaxon:Taxon), " +
-                        "(sourceSpecimen:Specimen)<-[collected_rel:COLLECTED]-(study:Reference)-[:IN_DATASET]->(dataset:Dataset) " +
-                        "WHERE (targetTaxon.externalIds IS NOT NULL AND (targetTaxon.externalIds CONTAINS '| ' + $target_taxon_name_0 + ' |')) " +
-                        "WITH " +
-                        "distinct targetTaxon, " +
-                        "interaction.label as iType, " +
-                        "sourceTaxon, " +
-                        "count(interaction) as interactionCount, " +
-                        "count(distinct(id(study))) as studyCount, " +
-                        "count(distinct(dataset.citation)) as sourceCount " +
-                        "RETURN " +
-                        "sourceTaxon.name as source_taxon_name," +
-                        "targetTaxon.name as target_taxon_name," +
-                        "interactionCount as number_of_interactions," +
-                        "studyCount as number_of_studies," +
-                        "sourceCount as number_of_sources"));
+        assertVersionedQuery(EXPECTED_ACCORDING_TO_MATCH_CLAUSE +
+                "MATCH (sourceTaxon:Taxon)<-[:CLASSIFIED_AS]-(sourceSpecimen:Specimen)-[interaction:" + createInteractionTypeSelector(Collections.emptyList()) + "]" +
+                "->(targetSpecimen:Specimen)-[:CLASSIFIED_AS]->(targetTaxon:Taxon), " +
+                "(sourceSpecimen:Specimen)<-[collected_rel:COLLECTED]-(study:Reference)-[:IN_DATASET]->(dataset:Dataset) " +
+                "WHERE (targetTaxon.externalIds IS NOT NULL AND (targetTaxon.externalIds CONTAINS '| ' + $target_taxon_name_0 + ' |')) " +
+                "WITH " +
+                "distinct targetTaxon, " +
+                "interaction.label as iType, " +
+                "sourceTaxon, " +
+                "count(interaction) as interactionCount, " +
+                "count(distinct(id(study))) as studyCount, " +
+                "count(distinct(dataset.citation)) as sourceCount " +
+                "RETURN " +
+                "sourceTaxon.name as source_taxon_name," +
+                "targetTaxon.name as target_taxon_name," +
+                "interactionCount as number_of_interactions," +
+                "studyCount as number_of_studies," +
+                "sourceCount as number_of_sources");
         Map<String, String> expected = new HashMap<String, String>() {{
             put("target_taxon_name_0", "Arthropoda");
             put("according_to_0", "someSource");
@@ -890,10 +874,10 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = buildInteractionQuery(params, MULTI_TAXON_DISTINCT_BY_NAME_ONLY);
-        assertThat(query.getVersionedQuery(), is(EXPECTED_CYPHER_VERSION +
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
                 "MATCH (sourceTaxon:Taxon)-[interaction:" + InteractUtil.interactionsCypherClause(RELATED_TO) + "]->(targetTaxon:Taxon) " +
                 "WHERE (targetTaxon.name IS NOT NULL AND targetTaxon.name IN [$target_taxon_name_0]) " +
-                "RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name,interaction.count as number_of_interactions"));
+                "RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name,interaction.count as number_of_interactions");
         Map<String, String> expected = new HashMap<String, String>() {{
             put("target_taxon_name_0", "Arthropoda");
         }};
@@ -911,10 +895,10 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = buildInteractionQuery(params, MULTI_TAXON_DISTINCT_BY_NAME_ONLY);
-        assertThat(query.getVersionedQuery(), is(EXPECTED_CYPHER_VERSION +
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
                 "MATCH (sourceTaxon:Taxon)-[interaction:" + InteractUtil.interactionsCypherClause(RELATED_TO) + "]->(targetTaxon:Taxon) " +
                 "WHERE (targetTaxon.name IS NOT NULL AND targetTaxon.name IN [$target_taxon_name_0]) " +
-                "RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name,interaction.count as number_of_interactions"));
+                "RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name,interaction.count as number_of_interactions");
         Map<String, String> expected = new HashMap<String, String>() {{
             put("target_taxon_name_0", "Arthropoda");
         }};
@@ -931,10 +915,10 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = buildInteractionQuery(params, MULTI_TAXON_DISTINCT_BY_NAME_ONLY);
-        assertThat(query.getVersionedQuery(), is(EXPECTED_CYPHER_VERSION +
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
                 "MATCH (sourceTaxon:Taxon)-[interaction:" + InteractUtil.interactionsCypherClause(RELATED_TO) + "]->(targetTaxon:Taxon) " +
                 "WHERE (targetTaxon.externalIds IS NOT NULL AND (targetTaxon.externalIds CONTAINS '| ' + $target_taxon_name_0 + ' |')) " +
-                "RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name,interaction.label as interaction_type"));
+                "RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name,interaction.label as interaction_type");
         Map<String, String> expected = new HashMap<String, String>() {{
             put("target_taxon_name_0", "Arthropoda");
         }};
@@ -953,12 +937,11 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = buildInteractionQuery(params, MULTI_TAXON_DISTINCT_BY_NAME_ONLY);
-        assertThat(query.getVersionedQuery(), is(EXPECTED_CYPHER_VERSION +
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
                 "MATCH (sourceTaxon:Taxon)-[interaction:ENDOPARASITE_OF]->(targetTaxon:Taxon) " +
                 "WHERE " + hasTargetTaxon("Arthropoda") +
                 "AND (sourceTaxon.externalIds IS NOT NULL AND (sourceTaxon.externalIds CONTAINS '| ' + $source_taxon_name_0 + ' |')) " +
-                "RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name,interaction.count as number_of_interactions"
-        ));
+                "RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name,interaction.count as number_of_interactions");
         Map<String, String> expected = new HashMap<String, String>() {{
             put("source_taxon_name_0", "Mammalia");
             put("target_taxon_name_0", "Arthropoda");
@@ -977,14 +960,13 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = buildInteractionQuery(params, MULTI_TAXON_DISTINCT);
-        assertThat(query.getVersionedQuery(), is(
-                EXPECTED_CYPHER_VERSION +
-                        "MATCH (x:Reference)-[:IN_DATASET|HAS_DOI|HAS_EXTERNAL_ID*]->(externalId:ExternalId) " +
-                        "WHERE externalId.externalId IN [$according_to_0, $according_to_1]" +
-                        " WITH x as study " +
-                        EXPECTED_MATCH_CLAUSE_DISTINCT +
-                        "WHERE " + hasTargetTaxon("Arthropoda") +
-                        "WITH distinct targetTaxon, interaction.label as iType, sourceTaxon RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name"));
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
+                "MATCH (x:Reference)-[:IN_DATASET|HAS_DOI|HAS_EXTERNAL_ID*]->(externalId:ExternalId) " +
+                "WHERE externalId.externalId IN [$according_to_0, $according_to_1]" +
+                " WITH x as study " +
+                EXPECTED_MATCH_CLAUSE_DISTINCT +
+                "WHERE " + hasTargetTaxon("Arthropoda") +
+                "WITH distinct targetTaxon, interaction.label as iType, sourceTaxon RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name");
         assertThat(query.getParams().toString(), is(is("{" +
                 "according_to_0=http://inaturalist.org/bla, " +
                 "according_to_1=http://inaturalist.org/bla2, " +
@@ -1003,12 +985,11 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = buildInteractionQuery(params, MULTI_TAXON_DISTINCT);
-        assertThat(query.getVersionedQuery(), is(
-                EXPECTED_ACCORDING_TO_MATCH_CLAUSE +
-                        EXPECTED_MATCH_CLAUSE_DISTINCT +
-                        "WHERE " + hasTaxon("Arthropoda", "source") +
-                        "WITH distinct targetTaxon, interaction.label as iType, sourceTaxon " +
-                        "RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name"));
+        assertVersionedQuery(EXPECTED_ACCORDING_TO_MATCH_CLAUSE +
+                EXPECTED_MATCH_CLAUSE_DISTINCT +
+                "WHERE " + hasTaxon("Arthropoda", "source") +
+                "WITH distinct targetTaxon, interaction.label as iType, sourceTaxon " +
+                "RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name");
         assertThat(query.getParams().toString(), is(is("{" +
                 "according_to_0=foo, " +
                 "source_taxon_name_0=Arthropoda" +
@@ -1027,11 +1008,10 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = buildInteractionQuery(params, MULTI_TAXON_DISTINCT);
-        assertThat(query.getVersionedQuery(), is(
-                EXPECTED_ACCORDING_TO_MATCH_CLAUSE +
-                        EXPECTED_MATCH_CLAUSE_DISTINCT_REFUTING +
-                        "WHERE " + hasTaxon("Arthropoda", "source") +
-                        "WITH distinct targetTaxon, interaction.label as iType, sourceTaxon RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name"));
+        assertVersionedQuery(EXPECTED_ACCORDING_TO_MATCH_CLAUSE +
+                EXPECTED_MATCH_CLAUSE_DISTINCT_REFUTING +
+                "WHERE " + hasTaxon("Arthropoda", "source") +
+                "WITH distinct targetTaxon, interaction.label as iType, sourceTaxon RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name");
         assertThat(query.getParams().toString(), is(is("{according_to_0=foo, source_taxon_name_0=Arthropoda}")));
     }
 
@@ -1047,11 +1027,10 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = buildInteractionQuery(params, MULTI_TAXON_DISTINCT);
-        assertThat(query.getVersionedQuery(), is(
-                EXPECTED_ACCORDING_TO_MATCH_CLAUSE +
-                        EXPECTED_MATCH_CLAUSE_DISTINCT_REFUTING_AND_SUPPORTING +
-                        "WHERE " + hasTaxon("Arthropoda", "source") +
-                        "WITH distinct targetTaxon, interaction.label as iType, sourceTaxon RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name"));
+        assertVersionedQuery(EXPECTED_ACCORDING_TO_MATCH_CLAUSE +
+                EXPECTED_MATCH_CLAUSE_DISTINCT_REFUTING_AND_SUPPORTING +
+                "WHERE " + hasTaxon("Arthropoda", "source") +
+                "WITH distinct targetTaxon, interaction.label as iType, sourceTaxon RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name");
         assertThat(query.getParams().toString(), is(is("{" +
                 "according_to_0=foo, " +
                 "source_taxon_name_0=Arthropoda" +
@@ -1070,11 +1049,10 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = buildInteractionQuery(params, MULTI_TAXON_DISTINCT);
-        assertThat(query.getVersionedQuery(), is(
-                EXPECTED_ACCORDING_TO_MATCH_CLAUSE +
-                        EXPECTED_MATCH_CLAUSE_DISTINCT +
-                        "WHERE (sourceTaxon.name IS NOT NULL AND sourceTaxon.name IN [$source_taxon_name_0]) " +
-                        "WITH distinct targetTaxon, interaction.label as iType, sourceTaxon RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name"));
+        assertVersionedQuery(EXPECTED_ACCORDING_TO_MATCH_CLAUSE +
+                EXPECTED_MATCH_CLAUSE_DISTINCT +
+                "WHERE (sourceTaxon.name IS NOT NULL AND sourceTaxon.name IN [$source_taxon_name_0]) " +
+                "WITH distinct targetTaxon, interaction.label as iType, sourceTaxon RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name");
         assertThat(query.getParams().toString(), is(is("{" +
                 "according_to_0=foo, " +
                 "source_taxon_name_0=Arthropoda" +
@@ -1093,12 +1071,11 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = buildInteractionQuery(params, MULTI_TAXON_DISTINCT);
-        assertThat(query.getVersionedQuery(), is(
-                EXPECTED_ACCORDING_TO_MATCH_CLAUSE +
-                        EXPECTED_MATCH_CLAUSE_DISTINCT +
-                        "WHERE (sourceTaxon.name IS NOT NULL AND sourceTaxon.name IN [$source_taxon_name_0]) " +
-                        "WITH distinct targetTaxon, interaction.label as iType, sourceTaxon " +
-                        "RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name"));
+        assertVersionedQuery(EXPECTED_ACCORDING_TO_MATCH_CLAUSE +
+                EXPECTED_MATCH_CLAUSE_DISTINCT +
+                "WHERE (sourceTaxon.name IS NOT NULL AND sourceTaxon.name IN [$source_taxon_name_0]) " +
+                "WITH distinct targetTaxon, interaction.label as iType, sourceTaxon " +
+                "RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name");
         assertThat(query.getParams().toString(), is(is("{" +
                 "according_to_0=foo, " +
                 "source_taxon_name_0=Arthropoda" +
@@ -1117,12 +1094,12 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = buildInteractionQuery(params, MULTI_TAXON_ALL);
-        assertThat(query.getVersionedQuery(), is(EXPECTED_CYPHER_VERSION +
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
                 EXPECTED_MATCH_CLAUSE_ALL +
                 "WHERE (targetTaxon.name IS NOT NULL AND targetTaxon.name IN [$target_taxon_name_0]) " +
                 "AND (sourceTaxon.name IS NOT NULL AND sourceTaxon.name IN [$source_taxon_name_0]) " +
                 "OPTIONAL MATCH (sourceSpecimen:Specimen)-[:COLLECTED_AT]->(loc:Location) " +
-                "RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name"));
+                "RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name");
         assertThat(query.getParams().toString(), is(is("{" +
                 "source_taxon_name_0=Arthropoda, " +
                 "target_taxon_name_0=Insecta" +
@@ -1157,12 +1134,12 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = buildInteractionQuery(params, MULTI_TAXON_ALL);
-        assertThat(query.getVersionedQuery(), is(EXPECTED_CYPHER_VERSION +
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
                 EXPECTED_MATCH_CLAUSE_ALL +
                 "WHERE (targetTaxon.name IS NOT NULL AND targetTaxon.name IN [$target_taxon_name_0]) " +
                 "AND (sourceTaxon.externalId IS NOT NULL AND sourceTaxon.externalId IN [$source_taxon_name_0]) " +
                 "OPTIONAL MATCH (sourceSpecimen:Specimen)-[:COLLECTED_AT]->(loc:Location) " +
-                "RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name"));
+                "RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name");
         assertThat(query.getParams().toString(), is(is("{" +
                 "source_taxon_name_0=EOL:123, " +
                 "target_taxon_name_0=Insecta" +
@@ -1181,12 +1158,12 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = buildInteractionQuery(params, MULTI_TAXON_ALL);
-        assertThat(query.getVersionedQuery(), is(EXPECTED_CYPHER_VERSION +
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
                 EXPECTED_MATCH_CLAUSE_ALL +
                 "WHERE (targetTaxon.name IS NOT NULL AND targetTaxon.name IN [$target_taxon_name_0]) " +
                 "AND (sourceTaxon.name IS NOT NULL AND sourceTaxon.name IN [$source_taxon_name_1]) OR (sourceTaxon.externalId IS NOT NULL AND sourceTaxon.externalId IN [$source_taxon_name_0]) " +
                 "OPTIONAL MATCH (sourceSpecimen:Specimen)-[:COLLECTED_AT]->(loc:Location) " +
-                "RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name"));
+                "RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name");
         assertThat(query.getParams().toString(),
                 is("{" +
                         "source_taxon_name_0=EOL:123, " +
@@ -1207,12 +1184,12 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = buildInteractionQuery(params, MULTI_TAXON_ALL);
-        assertThat(query.getVersionedQuery(), is(EXPECTED_CYPHER_VERSION +
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
                 EXPECTED_MATCH_CLAUSE_ALL +
                 "WHERE (targetTaxon.name IS NOT NULL AND targetTaxon.name IN [$target_taxon_name_1]) OR (targetTaxon.externalId IS NOT NULL AND targetTaxon.externalId IN [$target_taxon_name_0]) " +
                 "AND (sourceTaxon.name IS NOT NULL AND sourceTaxon.name IN [$source_taxon_name_0]) " +
                 "OPTIONAL MATCH (sourceSpecimen:Specimen)-[:COLLECTED_AT]->(loc:Location) " +
-                "RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name"));
+                "RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name");
         assertThat(query.getParams().toString(), is(is("{" +
                 "source_taxon_name_0=Arthropoda, " +
                 "target_taxon_name_0=EOL:123, " +
@@ -1233,12 +1210,12 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = buildInteractionQuery(params, MULTI_TAXON_ALL);
-        assertThat(query.getVersionedQuery(), is(EXPECTED_CYPHER_VERSION +
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
                 EXPECTED_MATCH_CLAUSE_ALL +
                 "WHERE (targetTaxon.name IS NOT NULL AND targetTaxon.name IN [$target_taxon_name_0,$target_taxon_name_1]) " +
                 "AND (sourceTaxon.name IS NOT NULL AND sourceTaxon.name IN [$source_taxon_name_0]) " +
                 "OPTIONAL MATCH (sourceSpecimen:Specimen)-[:COLLECTED_AT]->(loc:Location) " +
-                "RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name"));
+                "RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name");
         assertThat(query.getParams().toString(),
                 is("{" +
                         "source_taxon_name_0=Arthropoda, " +
@@ -1256,10 +1233,9 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = buildInteractionQuery(params, MULTI_TAXON_DISTINCT);
-        assertThat(query.getVersionedQuery(), is(
-                EXPECTED_ACCORDING_TO_MATCH_CLAUSE +
-                        EXPECTED_MATCH_CLAUSE_DISTINCT +
-                        "WITH distinct targetTaxon, interaction.label as iType, sourceTaxon RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name"));
+        assertVersionedQuery(EXPECTED_ACCORDING_TO_MATCH_CLAUSE +
+                EXPECTED_MATCH_CLAUSE_DISTINCT +
+                "WITH distinct targetTaxon, interaction.label as iType, sourceTaxon RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name");
         assertThat(query.getParams().toString(), is(is("{according_to_0=foo}")));
     }
 
@@ -1273,13 +1249,12 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = buildInteractionQuery(params, MULTI_TAXON_DISTINCT);
-        assertThat(query.getVersionedQuery(), is(
-                EXPECTED_CYPHER_VERSION +
-                        "MATCH (x:Reference)-[:IN_DATASET|HAS_DOI|HAS_EXTERNAL_ID*]->(externalId:ExternalId) " +
-                        "WHERE externalId.externalId IN [$according_to_0, $according_to_1]" +
-                        " WITH x as study " +
-                        EXPECTED_MATCH_CLAUSE_DISTINCT +
-                        "WITH distinct targetTaxon, interaction.label as iType, sourceTaxon RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name"));
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
+                "MATCH (x:Reference)-[:IN_DATASET|HAS_DOI|HAS_EXTERNAL_ID*]->(externalId:ExternalId) " +
+                "WHERE externalId.externalId IN [$according_to_0, $according_to_1]" +
+                " WITH x as study " +
+                EXPECTED_MATCH_CLAUSE_DISTINCT +
+                "WITH distinct targetTaxon, interaction.label as iType, sourceTaxon RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name");
         assertThat(query.getParams().toString(), is(is("{according_to_0=foo, according_to_1=gomexsi.edu}")));
     }
 
@@ -1295,12 +1270,12 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = buildInteractionQuery(params, MULTI_TAXON_DISTINCT);
-        assertThat(query.getVersionedQuery(), is(EXPECTED_CYPHER_VERSION +
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
                 EXPECTED_MATCH_CLAUSE_SPATIAL +
                 "WHERE loc.lnglat IS NOT NULL AND point.withinBBox(loc.lnglat, POINT({longitude: -67.87, latitude: 12.79}), POINT({longitude: -57.08, latitude: 23.32})) " +
                 "AND " + hasTargetTaxon("Arthropoda") +
                 "AND (sourceTaxon.externalIds IS NOT NULL AND (sourceTaxon.externalIds CONTAINS '| ' + $source_taxon_name_0 + ' |' OR sourceTaxon.externalIds CONTAINS '| ' + $source_taxon_name_1 + ' |')) " +
-                "WITH distinct targetTaxon, interaction.label as iType, sourceTaxon RETURN targetTaxon.name as target_taxon_name,sourceTaxon.name as source_taxon_name,sourceTaxon.pathNames as source_taxon_path_ranks"));
+                "WITH distinct targetTaxon, interaction.label as iType, sourceTaxon RETURN targetTaxon.name as target_taxon_name,sourceTaxon.name as source_taxon_name,sourceTaxon.pathNames as source_taxon_path_ranks");
         assertThat(query.getParams().toString(), is(is("{" +
                 "source_taxon_name_0=Actinopterygii, " +
                 "source_taxon_name_1=Chordata, " +
@@ -1319,11 +1294,11 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = buildInteractionQuery(params, MULTI_TAXON_ALL);
-        assertThat(query.getVersionedQuery(), is(EXPECTED_CYPHER_VERSION +
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
                 EXPECTED_MATCH_CLAUSE_ALL +
                 "WHERE " + hasTargetTaxon("Arthropoda") + "AND " + hasTaxon("Enhydra", "source") +
                 "OPTIONAL MATCH (sourceSpecimen:Specimen)-[:COLLECTED_AT]->(loc:Location) " +
-                "RETURN targetTaxon.name as target_taxon_name,study.citation as study_citation"));
+                "RETURN targetTaxon.name as target_taxon_name,study.citation as study_citation");
         assertThat(query.getParams().toString(), is(is("{" +
                 "source_taxon_name_0=Enhydra, " +
                 "target_taxon_name_0=Arthropoda" +
@@ -1339,12 +1314,12 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = CypherQueryBuilder.createDistinctTaxaInLocationQuery(params);
-        assertThat(query.getVersionedQuery(), is(EXPECTED_CYPHER_VERSION +
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
                 "MATCH (loc:Location) " +
                 "WHERE loc.lnglat IS NOT NULL AND point.withinBBox(loc.lnglat, POINT({longitude: -67.87, latitude: 12.79}), POINT({longitude: -57.08, latitude: 23.32})) " +
                 "WITH loc " +
                 "MATCH (taxon:Taxon)<-[:CLASSIFIED_AS]-(specimen:Specimen)-[:COLLECTED_AT]->(loc:Location) " +
-                "RETURN distinct(taxon.name) as taxon_name, taxon.commonNames as taxon_common_names, taxon.externalId as taxon_external_id, taxon.path as taxon_path, taxon.pathIds as taxon_path_ids, taxon.pathNames as taxon_path_ranks"));
+                "RETURN distinct(taxon.name) as taxon_name, taxon.commonNames as taxon_common_names, taxon.externalId as taxon_external_id, taxon.path as taxon_path, taxon.pathIds as taxon_path_ids, taxon.pathNames as taxon_path_ranks");
         assertThat(query.getParams().isEmpty(), is(true));
     }
 
@@ -1358,12 +1333,12 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = CypherQueryBuilder.createDistinctTaxaInLocationQuery(params);
-        assertThat(query.getVersionedQuery(), is(EXPECTED_CYPHER_VERSION +
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
                 "MATCH (loc:Location) " +
                 "WHERE loc.lnglat IS NOT NULL AND point.withinBBox(loc.lnglat, POINT({longitude: -67.87, latitude: 12.79}), POINT({longitude: -57.08, latitude: 23.32})) " +
                 "WITH loc " +
                 "MATCH (taxon:Taxon)<-[:CLASSIFIED_AS]-(specimen:Specimen)-[:COLLECTED_AT]->(loc:Location), (taxon:Taxon)-[:" + InteractUtil.interactionsCypherClause(PREYS_UPON, PARASITE_OF) + "]->(otherTaxon:Taxon) " +
-                "RETURN distinct(taxon.name) as taxon_name, taxon.commonNames as taxon_common_names, taxon.externalId as taxon_external_id, taxon.path as taxon_path, taxon.pathIds as taxon_path_ids, taxon.pathNames as taxon_path_ranks"));
+                "RETURN distinct(taxon.name) as taxon_name, taxon.commonNames as taxon_common_names, taxon.externalId as taxon_external_id, taxon.path as taxon_path, taxon.pathIds as taxon_path_ids, taxon.pathNames as taxon_path_ranks");
         assertThat(query.getParams().isEmpty(), is(true));
     }
 
@@ -1401,12 +1376,12 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = CypherQueryBuilder.createDistinctTaxaInLocationQuery(params);
-        assertThat(query.getVersionedQuery(), is(EXPECTED_CYPHER_VERSION +
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
                 "MATCH (loc:Location) " +
                 "WHERE loc.lnglat IS NOT NULL AND point.withinBBox(loc.lnglat, POINT({longitude: -67.87, latitude: 12.79}), POINT({longitude: -57.08, latitude: 23.32})) " +
                 "WITH loc " +
                 "MATCH (taxon:Taxon)<-[:CLASSIFIED_AS]-(specimen:Specimen)-[:COLLECTED_AT]->(loc:Location), (taxon:Taxon)-[:" + InteractUtil.interactionsCypherClause(KILLS, PARASITE_OF) + "]->(otherTaxon:Taxon) " +
-                "RETURN distinct(taxon.name) as taxon_name, taxon.commonNames as taxon_common_names, taxon.externalId as taxon_external_id, taxon.path as taxon_path, taxon.pathIds as taxon_path_ids, taxon.pathNames as taxon_path_ranks"));
+                "RETURN distinct(taxon.name) as taxon_name, taxon.commonNames as taxon_common_names, taxon.externalId as taxon_external_id, taxon.path as taxon_path, taxon.pathIds as taxon_path_ids, taxon.pathNames as taxon_path_ranks");
         assertThat(query.getParams().isEmpty(), is(true));
     }
 
@@ -1421,12 +1396,12 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = CypherQueryBuilder.createDistinctTaxaInLocationQuery(params);
-        assertThat(query.getVersionedQuery(), is(EXPECTED_CYPHER_VERSION +
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
                 "MATCH (loc:Location) " +
                 "WHERE loc.lnglat IS NOT NULL AND point.withinBBox(loc.lnglat, POINT({longitude: -67.87, latitude: 12.79}), POINT({longitude: -57.08, latitude: 23.32})) " +
                 "WITH loc " +
                 "MATCH (taxon:Taxon)<-[:CLASSIFIED_AS]-(specimen:Specimen)-[:COLLECTED_AT]->(loc:Location), (taxon:Taxon)-[:" + InteractUtil.interactionsCypherClause(PREYS_UPON, PARASITE_OF) + "]->(otherTaxon:Taxon) " +
-                "RETURN distinct(taxon.name) as taxon_name"));
+                "RETURN distinct(taxon.name) as taxon_name");
         assertThat(query.getParams().isEmpty(), is(true));
     }
 
@@ -1438,9 +1413,9 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = CypherQueryBuilder.createDistinctTaxaInLocationQuery(params);
-        assertThat(query.getVersionedQuery(), is(EXPECTED_CYPHER_VERSION +
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
                 "MATCH (taxon:Taxon) " +
-                "RETURN distinct(taxon.name) as taxon_name, taxon.commonNames as taxon_common_names, taxon.externalId as taxon_external_id, taxon.path as taxon_path, taxon.pathIds as taxon_path_ids, taxon.pathNames as taxon_path_ranks"));
+                "RETURN distinct(taxon.name) as taxon_name, taxon.commonNames as taxon_common_names, taxon.externalId as taxon_external_id, taxon.path as taxon_path, taxon.pathIds as taxon_path_ids, taxon.pathNames as taxon_path_ranks");
         assertThat(query.getParams().isEmpty(), is(true));
     }
 
@@ -1453,9 +1428,9 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = CypherQueryBuilder.createDistinctTaxaInLocationQuery(params);
-        assertThat(query.getVersionedQuery(), is(EXPECTED_CYPHER_VERSION +
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
                 "MATCH (taxon:Taxon)-[:" + InteractUtil.interactionsCypherClause(PREYS_UPON, PARASITE_OF) + "]->(otherTaxon:Taxon) " +
-                "RETURN distinct(taxon.name) as taxon_name, taxon.commonNames as taxon_common_names, taxon.externalId as taxon_external_id, taxon.path as taxon_path, taxon.pathIds as taxon_path_ids, taxon.pathNames as taxon_path_ranks"));
+                "RETURN distinct(taxon.name) as taxon_name, taxon.commonNames as taxon_common_names, taxon.externalId as taxon_external_id, taxon.path as taxon_path, taxon.pathIds as taxon_path_ids, taxon.pathNames as taxon_path_ranks");
         assertThat(query.getParams().isEmpty(), is(true));
     }
 
@@ -1468,10 +1443,10 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = buildInteractionQuery(params, MULTI_TAXON_ALL);
-        assertThat(query.getVersionedQuery(), is(EXPECTED_CYPHER_VERSION +
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
                 EXPECTED_MATCH_CLAUSE_SPATIAL +
                 "WHERE loc.lnglat IS NOT NULL AND point.withinBBox(loc.lnglat, POINT({longitude: -67.87, latitude: 12.79}), POINT({longitude: -57.08, latitude: 23.32})) " +
-                EXPECTED_RETURN_CLAUSE));
+                EXPECTED_RETURN_CLAUSE);
         assertThat(query.getParams().isEmpty(), is(true));
     }
 
@@ -1484,10 +1459,10 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = buildInteractionQuery(params, MULTI_TAXON_DISTINCT);
-        assertThat(query.getVersionedQuery(), is(EXPECTED_CYPHER_VERSION +
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
                 EXPECTED_MATCH_CLAUSE_SPATIAL +
                 "WHERE loc.lnglat IS NOT NULL AND point.withinBBox(loc.lnglat, POINT({longitude: -67.87, latitude: 12.79}), POINT({longitude: -57.08, latitude: 23.32})) " +
-                EXPECTED_RETURN_CLAUSE_DISTINCT));
+                EXPECTED_RETURN_CLAUSE_DISTINCT);
         assertThat(query.getParams().isEmpty(), is(true));
     }
 
@@ -1507,7 +1482,7 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
                 "OPTIONAL MATCH (sourceSpecimen:Specimen)-[:COLLECTED_AT]->(loc:Location) " +
                 EXPECTED_RETURN_CLAUSE;
         query = buildInteractionQuery(params, MULTI_TAXON_ALL);
-        assertThat(query.getVersionedQuery(), is(expectedQuery));
+        assertVersionedQuery(expectedQuery);
         assertThat(query.getParams().toString(), is("{" +
                 "source_taxon_name_0=Actinopterygii, " +
                 "source_taxon_name_1=Chordata, " +
@@ -1529,7 +1504,7 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
                 "MATCH (sourceTaxon:Taxon)-[interaction:" + InteractUtil.interactionsCypherClause(RELATED_TO) + "]->(targetTaxon:Taxon) " +
                 "RETURN sourceTaxon.name as source_taxon_name,interaction.label as interaction_type,targetTaxon.name as target_taxon_name";
         query = buildInteractionQuery(params, MULTI_TAXON_DISTINCT_BY_NAME_ONLY);
-        assertThat(query.getVersionedQuery(), is(expectedQuery));
+        assertVersionedQuery(expectedQuery);
         assertThat(query.getParams().toString(), is("{}"));
     }
 
@@ -1547,7 +1522,7 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
                 "OPTIONAL MATCH (sourceSpecimen:Specimen)-[:COLLECTED_AT]->(loc:Location) " +
                 EXPECTED_RETURN_CLAUSE;
         query = buildInteractionQuery(params, MULTI_TAXON_ALL);
-        assertThat(query.getVersionedQuery(), is(expectedQuery));
+        assertVersionedQuery(expectedQuery);
         assertThat(query.getParams().toString(), is("{target_taxon_name_0=Arthropoda}"));
     }
 
@@ -1568,7 +1543,7 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
                 "OPTIONAL MATCH (sourceSpecimen:Specimen)-[:COLLECTED_AT]->(loc:Location) " +
                 EXPECTED_RETURN_CLAUSE;
         query = buildInteractionQuery(params, MULTI_TAXON_ALL);
-        assertThat(query.getVersionedQuery(), is(expectedQuery));
+        assertVersionedQuery(expectedQuery);
         assertThat(query.getParams().toString(), is("{" +
                 "source_taxon_name_0=Arthropoda, " +
                 "target_taxon_name_0=Mammalia" +
@@ -1591,7 +1566,7 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
                 "AND (sourceTaxon.externalIds IS NOT NULL AND (sourceTaxon.externalIds CONTAINS '| ' + $source_taxon_name_0 + ' |')) " +
                 EXPECTED_RETURN_CLAUSE_DISTINCT;
         query = buildInteractionQuery(params, MULTI_TAXON_DISTINCT);
-        assertThat(query.getVersionedQuery(), is(expectedQuery));
+        assertVersionedQuery(expectedQuery);
         assertThat(query.getParams().toString(), is("{" +
                 "source_taxon_name_0=Arthropoda, " +
                 "target_taxon_name_0=Mammalia" +
@@ -1616,7 +1591,7 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
                 "OPTIONAL MATCH (sourceSpecimen:Specimen)-[:COLLECTED_AT]->(loc:Location) " +
                 EXPECTED_RETURN_CLAUSE;
         query = buildInteractionQuery(params, MULTI_TAXON_ALL);
-        assertThat(query.getVersionedQuery(), is(expectedQuery));
+        assertVersionedQuery(expectedQuery);
         assertThat(query.getParams().toString(), is("{" +
                 "source_taxon_name_0=Arthropoda, " +
                 "target_taxon_name_0=Mammalia" +
@@ -1640,7 +1615,7 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
                 "OPTIONAL MATCH (sourceSpecimen:Specimen)-[:COLLECTED_AT]->(loc:Location) " +
                 EXPECTED_RETURN_CLAUSE;
         query = buildInteractionQuery(params, MULTI_TAXON_ALL);
-        assertThat(query.getVersionedQuery(), is(expectedQuery));
+        assertVersionedQuery(expectedQuery);
         assertThat(query.getParams().toString(), is("{" +
                 "source_taxon_name_0=Arthropoda, " +
                 "target_taxon_name_0=Mammalia" +
@@ -1665,7 +1640,7 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
                 "OPTIONAL MATCH (sourceSpecimen:Specimen)-[:COLLECTED_AT]->(loc:Location) " +
                 EXPECTED_RETURN_CLAUSE;
         query = buildInteractionQuery(params, MULTI_TAXON_ALL);
-        assertThat(query.getVersionedQuery(), is(expectedQuery));
+        assertVersionedQuery(expectedQuery);
         assertThat(query.getParams().toString(),
                 is("{" +
                         "source_taxon_name_0=Arthropoda, " +
@@ -1703,7 +1678,7 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
                 "OPTIONAL MATCH (sourceSpecimen:Specimen)-[:COLLECTED_AT]->(loc:Location) " +
                 EXPECTED_RETURN_CLAUSE;
         query = buildInteractionQuery(params, MULTI_TAXON_ALL);
-        assertThat(query.getVersionedQuery(), is(expectedQuery));
+        assertVersionedQuery(expectedQuery);
         assertThat(query.getParams().toString(), is("{" +
                 "source_taxon_name_0=Arthropoda, " +
                 "target_taxon_name_0=Mammalia" +
@@ -1727,7 +1702,7 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
                 "AND (sourceTaxon.externalIds IS NOT NULL AND (sourceTaxon.externalIds CONTAINS '| ' + $source_taxon_name_0 + ' |')) " +
                 "RETURN sourceTaxon.name as source_taxon_name,sourceTaxon.externalId as source_taxon_external_id,targetTaxon.name as target_taxon_name,targetTaxon.externalId as target_taxon_external_id,interaction.label as interaction_type,interaction.count as number_of_interactions";
         query = buildInteractionQuery(params, MULTI_TAXON_DISTINCT_BY_NAME_ONLY);
-        assertThat(query.getVersionedQuery(), is(expectedQuery));
+        assertVersionedQuery(expectedQuery);
         assertThat(query.getParams().toString(), is("{" +
                 "source_taxon_name_0=Animalia, " +
                 "target_taxon_name_0=Animalia" +
@@ -1751,7 +1726,7 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
                 "OPTIONAL MATCH (sourceSpecimen:Specimen)-[:COLLECTED_AT]->(loc:Location) " +
                 EXPECTED_RETURN_CLAUSE;
         query = buildInteractionQuery(params, MULTI_TAXON_ALL);
-        assertThat(query.getVersionedQuery(), is(expectedQuery));
+        assertVersionedQuery(expectedQuery);
         assertThat(query.getParams().toString(), is("{source_taxon_name_0=Actinopterygii, source_taxon_name_1=Chordata}"));
     }
 
@@ -1762,7 +1737,7 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
                 "OPTIONAL MATCH (sourceSpecimen:Specimen)-[:COLLECTED_AT]->(loc:Location) " +
                 EXPECTED_RETURN_CLAUSE;
         query = buildInteractionQuery(new HashMap<String, String[]>(), MULTI_TAXON_ALL);
-        assertThat(query.getVersionedQuery(), is(expectedQuery));
+        assertVersionedQuery(expectedQuery);
         assertThat(query.getParams().toString(), is("{}"));
     }
 
@@ -1775,14 +1750,14 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = buildInteractionQuery("Homo sapiens", "preysOn", "Plantae", params, SINGLE_TAXON_ALL);
-        assertThat(query.getVersionedQuery(), is(EXPECTED_CYPHER_VERSION +
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
                 "MATCH (sourceTaxon:Taxon)<-[:CLASSIFIED_AS]-(sourceSpecimen:Specimen)-[interaction:PREYS_UPON]->(targetSpecimen:Specimen)-[:CLASSIFIED_AS]->(targetTaxon:Taxon), " +
                 "(sourceSpecimen:Specimen)<-[collected_rel:COLLECTED]-(study:Reference)-[:IN_DATASET]->(dataset:Dataset), " +
                 "(sourceSpecimen:Specimen)-[:COLLECTED_AT]->(loc:Location) " +
                 "WHERE loc.lnglat IS NOT NULL AND point.withinBBox(loc.lnglat, POINT({longitude: -67.87, latitude: 12.79}), POINT({longitude: -57.08, latitude: 23.32})) " +
                 "AND " + HAS_TARGET_TAXON_PLANTAE +
                 "AND (sourceTaxon.externalIds IS NOT NULL AND (sourceTaxon.externalIds CONTAINS '| ' + $source_taxon_name_0 + ' |')) " +
-                expectedReturnClause()));
+                expectedReturnClause());
         assertThat(query.getParams().toString(),
                 is("{" +
                         "source_taxon_name_0=Homo sapiens, " +
@@ -1793,8 +1768,8 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
     @Test
     public void findPlantPreyObservationsWithoutLocation() {
         HashMap<String, String[]> params = new HashMap<String, String[]>();
-        CypherQuery query = buildInteractionQuery("Homo sapiens", "preysOn", "Plantae", params, SINGLE_TAXON_ALL);
-        assertThat(query.getVersionedQuery(), is(EXPECTED_CYPHER_VERSION +
+        query = buildInteractionQuery("Homo sapiens", "preysOn", "Plantae", params, SINGLE_TAXON_ALL);
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
                 "MATCH (sourceTaxon:Taxon)<-[:CLASSIFIED_AS]-(sourceSpecimen:Specimen)-[interaction:" + InteractUtil.interactionsCypherClause(PREYS_UPON) + "]->(targetSpecimen:Specimen)-[:CLASSIFIED_AS]->(targetTaxon:Taxon), " +
                 "(sourceSpecimen:Specimen)<-[collected_rel:COLLECTED]-(study:Reference)-[:IN_DATASET]->(dataset:Dataset) " +
                 "WHERE " +
@@ -1802,7 +1777,7 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
                 "AND " +
                 hasTaxon("Homo sapiens", "source") +
                 "OPTIONAL MATCH (sourceSpecimen:Specimen)-[:COLLECTED_AT]->(loc:Location) " +
-                expectedReturnClause()));
+                expectedReturnClause());
         assertThat(query.getParams().toString(),
                 is("{" +
                         "source_taxon_name_0=Homo sapiens, " +
@@ -1814,12 +1789,12 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
     public void findPlantParasiteObservationsWithoutLocation() {
         HashMap<String, String[]> params = new HashMap<String, String[]>();
         query = buildInteractionQuery("Homo sapiens", "parasiteOf", "Plantae", params, SINGLE_TAXON_ALL);
-        assertThat(query.getVersionedQuery(), is(EXPECTED_CYPHER_VERSION +
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
                 "MATCH (sourceTaxon:Taxon)<-[:CLASSIFIED_AS]-(sourceSpecimen:Specimen)-[interaction:" + InteractUtil.interactionsCypherClause(PARASITE_OF) + "]->(targetSpecimen:Specimen)-[:CLASSIFIED_AS]->(targetTaxon:Taxon), " +
                 "(sourceSpecimen:Specimen)<-[collected_rel:COLLECTED]-(study:Reference)-[:IN_DATASET]->(dataset:Dataset) " +
                 "WHERE " + HAS_TARGET_TAXON_PLANTAE +
                 "AND (sourceTaxon.externalIds IS NOT NULL AND (sourceTaxon.externalIds CONTAINS '| ' + $source_taxon_name_0 + ' |')) " +
-                "OPTIONAL MATCH (sourceSpecimen:Specimen)-[:COLLECTED_AT]->(loc:Location) " + expectedReturnClause()));
+                "OPTIONAL MATCH (sourceSpecimen:Specimen)-[:COLLECTED_AT]->(loc:Location) " + expectedReturnClause());
         assertThat(query.getParams().toString(),
                 is("{" +
                         "source_taxon_name_0=Homo sapiens, " +
@@ -1831,11 +1806,11 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
     public void findPreyObservationsNoLocation() {
         HashMap<String, String[]> params = new HashMap<String, String[]>();
         query = buildInteractionQuery("Homo sapiens", "preysOn", null, params, SINGLE_TAXON_ALL);
-        assertThat(query.getVersionedQuery(), is(EXPECTED_CYPHER_VERSION +
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
                 "MATCH (sourceTaxon:Taxon)<-[:CLASSIFIED_AS]-(sourceSpecimen:Specimen)-[interaction:" + InteractUtil.interactionsCypherClause(PREYS_UPON) + "]->(targetSpecimen:Specimen)-[:CLASSIFIED_AS]->(targetTaxon:Taxon), " +
                 "(sourceSpecimen:Specimen)<-[collected_rel:COLLECTED]-(study:Reference)-[:IN_DATASET]->(dataset:Dataset) " +
                 "WHERE (sourceTaxon.externalIds IS NOT NULL AND (sourceTaxon.externalIds CONTAINS '| ' + $source_taxon_name_0 + ' |')) " +
-                "OPTIONAL MATCH (sourceSpecimen:Specimen)-[:COLLECTED_AT]->(loc:Location) " + expectedReturnClause()));
+                "OPTIONAL MATCH (sourceSpecimen:Specimen)-[:COLLECTED_AT]->(loc:Location) " + expectedReturnClause());
         assertThat(query.getParams().toString(),
                 is("{source_taxon_name_0=Homo sapiens}"));
     }
@@ -1844,11 +1819,11 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
     public void findKillsObservationsNoLocation() {
         HashMap<String, String[]> params = new HashMap<String, String[]>();
         query = buildInteractionQuery("Homo sapiens", "kills", null, params, SINGLE_TAXON_ALL);
-        assertThat(query.getVersionedQuery(), is(EXPECTED_CYPHER_VERSION +
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
                 "MATCH (sourceTaxon:Taxon)<-[:CLASSIFIED_AS]-(sourceSpecimen:Specimen)-[interaction:" + InteractUtil.interactionsCypherClause(KILLS) + "]->(targetSpecimen:Specimen)-[:CLASSIFIED_AS]->(targetTaxon:Taxon), " +
                 "(sourceSpecimen:Specimen)<-[collected_rel:COLLECTED]-(study:Reference)-[:IN_DATASET]->(dataset:Dataset) " +
                 "WHERE (sourceTaxon.externalIds IS NOT NULL AND (sourceTaxon.externalIds CONTAINS '| ' + $source_taxon_name_0 + ' |')) " +
-                "OPTIONAL MATCH (sourceSpecimen:Specimen)-[:COLLECTED_AT]->(loc:Location) " + expectedReturnClause()));
+                "OPTIONAL MATCH (sourceSpecimen:Specimen)-[:COLLECTED_AT]->(loc:Location) " + expectedReturnClause());
 
         assertThat(query.getParams().toString(),
                 is("{source_taxon_name_0=Homo sapiens}"));
@@ -1869,14 +1844,14 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         assertThat(params1.get("source_taxon_name_0"), is("Homo sapiens"));
         assertThat(params1.get("target_taxon_name_0"), is("Plantae"));
 
-        assertThat(query.getVersionedQuery(), is(EXPECTED_CYPHER_VERSION +
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
                 "MATCH (sourceTaxon:Taxon)<-[:CLASSIFIED_AS]-(sourceSpecimen:Specimen)-[interaction:" + InteractUtil.interactionsCypherClause(PREYS_UPON) + "]->(targetSpecimen:Specimen)-[:CLASSIFIED_AS]->(targetTaxon:Taxon), " +
                 "(sourceSpecimen:Specimen)<-[collected_rel:COLLECTED]-(study:Reference)-[:IN_DATASET]->(dataset:Dataset), " +
                 "(sourceSpecimen:Specimen)-[:COLLECTED_AT]->(loc:Location) " +
                 "WHERE loc.lnglat IS NOT NULL AND point.withinBBox(loc.lnglat, POINT({longitude: -67.87, latitude: 12.79}), POINT({longitude: -57.08, latitude: 23.32})) " +
                 "AND " + HAS_TARGET_TAXON_PLANTAE +
                 "AND (sourceTaxon.externalIds IS NOT NULL AND (sourceTaxon.externalIds CONTAINS '| ' + $source_taxon_name_0 + ' |')) " +
-                "RETURN sourceTaxon.name as source_taxon_name,interaction.label as interaction_type,collect(distinct(targetTaxon.name)) as target_taxon_name"));
+                "RETURN sourceTaxon.name as source_taxon_name,interaction.label as interaction_type,collect(distinct(targetTaxon.name)) as target_taxon_name");
     }
 
     @Test
@@ -1890,13 +1865,13 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         assertThat(params1.get("target_taxon_name_0"), is("Plantae"));
 
 
-        assertThat(query.getVersionedQuery(), is(EXPECTED_CYPHER_VERSION +
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
                 "MATCH " +
                 "(sourceTaxon:Taxon)<-[:CLASSIFIED_AS]-(sourceSpecimen:Specimen)-[interaction:" + InteractUtil.interactionsCypherClause(PREYS_UPON) + "]->(targetSpecimen:Specimen)-[:CLASSIFIED_AS]->(targetTaxon:Taxon), " +
                 "(sourceSpecimen:Specimen)<-[collected_rel:COLLECTED]-(study:Reference)-[:IN_DATASET]->(dataset:Dataset) " +
                 "WHERE " + HAS_TARGET_TAXON_PLANTAE +
                 "AND (sourceTaxon.externalIds IS NOT NULL AND (sourceTaxon.externalIds CONTAINS '| ' + $source_taxon_name_0 + ' |')) " +
-                "RETURN sourceTaxon.name as source_taxon_name,interaction.label as interaction_type,collect(distinct(targetTaxon.name)) as target_taxon_name"));
+                "RETURN sourceTaxon.name as source_taxon_name,interaction.label as interaction_type,collect(distinct(targetTaxon.name)) as target_taxon_name");
 
     }
 
@@ -1918,7 +1893,7 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
                 "RETURN " +
                 "sourceTaxon.name as source_taxon_name,interaction.label as interaction_type,collect(distinct(targetTaxon.name)) as target_taxon_name";
 
-        assertThat(query.getVersionedQuery(), is(expectedQuery));
+        assertVersionedQuery(expectedQuery);
     }
 
     @Test
@@ -1930,12 +1905,12 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = spatialInfo(params);
-        assertThat(query.getVersionedQuery(), is(EXPECTED_CYPHER_VERSION +
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
                 "MATCH (loc:Location) WHERE loc.lnglat IS NOT NULL AND point.withinBBox(loc.lnglat, POINT({longitude: -67.87, latitude: 12.79}), POINT({longitude: -57.08, latitude: 23.32})) " +
                 "WITH loc " +
                 "MATCH (sourceTaxon:Taxon)<-[:CLASSIFIED_AS]-(sourceSpecimen:Specimen)<-[c:COLLECTED]-(study:Reference)-[:IN_DATASET]->(dataset:Dataset), (sourceSpecimen:Specimen)-[interact]->(targetSpecimen:Specimen)-[:CLASSIFIED_AS]->(targetTaxon:Taxon), (sourceSpecimen:Specimen)-[:COLLECTED_AT]->(loc:Location) " +
                 "WHERE interact.inverted IS NULL " +
-                "RETURN count(distinct(study)) as `number of distinct studies`, count(interact) as `number of interactions`, count(distinct(sourceTaxon.name)) as `number of distinct source taxa (e.g. predators)`, count(distinct(targetTaxon.name)) as `number of distinct target taxa (e.g. prey)`, count(distinct(dataset)) as `number of distinct study sources`, count(c.eventDate) as `number of interactions with timestamp`, count(distinct(loc)) as `number of distinct locations`, count(distinct(sourceTaxon.name + type(interact) + targetTaxon.name)) as `number of distinct interactions`"));
+                "RETURN count(distinct(study)) as `number of distinct studies`, count(interact) as `number of interactions`, count(distinct(sourceTaxon.name)) as `number of distinct source taxa (e.g. predators)`, count(distinct(targetTaxon.name)) as `number of distinct target taxa (e.g. prey)`, count(distinct(dataset)) as `number of distinct study sources`, count(c.eventDate) as `number of interactions with timestamp`, count(distinct(loc)) as `number of distinct locations`, count(distinct(sourceTaxon.name + type(interact) + targetTaxon.name)) as `number of distinct interactions`");
         assertThat(query.getParams().toString(), is("{}"));
     }
 
@@ -1949,24 +1924,29 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
         };
 
         query = spatialInfo(params);
-        assertThat(query.getVersionedQuery(), is(EXPECTED_CYPHER_VERSION +
+        assertVersionedQuery(EXPECTED_CYPHER_VERSION +
                 "MATCH (loc:Location) " +
                 "WHERE loc.lnglat IS NOT NULL AND point.withinBBox(loc.lnglat, POINT({longitude: -67.87, latitude: 12.79}), POINT({longitude: -57.08, latitude: 23.32})) " +
                 "WITH loc MATCH (sourceTaxon:Taxon)<-[:CLASSIFIED_AS]-(sourceSpecimen:Specimen)<-[c:COLLECTED]-(study:Reference)-[:IN_DATASET]->(dataset:Dataset), (sourceSpecimen:Specimen)-[interact]->(targetSpecimen:Specimen)-[:CLASSIFIED_AS]->(targetTaxon:Taxon), (sourceSpecimen:Specimen)-[:COLLECTED_AT]->(loc:Location) " +
                 "WHERE interact.inverted IS NULL AND dataset.citation = $source " +
-                "RETURN count(distinct(study)) as `number of distinct studies`, count(interact) as `number of interactions`, count(distinct(sourceTaxon.name)) as `number of distinct source taxa (e.g. predators)`, count(distinct(targetTaxon.name)) as `number of distinct target taxa (e.g. prey)`, count(distinct(dataset)) as `number of distinct study sources`, count(c.eventDate) as `number of interactions with timestamp`, count(distinct(loc)) as `number of distinct locations`, count(distinct(sourceTaxon.name + type(interact) + targetTaxon.name)) as `number of distinct interactions`"));
+                "RETURN count(distinct(study)) as `number of distinct studies`, count(interact) as `number of interactions`, count(distinct(sourceTaxon.name)) as `number of distinct source taxa (e.g. predators)`, count(distinct(targetTaxon.name)) as `number of distinct target taxa (e.g. prey)`, count(distinct(dataset)) as `number of distinct study sources`, count(c.eventDate) as `number of interactions with timestamp`, count(distinct(loc)) as `number of distinct locations`, count(distinct(sourceTaxon.name + type(interact) + targetTaxon.name)) as `number of distinct interactions`");
         assertThat(query.getParams().toString(), is("{source=mySource}"));
     }
 
     @Test
     public void stats() {
         query = spatialInfo(null);
-        assertThat(query.getVersionedQuery(), is(EXPECTED_CYPHER_VERSION +
+        String expectedQuery = EXPECTED_CYPHER_VERSION +
                 "MATCH (sourceTaxon:Taxon)<-[:CLASSIFIED_AS]-(sourceSpecimen:Specimen)<-[c:COLLECTED]-(study:Reference)-[:IN_DATASET]->(dataset:Dataset), " +
                 "(sourceSpecimen:Specimen)-[interact]->(targetSpecimen:Specimen)-[:CLASSIFIED_AS]->(targetTaxon:Taxon) " +
                 "WHERE interact.inverted IS NULL " +
-                "RETURN count(distinct(study)) as `number of distinct studies`, count(interact) as `number of interactions`, count(distinct(sourceTaxon.name)) as `number of distinct source taxa (e.g. predators)`, count(distinct(targetTaxon.name)) as `number of distinct target taxa (e.g. prey)`, count(distinct(dataset)) as `number of distinct study sources`, count(c.eventDate) as `number of interactions with timestamp`, NULL as `number of distinct locations`, count(distinct(sourceTaxon.name + type(interact) + targetTaxon.name)) as `number of distinct interactions`"));
+                "RETURN count(distinct(study)) as `number of distinct studies`, count(interact) as `number of interactions`, count(distinct(sourceTaxon.name)) as `number of distinct source taxa (e.g. predators)`, count(distinct(targetTaxon.name)) as `number of distinct target taxa (e.g. prey)`, count(distinct(dataset)) as `number of distinct study sources`, count(c.eventDate) as `number of interactions with timestamp`, NULL as `number of distinct locations`, count(distinct(sourceTaxon.name + type(interact) + targetTaxon.name)) as `number of distinct interactions`";
+        assertVersionedQuery(expectedQuery);
         assertThat(query.getParams().toString(), is("{}"));
+    }
+
+    private void assertVersionedQuery(String expectedQuery) {
+        assertThat(query.getVersionedQuery(), is(expectedQuery + " SKIP 0 LIMIT 1024"));
     }
 
 
@@ -2016,28 +1996,6 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
                 }}, params, new StringBuilder(), MULTI_TAXON_ALL).toString()
                 , is(" MATCH (sourceTaxon:Taxon)<-[:CLASSIFIED_AS]-(sourceSpecimen:Specimen)-[interaction:PREYS_UPON]->(targetSpecimen:Specimen)-[:CLASSIFIED_AS]->(targetTaxon:Taxon)" +
                         ", (sourceSpecimen:Specimen)<-[collected_rel:COLLECTED]-(study:Reference)-[:IN_DATASET]->(dataset:Dataset) "));
-    }
-
-    @Test
-    public void locationsNoConstraints() {
-        assertThat(locations().getVersionedQuery(), is(EXPECTED_CYPHER_VERSION + "START loc = node:locations('latitude:*') RETURN loc.latitude as latitude, loc.longitude as longitude, loc.footprintWKT as footprintWKT"));
-    }
-
-    @Test
-    public void locationsAccordingTo() {
-        Map<String, String> params = new HashMap<String, String>() {
-            {
-                put("accordingTo", "some source");
-            }
-        };
-
-        query = locations(params);
-
-        assertThat(query.getVersionedQuery(), is(
-                EXPECTED_ACCORDING_TO_MATCH_CLAUSE +
-                        "MATCH (study:Reference)-[:COLLECTED]->(specimen:Specimen)-[:COLLECTED_AT]->(location:Location) WITH " +
-                        "DISTINCT(location) as loc RETURN loc.latitude as latitude, loc.longitude as longitude, loc.footprintWKT as footprintWKT"));
-        assertThat(query.getParams().toString(), is("{according_to_0=some source}"));
     }
 
     @Test
