@@ -488,14 +488,7 @@ public class DatasetImporterForMetaTableTest {
         importer.setDataset(dataset);
         List<Map<String, String>> links = new ArrayList<>();
 
-        importer.setInteractionListener(new InteractionListener() {
-            @Override
-            public void on(Map<String, String> interaction) throws StudyImporterException {
-                if (interaction.containsKey(INTERACTION_TYPE_NAME)) {
-                    links.add(interaction);
-                }
-            }
-        });
+        importer.setInteractionListener(createLinkListener(links));
         importer.importStudy();
 
         assertThat(links.size(), is(1));
@@ -552,14 +545,7 @@ public class DatasetImporterForMetaTableTest {
         importer.setDataset(dataset);
         List<Map<String, String>> links = new ArrayList<>();
 
-        importer.setInteractionListener(new InteractionListener() {
-            @Override
-            public void on(Map<String, String> interaction) throws StudyImporterException {
-                if (interaction.containsKey(INTERACTION_TYPE_NAME)) {
-                    links.add(interaction);
-                }
-            }
-        });
+        importer.setInteractionListener(createLinkListener(links));
         importer.importStudy();
 
         assertThat(links.size(), is(1));
@@ -603,30 +589,8 @@ public class DatasetImporterForMetaTableTest {
         importer.setDataset(dataset);
         List<Map<String, String>> links = new ArrayList<>();
         Set<String> warnings = new TreeSet<String>();
-        importer.setLogger(new ImportLogger() {
-            @Override
-            public void warn(LogContext ctx, String message) {
-                warnings.add(message);
-            }
-
-            @Override
-            public void info(LogContext ctx, String message) {
-
-            }
-
-            @Override
-            public void severe(LogContext ctx, String message) {
-
-            }
-        });
-        importer.setInteractionListener(new InteractionListener() {
-            @Override
-            public void on(Map<String, String> interaction) throws StudyImporterException {
-                if (interaction.containsKey(INTERACTION_TYPE_NAME)) {
-                    links.add(interaction);
-                }
-            }
-        });
+        importer.setLogger(createWarningLogger(warnings));
+        importer.setInteractionListener(createLinkListener(links));
         importer.importStudy();
 
         assertThat(warnings.size(), is(0));
@@ -640,6 +604,17 @@ public class DatasetImporterForMetaTableTest {
         assertThat(sample1.get("targetTaxonName"), is("Foeniculum vulgare Hill"));
         assertThat(sample1.get("citation"), is("<div class=\"csl-entry\">Tavakilian, G., &amp; Chevillotte, H. (2025). <span style=\"font-style: italic\">Cerambycidae database</span> (Version 2024-11-30). https://doi.org/10.48580/d38m</div>"));
         assertThat(sample1.get("referenceCitation"), startsWith("@misc{ChecklistBankDataset1032, version = {2026-04-07}, url = {http://titan.gbif.fr/}, title = {Cerambycidae database}, author = {{Tavakilian}, {Gerard} and {Chevillotte}, {Herve}}, year = 2026, month = 4}. Accessed at <https://example.org>"));
+    }
+
+    private static InteractionListener createLinkListener(List<Map<String, String>> links) {
+        return new InteractionListener() {
+            @Override
+            public void on(Map<String, String> interaction) throws StudyImporterException {
+                if (interaction.containsKey(INTERACTION_TYPE_NAME)) {
+                    links.add(interaction);
+                }
+            }
+        };
     }
 
     @Test
@@ -670,7 +645,71 @@ public class DatasetImporterForMetaTableTest {
         importer.setDataset(dataset);
         List<Map<String, String>> links = new ArrayList<>();
         Set<String> warnings = new TreeSet<String>();
-        importer.setLogger(new ImportLogger() {
+        importer.setLogger(createWarningLogger(warnings));
+        importer.setInteractionListener(createLinkListener(links));
+        importer.importStudy();
+
+        assertThat(warnings.size(), is(0));
+        assertThat(links.size(), is(1));
+
+        Map<String, String> sample1 = links.get(0);
+
+        assertThat(sample1.get("sourceTaxonId"), is("1419282"));
+        assertThat(sample1.get("sourceTaxonName"), is("Colobopyga australiensis"));
+        assertThat(sample1.get("interactionTypeName"), is("has host"));
+        assertThat(sample1.get("targetTaxonName"), is("Howea forsteriana"));
+        assertThat(sample1.get("citation"), is("Claps, L.E. &amp; de Haro, M.E. (2001) Coccoidea (Insecta: Hemiptera) associated with Cactaceae in Argentina. <i>Journal of the Professional Association for Cactus Development</i>, 4."));
+        assertThat(sample1.get("referenceCitation"), startsWith("Claps, L.E. &amp; de Haro, M.E. (2001) Coccoidea (Insecta: Hemiptera) associated with Cactaceae in Argentina. <i>Journal of the Professional Association for Cactus Development</i>, 4."));
+    }
+
+    @Test
+    public void coldp314569() throws IOException, StudyImporterException, URISyntaxException {
+        String resourcePath = "/org/globalbioticinteractions/dataset/coldp-dataset-314569";
+
+        ResourceService service = new ResourceService() {
+            @Override
+            public InputStream retrieve(URI resourceName) throws IOException {
+                String resource = resourceName.toString();
+                String resourceClasspath = resourcePath + StringUtils.prependIfMissing(resource, "/");
+                InputStream resourceAsStream = getClass().getResourceAsStream(resourceClasspath);
+                if (resourceAsStream == null) {
+                    throw new IOException("no [" + resourceClasspath + "] found");
+                }
+                return resourceAsStream;
+            }
+        };
+        DatasetImpl dataset = new DatasetImpl("urn:lsid:checklistbank.org:dataset:314569", service, URI.create("https://example.org"));
+        JsonNode config = CatalogueOfLifeDataPackageUtil
+                .datasetFor(
+                        service,
+                        URI.create("/metadata.yaml")
+                );
+        dataset.setConfig(config);
+
+        DatasetImporterForMetaTable importer = new DatasetImporterForMetaTable(null, null);
+        importer.setDataset(dataset);
+        List<Map<String, String>> links = new ArrayList<>();
+        Set<String> warnings = new TreeSet<String>();
+        importer.setLogger(createWarningLogger(warnings));
+        importer.setInteractionListener(createLinkListener(links));
+        importer.importStudy();
+
+        assertThat(warnings.size(), is(0));
+        assertThat(links.size(), is(1));
+
+        Map<String, String> sample1 = links.get(0);
+
+        assertThat(sample1.get("sourceTaxonId"), is("Q140"));
+        assertThat(sample1.get("sourceTaxonName"), is("Panthera leo"));
+        assertThat(sample1.get("interactionTypeName"), is("eats"));
+        assertThat(sample1.get("targetTaxonId"), is("Q1231177"));
+        assertThat(sample1.get("targetTaxonName"), is("Ungulata"));
+        assertThat(sample1.get("citation"), is("Some Citation To Be Replaced"));
+        assertThat(sample1.get("referenceCitation"), startsWith("@misc{ChecklistBankDatasetWikidata, version = {2026-08-02}, url = {https://www.wikidata.org/}, title = {Wikidata Species}, year = 2026, month = 8}. Accessed at <https://example.org> on 19 Dec 2026."));
+    }
+
+    private static ImportLogger createWarningLogger(Set<String> warnings) {
+        return new ImportLogger() {
             @Override
             public void warn(LogContext ctx, String message) {
                 warnings.add(message);
@@ -685,28 +724,7 @@ public class DatasetImporterForMetaTableTest {
             public void severe(LogContext ctx, String message) {
 
             }
-        });
-        importer.setInteractionListener(new InteractionListener() {
-            @Override
-            public void on(Map<String, String> interaction) throws StudyImporterException {
-                if (interaction.containsKey(INTERACTION_TYPE_NAME)) {
-                    links.add(interaction);
-                }
-            }
-        });
-        importer.importStudy();
-
-        assertThat(warnings.size(), is(0));
-        assertThat(links.size(), is(1));
-
-        Map<String, String> sample1 = links.get(0);
-
-        assertThat(sample1.get("sourceTaxonId"), is("1419282"));
-        assertThat(sample1.get("sourceTaxonName"), is("Colobopyga australiensis"));
-        assertThat(sample1.get("interactionTypeName"), is("has host"));
-        assertThat(sample1.get("targetTaxonName"), is("Howea forsteriana"));
-        assertThat(sample1.get("citation"), is("Claps, L.E. &amp; de Haro, M.E. (2001) Coccoidea (Insecta: Hemiptera) associated with Cactaceae in Argentina. <i>Journal of the Professional Association for Cactus Development</i>, 4."));
-        assertThat(sample1.get("referenceCitation"), startsWith("Claps, L.E. &amp; de Haro, M.E. (2001) Coccoidea (Insecta: Hemiptera) associated with Cactaceae in Argentina. <i>Journal of the Professional Association for Cactus Development</i>, 4."));
+        };
     }
 
     @Test

@@ -141,10 +141,7 @@ public class CatalogueOfLifeDataPackageUtil {
         ArrayNode columns = new ObjectMapper().createArrayNode();
         for (String columnName : columnNames) {
             ObjectNode columnDefinition = new ObjectMapper().createObjectNode();
-            Map<String, String> columnMapper = createColumnMapper(baseFilename);
-            columnDefinition.put("name",
-                    columnMapper.getOrDefault(columnName, columnName)
-            );
+            populateColumnName(baseFilename, columnName, columnDefinition);
             columnDefinition.put("titles", columnName);
             columnDefinition.put("datatype", "string");
             columns.add(columnDefinition);
@@ -165,6 +162,18 @@ public class CatalogueOfLifeDataPackageUtil {
         return tableNode;
     }
 
+    private static void populateColumnName(String baseFilename, String columnName, ObjectNode columnDefinition) {
+        Map<String, String> columnMapper = createColumnMapper(baseFilename);
+        String[] columnName1 = StringUtils.split(columnName, ":");
+        String columnNameWithoutNamespace =
+                columnName1.length > 1
+                        ? columnName1[columnName1.length -1]
+                        : columnName;
+        columnDefinition.put("name",
+                columnMapper.getOrDefault(columnNameWithoutNamespace, columnName)
+        );
+    }
+
     private static Map<String, String> createColumnMapper(String baseFilename) {
         Map<String, Map<String, String>> columnMapForTable = new TreeMap<String, Map<String, String>>() {{
             put(COLDP_NAME, new TreeMap<String, String>() {{
@@ -182,6 +191,13 @@ public class CatalogueOfLifeDataPackageUtil {
                 put("ID", "taxonId");
                 put("id", "taxonId");
                 put("nameID", "nameId");
+            }});
+            put(COLDP_NAME_USAGE, new TreeMap<String, String>() {{
+                put("ID", "taxonId");
+                put("id", "taxonId");
+                put("scientificName", "taxonName");
+                put("authorship", "taxonAuthorship");
+                put("rank", "taxonRankName");
             }});
             put(COLDP_REFERENCE, new TreeMap<String, String>() {{
                 put("ID", "referenceId");

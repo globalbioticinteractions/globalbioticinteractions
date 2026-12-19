@@ -138,4 +138,43 @@ public class CatalogueOfLifeDataPackageUtilTest {
 
     }
 
+    @Test
+    public void dataPackageWikidata() throws IOException, URISyntaxException {
+        JsonNode jsonNode = CatalogueOfLifeDataPackageUtil.datasetFor(
+                new ResourceService() {
+                    @Override
+                    public InputStream retrieve(URI resourceName) throws IOException {
+                        InputStream is = getClass().getResourceAsStream("coldp-name-usage-wikidata/" + resourceName.toString());
+                        if (is == null) {
+                            throw new IOException("cannot find [" + resourceName + "]");
+                        }
+                        return is;
+                    }
+                },
+                URI.create("metadata.yaml")
+        );
+
+        assertNotNull(jsonNode);
+
+        Map<String, Integer> tableColumns = new TreeMap<>();
+        JsonNode tableNodes = jsonNode.at("/tables");
+        assertThat(tableNodes.size(), Is.is(3));
+        for (JsonNode table : tableNodes) {
+            tableColumns.put(table.at("/url").asText(), table.at("/tableSchema/columns").size());
+            assertThat(table.at("/dcterms:bibliographicCitation").asText(),
+                    Is.is("@misc{ChecklistBankDatasetWikidata, version = {2026-08-02}, url = {https://www.wikidata.org/}, title = {Wikidata Species}, year = 2026, month = 8}")
+            );
+        }
+
+
+        assertThat(tableColumns.get("NameUsage.tsv"), Is.is(25));
+        assertThat(tableNodes.get(1).toPrettyString(),
+                Is.is(getExpectedTableSchema("coldp/wikidata-name-usage-table.json")));
+        assertThat(tableColumns.get("SpeciesInteraction.tsv"), Is.is(3));
+        assertThat(tableNodes.get(2).toPrettyString(),
+                Is.is(getExpectedTableSchema("coldp/wikidata-species-interaction-table.json")));
+
+
+    }
+
 }

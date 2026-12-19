@@ -1,0 +1,61 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "en"
+    }
+  ],
+  "rdfs:comment": [
+    "inspired by https://www.w3.org/TR/2015/REC-tabular-data-model-20151217/"
+  ],
+  "dcterms:bibliographicCitation": "@misc{ChecklistBankDatasetWikidata, version = {2026-08-02}, url = {https://www.wikidata.org/}, title = {Wikidata Species}, year = 2026, month = 8}",
+  "url": "SpeciesInteraction.tsv",
+  "delimiter": "\t",
+  "headerRowCount": 1,
+  "null": [
+    "",
+    "-1"
+  ],
+  "tableSchema": {
+    "foreignKeys": [
+      {
+        "columnReference": "sourceTaxonId",
+        "reference": {
+          "resource": "NameUsage.tsv",
+          "columnReference": "taxonId"
+        }
+      },
+      {
+        "columnReference": "targetTaxonId",
+        "reference": {
+          "resource": "NameUsage.tsv",
+          "columnReference": "taxonId"
+        }
+      },
+      {
+        "columnReference": "referenceId",
+        "reference": {
+          "resource": "Reference.tsv",
+          "columnReference": "referenceId"
+        }
+      }
+    ],
+    "columns": [
+      {
+        "name": "sourceTaxonId",
+        "titles": "col:taxonID",
+        "datatype": "string"
+      },
+      {
+        "name": "targetTaxonId",
+        "titles": "col:relatedTaxonID",
+        "datatype": "string"
+      },
+      {
+        "name": "interactionTypeName",
+        "titles": "col:type",
+        "datatype": "string"
+      }
+    ]
+  }
+}

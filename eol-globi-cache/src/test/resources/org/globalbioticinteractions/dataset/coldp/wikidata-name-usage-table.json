@@ -1,0 +1,157 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "en"
+    }
+  ],
+  "rdfs:comment": [
+    "inspired by https://www.w3.org/TR/2015/REC-tabular-data-model-20151217/"
+  ],
+  "dcterms:bibliographicCitation": "@misc{ChecklistBankDatasetWikidata, version = {2026-08-02}, url = {https://www.wikidata.org/}, title = {Wikidata Species}, year = 2026, month = 8}",
+  "url": "NameUsage.tsv",
+  "delimiter": "\t",
+  "headerRowCount": 1,
+  "null": [
+    ""
+  ],
+  "tableSchema": {
+    "primaryKey": "taxonId",
+    "foreignKeys": [
+      {
+        "columnReference": "nameId",
+        "reference": {
+          "resource": "Name.tsv",
+          "columnReference": "nameId"
+        }
+      }
+    ],
+    "columns": [
+      {
+        "name": "taxonId",
+        "titles": "col:ID",
+        "datatype": "string"
+      },
+      {
+        "name": "col:alternativeID",
+        "titles": "col:alternativeID",
+        "datatype": "string"
+      },
+      {
+        "name": "col:parentID",
+        "titles": "col:parentID",
+        "datatype": "string"
+      },
+      {
+        "name": "col:basionymID",
+        "titles": "col:basionymID",
+        "datatype": "string"
+      },
+      {
+        "name": "col:status",
+        "titles": "col:status",
+        "datatype": "string"
+      },
+      {
+        "name": "col:nameStatus",
+        "titles": "col:nameStatus",
+        "datatype": "string"
+      },
+      {
+        "name": "taxonRankName",
+        "titles": "col:rank",
+        "datatype": "string"
+      },
+      {
+        "name": "taxonName",
+        "titles": "col:scientificName",
+        "datatype": "string"
+      },
+      {
+        "name": "taxonAuthorship",
+        "titles": "col:authorship",
+        "datatype": "string"
+      },
+      {
+        "name": "col:combinationAuthorship",
+        "titles": "col:combinationAuthorship",
+        "datatype": "string"
+      },
+      {
+        "name": "col:combinationAuthorshipID",
+        "titles": "col:combinationAuthorshipID",
+        "datatype": "string"
+      },
+      {
+        "name": "col:combinationAuthorshipYear",
+        "titles": "col:combinationAuthorshipYear",
+        "datatype": "string"
+      },
+      {
+        "name": "col:basionymAuthorship",
+        "titles": "col:basionymAuthorship",
+        "datatype": "string"
+      },
+      {
+        "name": "col:basionymAuthorshipID",
+        "titles": "col:basionymAuthorshipID",
+        "datatype": "string"
+      },
+      {
+        "name": "col:basionymAuthorshipYear",
+        "titles": "col:basionymAuthorshipYear",
+        "datatype": "string"
+      },
+      {
+        "name": "col:temporalRangeStart",
+        "titles": "col:temporalRangeStart",
+        "datatype": "string"
+      },
+      {
+        "name": "col:temporalRangeEnd",
+        "titles": "col:temporalRangeEnd",
+        "datatype": "string"
+      },
+      {
+        "name": "col:originalSpelling",
+        "titles": "col:originalSpelling",
+        "datatype": "string"
+      },
+      {
+        "name": "col:gender",
+        "titles": "col:gender",
+        "datatype": "string"
+      },
+      {
+        "name": "col:link",
+        "titles": "col:link",
+        "datatype": "string"
+      },
+      {
+        "name": "col:referenceID",
+        "titles": "col:referenceID",
+        "datatype": "string"
+      },
+      {
+        "name": "col:publishedInYear",
+        "titles": "col:publishedInYear",
+        "datatype": "string"
+      },
+      {
+        "name": "col:publishedInPage",
+        "titles": "col:publishedInPage",
+        "datatype": "string"
+      },
+      {
+        "name": "col:publishedInPageLink",
+        "titles": "col:publishedInPageLink",
+        "datatype": "string"
+      },
+      {
+        "name": "col:remarks",
+        "titles": "col:remarks",
+        "datatype": "string"
+      }
+    ]
+  }
+}
