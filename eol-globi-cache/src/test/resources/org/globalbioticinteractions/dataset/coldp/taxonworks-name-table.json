@@ -35,7 +35,7 @@
         "titles" : "authorship",
         "datatype" : "string"
       }, {
-        "name" : "taxonRankName",
+        "name" : "taxonRank",
         "titles" : "rank",
         "datatype" : "string"
       }, {

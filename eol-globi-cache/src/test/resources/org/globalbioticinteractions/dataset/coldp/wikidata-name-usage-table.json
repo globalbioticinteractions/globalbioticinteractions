@@ -58,7 +58,7 @@
         "datatype": "string"
       },
       {
-        "name": "taxonRankName",
+        "name": "taxonRank",
         "titles": "col:rank",
         "datatype": "string"
       },
