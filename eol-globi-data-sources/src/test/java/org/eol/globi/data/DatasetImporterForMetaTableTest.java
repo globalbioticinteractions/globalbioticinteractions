@@ -601,9 +601,6 @@ public class DatasetImporterForMetaTableTest {
                 );
         dataset.setConfig(config);
 
-        InputStream resourceAsStream = getClass().getResourceAsStream("coldp/ChecklistBankDataset1032-generated-schema.json");
-        String expected = IOUtils.toString(resourceAsStream, StandardCharsets.UTF_8);
-
         DatasetImporterForMetaTable importer = new DatasetImporterForMetaTable(null, null);
         importer.setDataset(dataset);
         List<Map<String, String>> links = new ArrayList<>();

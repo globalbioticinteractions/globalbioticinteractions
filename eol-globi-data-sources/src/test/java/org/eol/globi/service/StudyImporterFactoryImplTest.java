@@ -5,8 +5,6 @@ import org.eol.globi.data.StudyImporterException;
 import org.eol.globi.data.DatasetImporterForTSV;
 import org.eol.globi.util.InputStreamFactoryNoop;
 import org.eol.globi.util.ResourceServiceLocal;
-import org.eol.globi.util.ResourceServiceLocalAndRemote;
-import org.globalbioticinteractions.dataset.DatasetImpl;
 import org.globalbioticinteractions.dataset.DatasetWithResourceMapping;
 import org.hamcrest.core.Is;
 import org.junit.Test;
@@ -18,7 +16,7 @@ import static org.hamcrest.Matchers.instanceOf;
 import static org.hamcrest.core.IsNull.nullValue;
 import static org.hamcrest.MatcherAssert.assertThat;
 
-public class DatasetImporterFactoryImplTest {
+public class StudyImporterFactoryImplTest {
 
     @Test
     public void createWebOfLife() throws StudyImporterException {

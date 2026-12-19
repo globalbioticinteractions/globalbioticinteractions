@@ -69,6 +69,7 @@ public class CatalogueOfLifeDataPackageUtil {
             JsonNode configNode = new ObjectMapper(new YAMLFactory()).readTree(config);
 
             ObjectNode schema = new ObjectMapper().createObjectNode();
+            setContext(schema);
             JsonNode citationNode = configNode.at("/citation");
             schema.put("citation", citationNode.isMissingNode() ? "Some Citation To Be Replaced" : citationNode.asText());
             schema.put("format", "application/coldp");
@@ -243,10 +244,14 @@ public class CatalogueOfLifeDataPackageUtil {
     }
 
     private static void addHeader(JsonNode configNode, ObjectNode tableNode) throws JsonProcessingException {
+        setContext(tableNode);
+        setBibliographicCitation(tableNode, configNode);
+    }
+
+    private static void setContext(ObjectNode tableNode) throws JsonProcessingException {
         String header = "{\"@context\" : [ \"http://www.w3.org/ns/csvw\", {\"@language\" : \"en\"} ],\"rdfs:comment\" : [ \"inspired by https://www.w3.org/TR/2015/REC-tabular-data-model-20151217/\" ]}}";
         JsonNode headerNode = new ObjectMapper().readTree(header);
         tableNode.setAll((ObjectNode) headerNode);
-        setBibliographicCitation(tableNode, configNode);
     }
 
     private static boolean isNotNameUsageSchema(TreeMap<String, String> namesDetected) {
