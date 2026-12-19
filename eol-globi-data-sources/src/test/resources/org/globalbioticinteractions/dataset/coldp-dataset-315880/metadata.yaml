@@ -1,0 +1,142 @@
+---
+key: 315880
+type: taxonomic
+origin: external
+doi: 10.48580/dgymg
+versionDoi: 10.48580/dgymg.v8
+title: Systematic Database of the Scale Insects of the World
+alias: ScaleNet
+description: 'ScaleNet was launched in 1995 to provide insect identifiers, pest managers,
+  insect systematists, evolutionary biologists, and ecologists with efficient access
+  to information about scale insects. Scale insects (Hemiptera: Coccoidea) are small
+  herbivorous insects found in all continents except Antarctica. They are extremely
+  invasive, and many species are serious agricultural pests. They are also emerging
+  models for studies of genetic systems, endosymbiosis, and plant-insect interactions.
+  ScaleNet provides comprehensive information taken directly from the primary literature,
+  books and journal articles. The first ScaleNet website was written on a DOS platform,
+  and it covered only 2 families of scales.  The database was updated on a monthly
+  basis. As the literature about these insects evolved to include observations from
+  more sophisticated microscopes and data from molecular experiments, ScaleNet also
+  changed.   In 2016, it moved to a more modern platform where it was able to provide
+  more information and illustrations on the website.  Now, through keyword searches
+  and other queries, it provides comprehensive information about the nomenclatural
+  history, biology, distribution, plant hosts, and literature for every scale insect
+  that the scientific community has found and named during the last three centuries.
+  It draws information from more than 23,000 papers that have been published worldwide,
+  and the information is updated daily.  To allow ScaleNet to continue to develop,
+  it will soon be moving to TaxonWorks where the database will be able to keep up
+  with the ever-growing body of nomenclatural, morphological and molecular data for
+  plant hosts, parasites and predators in addition to scale insects. It is hoped that
+  TaxonWorks will provide a long-term residence for systematic information on scale
+  insects.'
+issued: '2026-11-17'
+version: Nov 2026
+feedbackUrl:
+contact:
+  orcid: '0009-0003-1930-6704'
+  given: Barbara
+  family: Denno
+  country: US
+  email: bdenno12@gmail.com
+  name: Denno B.
+  address: United States of America
+  orcidAsUrl: https://orcid.org/0009-0003-1930-6704
+creator:
+- given: Yair
+  family: Ben-Dov
+  city: Bet Dagan
+  country: IL
+  name: Ben-Dov Y.
+  address: Bet Dagan, Israel
+  organisation: Agricultural Research Organization
+- given: Gary L.
+  family: Miller
+  country: US
+  name: Miller G. L.
+  address: United States of America
+  organisation: USDA Systematic Entomology Lab
+- given: Douglass R.
+  family: Miller
+  department: Systematic Entomology Laboratory
+  city: Washington
+  state: DC
+  country: US
+  name: Miller D. R.
+  address: Washington, DC, United States of America
+  organisation: US Department of Agriculture
+editor:
+- orcid: 0000-0003-4909-8654
+  given: Douglass R.
+  family: Miller
+  department: Systematic Entomology Laboratory
+  city: Washington
+  state: DC
+  country: US
+  name: Miller D. R.
+  address: Washington, DC, United States of America
+  orcidAsUrl: https://orcid.org/0000-0003-4909-8654
+  organisation: US Department of Agriculture
+- orcid: '0009-0003-1930-6704'
+  given: Barbara D.
+  family: Denno
+  country: US
+  name: Denno B. D.
+  address: United States of America
+  orcidAsUrl: https://orcid.org/0009-0003-1930-6704
+- orcid: 0000-0002-9222-3935
+  given: Mayrolin
+  family: García Morales
+  country: US
+  name: García Morales M.
+  address: United States of America
+  orcidAsUrl: https://orcid.org/0000-0002-9222-3935
+- orcid: 0000-0002-2483-1883
+  given: Erin
+  family: Powell
+  department: Department of Plant Industries
+  city: Tallahassee
+  state: FL
+  country: US
+  name: Powell E.
+  address: Tallahassee, FL, United States of America
+  orcidAsUrl: https://orcid.org/0000-0002-2483-1883
+  organisation: Florida Department of Agriculture
+contributor:
+- city: Tallahassee
+  state: FL
+  country: US
+  name: 'Florida Department of Agriculture & Consumer Services '
+  address: Tallahassee, FL, United States of America
+  organisation: 'Florida Department of Agriculture & Consumer Services '
+- department: Systematic Entomology Laboratory
+  city: Washington
+  state: DC
+  country: US
+  name: Systematic Entomology Laboratory, US Department of Agriculture
+  address: Washington, DC, United States of America
+  organisation: US Department of Agriculture
+- department: Department of Entomology and Plant Pathology
+  city: Auburn
+  state: AL
+  country: US
+  name: Department of Entomology and Plant Pathology, Auburn University
+  address: Auburn, AL, United States of America
+  organisation: Auburn University
+- department: Department of Entomology
+  city: Amherst
+  state: MA
+  country: US
+  name: Department of Entomology, University of Massachusetts
+  address: Amherst, MA, United States of America
+  organisation: University of Massachusetts
+geographicScope: Global
+taxonomicScope: Scale insects
+confidence: 4
+completeness: 97
+license: cc by
+url: http://scalenet.info
+logo: https://scalenet.info/static/scaledb/SN-logo-400.png
+platform:
+  name: TaxonWorks
+  alias: TW
+  version: 0.67.0

@@ -351,28 +351,5 @@ public class CatalogueOfLifeDataPackageUtil {
         }
     }
 
-    private static InputStream getSchemaHead() {
-        return CatalogueOfLifeDataPackageUtil.class.getResourceAsStream("coldp/coldp-schema-head.json");
-    }
-
-    private static InputStream getSchemaNoneNameUsage(TreeMap<String, String> namesDetected) throws IOException {
-        String schemaResource = null;
-        if (namesDetected.containsKey("taxon.csv")) {
-            String actualFilename = namesDetected.get("taxon.csv");
-            if (StringUtils.endsWith(actualFilename, ".tsv")) {
-                if (StringUtils.isNoneBlank(namesDetected.get("CitationDistribution.tsv"))) {
-                    schemaResource = "coldp/coldp-schema-non-name-usage-taxonworks-geoff.json";
-                } else {
-                    schemaResource = "coldp/coldp-schema-non-name-usage-taxonworks.json";
-                }
-            } else {
-                schemaResource = "coldp/coldp-schema-non-name-usage-hobern.json";
-            }
-        }
-        if (StringUtils.isBlank(schemaResource)) {
-            throw new IOException("failed to locate taxon table");
-        }
-        return CatalogueOfLifeDataPackageUtil.class.getResourceAsStream(schemaResource);
-    }
 
 }

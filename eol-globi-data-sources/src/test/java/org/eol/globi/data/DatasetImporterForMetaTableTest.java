@@ -22,8 +22,6 @@ import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
 
-import java.io.File;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
@@ -519,7 +517,7 @@ public class DatasetImporterForMetaTableTest {
 
     @Test
     public void coldp1133() throws IOException, StudyImporterException, URISyntaxException {
-        String resourcePath = "/org/globalbioticinteractions/dataset/dataset-1133";
+        String resourcePath = "/org/globalbioticinteractions/dataset/coldp-dataset-1133";
 
         ResourceService service = new ResourceService() {
             @Override
@@ -579,7 +577,7 @@ public class DatasetImporterForMetaTableTest {
 
     @Test
     public void coldp1032() throws IOException, StudyImporterException, URISyntaxException {
-        String resourcePath = "/org/globalbioticinteractions/dataset/dataset-1032";
+        String resourcePath = "/org/globalbioticinteractions/dataset/coldp-dataset-1032";
 
         ResourceService service = new ResourceService() {
             @Override
@@ -642,6 +640,73 @@ public class DatasetImporterForMetaTableTest {
         assertThat(sample1.get("targetTaxonName"), is("Foeniculum vulgare Hill"));
         assertThat(sample1.get("citation"), is("<div class=\"csl-entry\">Tavakilian, G., &amp; Chevillotte, H. (2025). <span style=\"font-style: italic\">Cerambycidae database</span> (Version 2024-11-30). https://doi.org/10.48580/d38m</div>"));
         assertThat(sample1.get("referenceCitation"), startsWith("@misc{ChecklistBankDataset1032, version = {2026-04-07}, url = {http://titan.gbif.fr/}, title = {Cerambycidae database}, author = {{Tavakilian}, {Gerard} and {Chevillotte}, {Herve}}, year = 2026, month = 4}. Accessed at <https://example.org>"));
+    }
+
+    @Test
+    public void coldp315880() throws IOException, StudyImporterException, URISyntaxException {
+        String resourcePath = "/org/globalbioticinteractions/dataset/coldp-dataset-315880";
+
+        ResourceService service = new ResourceService() {
+            @Override
+            public InputStream retrieve(URI resourceName) throws IOException {
+                String resource = resourceName.toString();
+                String resourceClasspath = resourcePath + StringUtils.prependIfMissing(resource, "/");
+                InputStream resourceAsStream = getClass().getResourceAsStream(resourceClasspath);
+                if (resourceAsStream == null) {
+                    throw new IOException("no [" + resourceClasspath + "] found");
+                }
+                return resourceAsStream;
+            }
+        };
+        DatasetImpl dataset = new DatasetImpl("urn:lsid:checklistbank.org:dataset:315880", service, URI.create("https://example.org"));
+        JsonNode config = CatalogueOfLifeDataPackageUtil
+                .datasetFor(
+                        service,
+                        URI.create("/metadata.yaml")
+                );
+        dataset.setConfig(config);
+
+        DatasetImporterForMetaTable importer = new DatasetImporterForMetaTable(null, null);
+        importer.setDataset(dataset);
+        List<Map<String, String>> links = new ArrayList<>();
+        Set<String> warnings = new TreeSet<String>();
+        importer.setLogger(new ImportLogger() {
+            @Override
+            public void warn(LogContext ctx, String message) {
+                warnings.add(message);
+            }
+
+            @Override
+            public void info(LogContext ctx, String message) {
+
+            }
+
+            @Override
+            public void severe(LogContext ctx, String message) {
+
+            }
+        });
+        importer.setInteractionListener(new InteractionListener() {
+            @Override
+            public void on(Map<String, String> interaction) throws StudyImporterException {
+                if (interaction.containsKey(INTERACTION_TYPE_NAME)) {
+                    links.add(interaction);
+                }
+            }
+        });
+        importer.importStudy();
+
+        assertThat(warnings.size(), is(0));
+        assertThat(links.size(), is(1));
+
+        Map<String, String> sample1 = links.get(0);
+
+        assertThat(sample1.get("sourceTaxonId"), is("1419282"));
+        assertThat(sample1.get("sourceTaxonName"), is("Colobopyga australiensis"));
+        assertThat(sample1.get("interactionTypeName"), is("has host"));
+        assertThat(sample1.get("targetTaxonName"), is("Howea forsteriana"));
+        assertThat(sample1.get("citation"), is("Claps, L.E. &amp; de Haro, M.E. (2001) Coccoidea (Insecta: Hemiptera) associated with Cactaceae in Argentina. <i>Journal of the Professional Association for Cactus Development</i>, 4."));
+        assertThat(sample1.get("referenceCitation"), startsWith("Claps, L.E. &amp; de Haro, M.E. (2001) Coccoidea (Insecta: Hemiptera) associated with Cactaceae in Argentina. <i>Journal of the Professional Association for Cactus Development</i>, 4."));
     }
 
     @Test
