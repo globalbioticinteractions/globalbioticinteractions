@@ -5,7 +5,9 @@
       "@language": "en"
     }
   ],
-  "rdfs:comment" : [ "inspired by https://www.w3.org/TR/2015/REC-tabular-data-model-20151217/" ],
+  "rdfs:comment": [
+    "inspired by https://www.w3.org/TR/2015/REC-tabular-data-model-20151217/"
+  ],
   "citation": "Some Citation To Be Replaced",
   "format": "application/coldp",
   "tables": [
@@ -322,6 +324,7 @@
       "delimiter": "\t",
       "headerRowCount": 1,
       "null": [
+        "",
         "-1"
       ],
       "tableSchema": {

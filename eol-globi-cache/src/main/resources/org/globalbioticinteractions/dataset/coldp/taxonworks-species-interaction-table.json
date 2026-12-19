@@ -13,6 +13,7 @@
   "delimiter": "\t",
   "headerRowCount": 1,
   "null": [
+    "",
     "-1"
   ],
   "tableSchema": {

@@ -133,7 +133,10 @@ public class CatalogueOfLifeDataPackageUtil {
         tableNode.put("delimiter", delimiter);
         tableNode.put("headerRowCount", 1);
         ArrayNode nullValues = new ObjectMapper().createArrayNode();
-        nullValues.add(COLDP_SPECIES_INTERACTIONS.equals(baseFilename) ? "-1" : "");
+        nullValues.add("");
+        if (COLDP_SPECIES_INTERACTIONS.equals(baseFilename)) {
+            nullValues.add("-1");
+        };
         tableNode.put("null", nullValues);
         ArrayNode columns = new ObjectMapper().createArrayNode();
         for (String columnName : columnNames) {
