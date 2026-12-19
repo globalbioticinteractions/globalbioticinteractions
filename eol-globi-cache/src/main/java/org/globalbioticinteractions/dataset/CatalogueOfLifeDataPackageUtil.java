@@ -181,7 +181,7 @@ public class CatalogueOfLifeDataPackageUtil {
                 put("id", "nameId");
                 put("scientificName", "taxonName");
                 put("authorship", "taxonAuthorship");
-                put("rank", "taxonRankName");
+                put("rank", "taxonRank");
                 put("genus", "taxonGenusName");
                 put("infragenericEpithet", "taxonInfragenericEpithetName");
                 put("specificEpithet", "taxonSpecificEpithetName");
@@ -197,7 +197,7 @@ public class CatalogueOfLifeDataPackageUtil {
                 put("id", "taxonId");
                 put("scientificName", "taxonName");
                 put("authorship", "taxonAuthorship");
-                put("rank", "taxonRankName");
+                put("rank", "taxonRank");
             }});
             put(COLDP_REFERENCE, new TreeMap<String, String>() {{
                 put("ID", "referenceId");

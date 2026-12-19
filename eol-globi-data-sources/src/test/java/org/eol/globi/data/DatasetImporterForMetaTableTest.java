@@ -512,19 +512,12 @@ public class DatasetImporterForMetaTableTest {
     public void coldp1133() throws IOException, StudyImporterException, URISyntaxException {
         String resourcePath = "/org/globalbioticinteractions/dataset/coldp-dataset-1133";
 
-        ResourceService service = new ResourceService() {
-            @Override
-            public InputStream retrieve(URI resourceName) throws IOException {
-                String resource = resourceName.toString();
-                String resourceClasspath = resourcePath + StringUtils.prependIfMissing(resource, "/");
-                InputStream resourceAsStream = getClass().getResourceAsStream(resourceClasspath);
-                if (resourceAsStream == null) {
-                    throw new IOException("no [" + resourceClasspath + "] found");
-                }
-                return resourceAsStream;
-            }
-        };
-        DatasetImpl dataset = new DatasetImpl("urn:lsid:checklistbank.org:dataset:1133", service, URI.create("https://example.org"));
+        ResourceService service = createResourceService(resourcePath);
+        DatasetImpl dataset = new DatasetImpl(
+                "urn:lsid:checklistbank.org:dataset:1133",
+                service,
+                URI.create("https://example.org")
+        );
         JsonNode config = CatalogueOfLifeDataPackageUtil
                 .datasetFor(
                         service,
@@ -555,6 +548,7 @@ public class DatasetImporterForMetaTableTest {
         assertThat(sample1.get("sourceTaxonId"), is("884632"));
         assertThat(sample1.get("sourceNameId"), is("992142"));
         assertThat(sample1.get("sourceTaxonName"), is("Boopia bettongia"));
+        assertThat(sample1.get("sourceTaxonRank"), is("species"));
         assertThat(sample1.get("interactionTypeName"), is("ectoparasite_of"));
         assertThat(sample1.get("targetTaxonName"), is("Isoodon macrourus (Gould, 1842)"));
         assertThat(sample1.get("citation"), is("Emerson, K.C. &amp; Price, R.D. (1981) <i>A host-parasite list of the Mallophaga on mammals.</i> 12(1), 1–72."));
@@ -565,25 +559,9 @@ public class DatasetImporterForMetaTableTest {
     public void coldp1032() throws IOException, StudyImporterException, URISyntaxException {
         String resourcePath = "/org/globalbioticinteractions/dataset/coldp-dataset-1032";
 
-        ResourceService service = new ResourceService() {
-            @Override
-            public InputStream retrieve(URI resourceName) throws IOException {
-                String resource = resourceName.toString();
-                String resourceClasspath = resourcePath + StringUtils.prependIfMissing(resource, "/");
-                InputStream resourceAsStream = getClass().getResourceAsStream(resourceClasspath);
-                if (resourceAsStream == null) {
-                    throw new IOException("no [" + resourceClasspath + "] found");
-                }
-                return resourceAsStream;
-            }
-        };
+        ResourceService service = createResourceService(resourcePath);
         DatasetImpl dataset = new DatasetImpl("urn:lsid:checklistbank.org:dataset:1032", service, URI.create("https://example.org"));
-        JsonNode config = CatalogueOfLifeDataPackageUtil
-                .datasetFor(
-                        service,
-                        URI.create("/metadata.yaml")
-                );
-        dataset.setConfig(config);
+        populateConfig(service, dataset);
 
         DatasetImporterForMetaTable importer = new DatasetImporterForMetaTable(null, null);
         importer.setDataset(dataset);
@@ -600,10 +578,26 @@ public class DatasetImporterForMetaTableTest {
 
         assertThat(sample1.get("sourceTaxonId"), is("7426"));
         assertThat(sample1.get("sourceTaxonName"), is("Agapanthia cardui"));
+        assertThat(sample1.get("sourceTaxonRank"), is("species"));
         assertThat(sample1.get("interactionTypeName"), is("eats"));
         assertThat(sample1.get("targetTaxonName"), is("Foeniculum vulgare Hill"));
         assertThat(sample1.get("citation"), is("<div class=\"csl-entry\">Tavakilian, G., &amp; Chevillotte, H. (2025). <span style=\"font-style: italic\">Cerambycidae database</span> (Version 2024-11-30). https://doi.org/10.48580/d38m</div>"));
         assertThat(sample1.get("referenceCitation"), startsWith("@misc{ChecklistBankDataset1032, version = {2026-04-07}, url = {http://titan.gbif.fr/}, title = {Cerambycidae database}, author = {{Tavakilian}, {Gerard} and {Chevillotte}, {Herve}}, year = 2026, month = 4}. Accessed at <https://example.org>"));
+    }
+
+    private ResourceService createResourceService(String resourcePath) {
+        return new ResourceService() {
+            @Override
+            public InputStream retrieve(URI resourceName) throws IOException {
+                String resource = resourceName.toString();
+                String resourceClasspath = resourcePath + StringUtils.prependIfMissing(resource, "/");
+                InputStream resourceAsStream = getClass().getResourceAsStream(resourceClasspath);
+                if (resourceAsStream == null) {
+                    throw new IOException("no [" + resourceClasspath + "] found");
+                }
+                return resourceAsStream;
+            }
+        };
     }
 
     private static InteractionListener createLinkListener(List<Map<String, String>> links) {
@@ -621,25 +615,9 @@ public class DatasetImporterForMetaTableTest {
     public void coldp315880() throws IOException, StudyImporterException, URISyntaxException {
         String resourcePath = "/org/globalbioticinteractions/dataset/coldp-dataset-315880";
 
-        ResourceService service = new ResourceService() {
-            @Override
-            public InputStream retrieve(URI resourceName) throws IOException {
-                String resource = resourceName.toString();
-                String resourceClasspath = resourcePath + StringUtils.prependIfMissing(resource, "/");
-                InputStream resourceAsStream = getClass().getResourceAsStream(resourceClasspath);
-                if (resourceAsStream == null) {
-                    throw new IOException("no [" + resourceClasspath + "] found");
-                }
-                return resourceAsStream;
-            }
-        };
+        ResourceService service = createResourceService(resourcePath);
         DatasetImpl dataset = new DatasetImpl("urn:lsid:checklistbank.org:dataset:315880", service, URI.create("https://example.org"));
-        JsonNode config = CatalogueOfLifeDataPackageUtil
-                .datasetFor(
-                        service,
-                        URI.create("/metadata.yaml")
-                );
-        dataset.setConfig(config);
+        populateConfig(service, dataset);
 
         DatasetImporterForMetaTable importer = new DatasetImporterForMetaTable(null, null);
         importer.setDataset(dataset);
@@ -666,25 +644,9 @@ public class DatasetImporterForMetaTableTest {
     public void coldp314569() throws IOException, StudyImporterException, URISyntaxException {
         String resourcePath = "/org/globalbioticinteractions/dataset/coldp-dataset-314569";
 
-        ResourceService service = new ResourceService() {
-            @Override
-            public InputStream retrieve(URI resourceName) throws IOException {
-                String resource = resourceName.toString();
-                String resourceClasspath = resourcePath + StringUtils.prependIfMissing(resource, "/");
-                InputStream resourceAsStream = getClass().getResourceAsStream(resourceClasspath);
-                if (resourceAsStream == null) {
-                    throw new IOException("no [" + resourceClasspath + "] found");
-                }
-                return resourceAsStream;
-            }
-        };
+        ResourceService service = createResourceService(resourcePath);
         DatasetImpl dataset = new DatasetImpl("urn:lsid:checklistbank.org:dataset:314569", service, URI.create("https://example.org"));
-        JsonNode config = CatalogueOfLifeDataPackageUtil
-                .datasetFor(
-                        service,
-                        URI.create("/metadata.yaml")
-                );
-        dataset.setConfig(config);
+        populateConfig(service, dataset);
 
         DatasetImporterForMetaTable importer = new DatasetImporterForMetaTable(null, null);
         importer.setDataset(dataset);
@@ -701,11 +663,22 @@ public class DatasetImporterForMetaTableTest {
 
         assertThat(sample1.get("sourceTaxonId"), is("Q140"));
         assertThat(sample1.get("sourceTaxonName"), is("Panthera leo"));
+        assertThat(sample1.get("sourceTaxonRank"), is("species"));
         assertThat(sample1.get("interactionTypeName"), is("eats"));
         assertThat(sample1.get("targetTaxonId"), is("Q1231177"));
         assertThat(sample1.get("targetTaxonName"), is("Ungulata"));
+        assertThat(sample1.get("targetTaxonRank"), is("grandorder"));
         assertThat(sample1.get("citation"), is("Some Citation To Be Replaced"));
         assertThat(sample1.get("referenceCitation"), startsWith("@misc{ChecklistBankDatasetWikidata, version = {2026-08-02}, url = {https://www.wikidata.org/}, title = {Wikidata Species}, year = 2026, month = 8}. Accessed at <https://example.org> on 19 Dec 2026."));
+    }
+
+    private static void populateConfig(ResourceService service, DatasetImpl dataset) throws IOException {
+        JsonNode config = CatalogueOfLifeDataPackageUtil
+                .datasetFor(
+                        service,
+                        URI.create("/metadata.yaml")
+                );
+        dataset.setConfig(config);
     }
 
     private static ImportLogger createWarningLogger(Set<String> warnings) {
