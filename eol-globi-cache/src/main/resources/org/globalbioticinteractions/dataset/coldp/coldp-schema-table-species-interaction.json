@@ -1,0 +1,43 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "en"
+    }
+  ],
+  "rdfs:comment": [
+    "inspired by https://www.w3.org/TR/2015/REC-tabular-data-model-20151217/"
+  ],
+  "url": "speciesinteraction.csv",
+  "delimiter": ",",
+  "headerRowCount": 1,
+  "null": [
+    ""
+  ],
+  "tableSchema": {
+    "foreignKeys": [
+      {
+        "columnReference": "sourceTaxonId",
+        "reference": {
+          "resource": "nameusage.csv",
+          "columnReference": "taxonId"
+        }
+      },
+      {
+        "columnReference": "targetTaxonId",
+        "reference": {
+          "resource": "nameusage.csv",
+          "columnReference": "taxonId"
+        }
+      },
+      {
+        "columnReference": "referenceId",
+        "reference": {
+          "resource": "reference.csv",
+          "columnReference": "referenceId"
+        }
+      }
+    ],
+    "columns": []
+  }
+}

@@ -1,0 +1,389 @@
+{
+  "citation": "Some Citation To Be Replaced",
+  "format": "application/coldp",
+  "tables": [
+    {
+      "@context": [
+        "http://www.w3.org/ns/csvw",
+        {
+          "@language": "en"
+        }
+      ],
+      "rdfs:comment": [
+        "inspired by https://www.w3.org/TR/2015/REC-tabular-data-model-20151217/"
+      ],
+      "dcterms:bibliographicCitation": "@misc{ChecklistBankDataset1133, publisher = {University of Illinois}, address = {Champaign, IL, United States of America}, version = {Mar 2026}, url = {https://psocodea.speciesfile.org}, title = {Psocodea Species File}, author = {{Hopkins}, {Heidi} and {Johnson}, {Kevin P} and {Smith}, {Vincent S}}, year = 2026, month = 3}",
+      "url": "References.tsv",
+      "delimiter": "\t",
+      "headerRowCount": 1,
+      "null": [
+        ""
+      ],
+      "tableSchema": {
+        "primaryKey": "referenceId",
+        "columns": [
+          {
+            "name": "referenceId",
+            "titles": "ID",
+            "datatype": "string"
+          },
+          {
+            "name": "referenceCitation",
+            "titles": "citation",
+            "datatype": "string"
+          },
+          {
+            "name": "referenceDoi",
+            "titles": "doi",
+            "datatype": "string"
+          },
+          {
+            "name": "modified",
+            "titles": "modified",
+            "datatype": "string"
+          },
+          {
+            "name": "modifiedBy",
+            "titles": "modifiedBy",
+            "datatype": "string"
+          }
+        ]
+      }
+    },
+    {
+      "@context": [
+        "http://www.w3.org/ns/csvw",
+        {
+          "@language": "en"
+        }
+      ],
+      "rdfs:comment": [
+        "inspired by https://www.w3.org/TR/2015/REC-tabular-data-model-20151217/"
+      ],
+      "dcterms:bibliographicCitation": "@misc{ChecklistBankDataset1133, publisher = {University of Illinois}, address = {Champaign, IL, United States of America}, version = {Mar 2026}, url = {https://psocodea.speciesfile.org}, title = {Psocodea Species File}, author = {{Hopkins}, {Heidi} and {Johnson}, {Kevin P} and {Smith}, {Vincent S}}, year = 2026, month = 3}",
+      "url": "Name.tsv",
+      "delimiter": "\t",
+      "headerRowCount": 1,
+      "null": [
+        ""
+      ],
+      "tableSchema": {
+        "primaryKey": "nameId",
+        "columns": [
+          {
+            "name": "nameId",
+            "titles": "ID",
+            "datatype": "string"
+          },
+          {
+            "name": "basionymID",
+            "titles": "basionymID",
+            "datatype": "string"
+          },
+          {
+            "name": "taxonName",
+            "titles": "scientificName",
+            "datatype": "string"
+          },
+          {
+            "name": "taxonAuthorship",
+            "titles": "authorship",
+            "datatype": "string"
+          },
+          {
+            "name": "taxonRankName",
+            "titles": "rank",
+            "datatype": "string"
+          },
+          {
+            "name": "uninomial",
+            "titles": "uninomial",
+            "datatype": "string"
+          },
+          {
+            "name": "taxonGenusName",
+            "titles": "genus",
+            "datatype": "string"
+          },
+          {
+            "name": "taxonInfragenericEpithetName",
+            "titles": "infragenericEpithet",
+            "datatype": "string"
+          },
+          {
+            "name": "taxonSpecificEpithetName",
+            "titles": "specificEpithet",
+            "datatype": "string"
+          },
+          {
+            "name": "taxonInfraspecificEpithetName",
+            "titles": "infraspecificEpithet",
+            "datatype": "string"
+          },
+          {
+            "name": "referenceID",
+            "titles": "referenceID",
+            "datatype": "string"
+          },
+          {
+            "name": "publishedInPage",
+            "titles": "publishedInPage",
+            "datatype": "string"
+          },
+          {
+            "name": "publishedInYear",
+            "titles": "publishedInYear",
+            "datatype": "string"
+          },
+          {
+            "name": "code",
+            "titles": "code",
+            "datatype": "string"
+          },
+          {
+            "name": "status",
+            "titles": "status",
+            "datatype": "string"
+          },
+          {
+            "name": "etymology",
+            "titles": "etymology",
+            "datatype": "string"
+          },
+          {
+            "name": "gender",
+            "titles": "gender",
+            "datatype": "string"
+          },
+          {
+            "name": "link",
+            "titles": "link",
+            "datatype": "string"
+          },
+          {
+            "name": "remarks",
+            "titles": "remarks",
+            "datatype": "string"
+          },
+          {
+            "name": "modified",
+            "titles": "modified",
+            "datatype": "string"
+          },
+          {
+            "name": "modifiedBy",
+            "titles": "modifiedBy",
+            "datatype": "string"
+          }
+        ]
+      }
+    },
+    {
+      "@context": [
+        "http://www.w3.org/ns/csvw",
+        {
+          "@language": "en"
+        }
+      ],
+      "rdfs:comment": [
+        "inspired by https://www.w3.org/TR/2015/REC-tabular-data-model-20151217/"
+      ],
+      "dcterms:bibliographicCitation": "@misc{ChecklistBankDataset1133, publisher = {University of Illinois}, address = {Champaign, IL, United States of America}, version = {Mar 2026}, url = {https://psocodea.speciesfile.org}, title = {Psocodea Species File}, author = {{Hopkins}, {Heidi} and {Johnson}, {Kevin P} and {Smith}, {Vincent S}}, year = 2026, month = 3}",
+      "url": "Taxon.tsv",
+      "delimiter": "\t",
+      "headerRowCount": 1,
+      "null": [
+        ""
+      ],
+      "tableSchema": {
+        "primaryKey": "taxonId",
+        "foreignKeys": [
+          {
+            "columnReference": "nameId",
+            "reference": {
+              "resource": "Name.tsv",
+              "columnReference": "nameId"
+            }
+          }
+        ],
+        "columns": [
+          {
+            "name": "taxonId",
+            "titles": "ID",
+            "datatype": "string"
+          },
+          {
+            "name": "parentID",
+            "titles": "parentID",
+            "datatype": "string"
+          },
+          {
+            "name": "nameId",
+            "titles": "nameID",
+            "datatype": "string"
+          },
+          {
+            "name": "namePhrase",
+            "titles": "namePhrase",
+            "datatype": "string"
+          },
+          {
+            "name": "provisional",
+            "titles": "provisional",
+            "datatype": "string"
+          },
+          {
+            "name": "accordingToID",
+            "titles": "accordingToID",
+            "datatype": "string"
+          },
+          {
+            "name": "scrutinizer",
+            "titles": "scrutinizer",
+            "datatype": "string"
+          },
+          {
+            "name": "scrutinizerID",
+            "titles": "scrutinizerID",
+            "datatype": "string"
+          },
+          {
+            "name": "scrutinizerDate",
+            "titles": "scrutinizerDate",
+            "datatype": "string"
+          },
+          {
+            "name": "referenceID",
+            "titles": "referenceID",
+            "datatype": "string"
+          },
+          {
+            "name": "extinct",
+            "titles": "extinct",
+            "datatype": "string"
+          },
+          {
+            "name": "temporalRangeStart",
+            "titles": "temporalRangeStart",
+            "datatype": "string"
+          },
+          {
+            "name": "temporalRangeEnd",
+            "titles": "temporalRangeEnd",
+            "datatype": "string"
+          },
+          {
+            "name": "environment",
+            "titles": "environment",
+            "datatype": "string"
+          },
+          {
+            "name": "link",
+            "titles": "link",
+            "datatype": "string"
+          },
+          {
+            "name": "remarks",
+            "titles": "remarks",
+            "datatype": "string"
+          },
+          {
+            "name": "modified",
+            "titles": "modified",
+            "datatype": "string"
+          },
+          {
+            "name": "modifiedBy",
+            "titles": "modifiedBy",
+            "datatype": "string"
+          }
+        ]
+      }
+    },
+    {
+      "@context": [
+        "http://www.w3.org/ns/csvw",
+        {
+          "@language": "en"
+        }
+      ],
+      "rdfs:comment": [
+        "inspired by https://www.w3.org/TR/2015/REC-tabular-data-model-20151217/"
+      ],
+      "dcterms:bibliographicCitation": "@misc{ChecklistBankDataset1133, publisher = {University of Illinois}, address = {Champaign, IL, United States of America}, version = {Mar 2026}, url = {https://psocodea.speciesfile.org}, title = {Psocodea Species File}, author = {{Hopkins}, {Heidi} and {Johnson}, {Kevin P} and {Smith}, {Vincent S}}, year = 2026, month = 3}",
+      "url": "SpeciesInteraction.tsv",
+      "delimiter": "\t",
+      "headerRowCount": 1,
+      "null": [
+        "-1"
+      ],
+      "tableSchema": {
+        "foreignKeys": [
+          {
+            "columnReference": "sourceTaxonId",
+            "reference": {
+              "resource": "Taxon.tsv",
+              "columnReference": "taxonId"
+            }
+          },
+          {
+            "columnReference": "targetTaxonId",
+            "reference": {
+              "resource": "Taxon.tsv",
+              "columnReference": "taxonId"
+            }
+          },
+          {
+            "columnReference": "referenceId",
+            "reference": {
+              "resource": "References.tsv",
+              "columnReference": "referenceId"
+            }
+          }
+        ],
+        "columns": [
+          {
+            "name": "sourceTaxonId",
+            "titles": "taxonID",
+            "datatype": "string"
+          },
+          {
+            "name": "targetTaxonId",
+            "titles": "relatedTaxonID",
+            "datatype": "string"
+          },
+          {
+            "name": "targetTaxonName",
+            "titles": "relatedTaxonScientificName",
+            "datatype": "string"
+          },
+          {
+            "name": "interactionTypeName",
+            "titles": "type",
+            "datatype": "string"
+          },
+          {
+            "name": "referenceId",
+            "titles": "referenceID",
+            "datatype": "string"
+          },
+          {
+            "name": "modified",
+            "titles": "modified",
+            "datatype": "string"
+          },
+          {
+            "name": "modifiedBy",
+            "titles": "modifiedBy",
+            "datatype": "string"
+          },
+          {
+            "name": "remarks",
+            "titles": "remarks",
+            "datatype": "string"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -3,19 +3,14 @@ package org.globalbioticinteractions.dataset;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.apache.commons.io.IOUtils;
-import org.apache.commons.lang3.StringUtils;
 import org.eol.globi.service.ResourceService;
 import org.hamcrest.core.Is;
 import org.junit.Test;
 
-import java.io.File;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
 import java.net.URISyntaxException;
-import java.net.URL;
-import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.TreeMap;
 
@@ -71,19 +66,40 @@ public class CatalogueOfLifeDataPackageUtilTest {
         assertNotNull(jsonNode);
 
         Map<String, Integer> tableColumns = new TreeMap<>();
+        Map<String, JsonNode> tableNodes = new TreeMap<>();
         JsonNode tablesNode = jsonNode.at("/tables");
         assertThat(tablesNode.size(), Is.is(4));
         for (JsonNode table : tablesNode) {
-            tableColumns.put(table.at("/url").asText(), table.at("/tableSchema/columns").size());
+            String text = table.at("/url").asText();
+            tableColumns.put(text, table.at("/tableSchema/columns").size());
+            tableNodes.put(text, table);
             assertThat(table.at("/dcterms:bibliographicCitation").asText(),
                     Is.is("@misc{ChecklistBankDataset2317, version = {Mar 2026}, url = {https://hoppers.speciesfile.org/}, title = {3i World Auchenorrhyncha Database}, author = {{Dmitriev}, {D.A.}}, year = 2026, month = 3}")
             );
         }
+        assertThat(tableColumns.get("References.tsv"), Is.is(5));
+        assertThat(tableNodes.get("References.tsv").toPrettyString(),
+                Is.is(getExpectedTableSchema("coldp/taxonworks-reference-table.json"))
+        );
 
         assertThat(tableColumns.get("Taxon.tsv"), Is.is(18));
+        assertThat(tableNodes.get("Taxon.tsv").toPrettyString(),
+                Is.is(getExpectedTableSchema("coldp/taxonworks-taxon-table.json"))
+        );
         assertThat(tableColumns.get("Name.tsv"), Is.is(21));
-        assertThat(tableColumns.get("References.tsv"), Is.is(5));
+        assertThat(tableNodes.get("Name.tsv").toPrettyString(),
+                Is.is(getExpectedTableSchema("coldp/taxonworks-name-table.json"))
+        );
         assertThat(tableColumns.get("SpeciesInteraction.tsv"), Is.is(8));
+        assertThat(tableNodes.get("SpeciesInteraction.tsv").toPrettyString(),
+                Is.is(getExpectedTableSchema("coldp/taxonworks-species-interaction-table.json"))
+        );
+    }
+
+    private String getExpectedTableSchema(String name) throws IOException {
+        return new ObjectMapper()
+                .readTree(IOUtils.toString(getClass().getResourceAsStream(name)))
+                .toPrettyString();
     }
 
     @Test

@@ -1,0 +1,8 @@
+{
+  "citation" : "Afromoths, online database of Afrotropical moth species (Lepidoptera).",
+  "format" : "application/coldp",
+  "@context" : [ "http://www.w3.org/ns/csvw", {
+    "@language" : "en"
+  } ],
+  "tables" : [ ]
+}

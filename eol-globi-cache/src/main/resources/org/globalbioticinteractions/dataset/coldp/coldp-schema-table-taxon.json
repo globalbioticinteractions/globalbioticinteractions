@@ -1,0 +1,21 @@
+{
+  "@context" : [ "http://www.w3.org/ns/csvw", {
+    "@language" : "en"
+  } ],
+  "rdfs:comment" : [ "inspired by https://www.w3.org/TR/2015/REC-tabular-data-model-20151217/" ],
+  "url" : "taxon.csv",
+  "delimiter" : ",",
+  "headerRowCount" : 1,
+  "null" : [ "" ],
+  "tableSchema" : {
+    "primaryKey": "taxonId",
+    "foreignKeys": [{
+      "columnReference": "nameId",
+      "reference": {
+        "resource": "name.csv",
+        "columnReference": "nameId"
+      }
+    }],
+    "columns" : [ ]
+  }
+}

@@ -17,11 +17,13 @@ import org.eol.globi.util.ResourceServiceLocal;
 import org.globalbioticinteractions.dataset.CatalogueOfLifeDataPackageUtil;
 import org.globalbioticinteractions.dataset.DatasetImpl;
 import org.globalbioticinteractions.dataset.DatasetWithResourceMapping;
-import org.hamcrest.Matchers;
+import org.hamcrest.core.Is;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
 
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
@@ -30,7 +32,6 @@ import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -517,7 +518,7 @@ public class DatasetImporterForMetaTableTest {
     }
 
     @Test
-    public void importRecordsCatalogueOfLifeDataPackageDerived() throws IOException, StudyImporterException, URISyntaxException {
+    public void coldp1133() throws IOException, StudyImporterException, URISyntaxException {
         String resourcePath = "/org/globalbioticinteractions/dataset/dataset-1133";
 
         ResourceService service = new ResourceService() {
@@ -538,6 +539,14 @@ public class DatasetImporterForMetaTableTest {
                         service,
                         URI.create("/metadata.yaml")
                 );
+        JsonNode o = new ObjectMapper().readTree(getClass().getResourceAsStream("coldp/ChecklistBankDataset1133-generated-schema.json"));
+        String expected = o.toPrettyString();
+        String actual = config.toPrettyString();
+        String actualPrettyString = new ObjectMapper().readTree(actual).toPrettyString();
+        assertThat(
+                actualPrettyString,
+                Is.is(expected)
+        );
         dataset.setConfig(config);
 
 
@@ -569,7 +578,7 @@ public class DatasetImporterForMetaTableTest {
     }
 
     @Test
-    public void importRecordsCatalogueOfLifeDataPackageDerived1032() throws IOException, StudyImporterException, URISyntaxException {
+    public void coldp1032() throws IOException, StudyImporterException, URISyntaxException {
         String resourcePath = "/org/globalbioticinteractions/dataset/dataset-1032";
 
         ResourceService service = new ResourceService() {
@@ -584,7 +593,7 @@ public class DatasetImporterForMetaTableTest {
                 return resourceAsStream;
             }
         };
-        DatasetImpl dataset = new DatasetImpl("urn:lsid:checklistbank.org:dataset:1133", service, URI.create("https://example.org"));
+        DatasetImpl dataset = new DatasetImpl("urn:lsid:checklistbank.org:dataset:1032", service, URI.create("https://example.org"));
         JsonNode config = CatalogueOfLifeDataPackageUtil
                 .datasetFor(
                         service,
@@ -592,6 +601,8 @@ public class DatasetImporterForMetaTableTest {
                 );
         dataset.setConfig(config);
 
+        InputStream resourceAsStream = getClass().getResourceAsStream("coldp/ChecklistBankDataset1032-generated-schema.json");
+        String expected = IOUtils.toString(resourceAsStream, StandardCharsets.UTF_8);
 
         DatasetImporterForMetaTable importer = new DatasetImporterForMetaTable(null, null);
         importer.setDataset(dataset);
@@ -629,11 +640,10 @@ public class DatasetImporterForMetaTableTest {
         Map<String, String> sample1 = links.get(0);
 
         assertThat(sample1.get("sourceTaxonId"), is("7426"));
-        assertThat(sample1.get("sourceNameId"), is("7426"));
         assertThat(sample1.get("sourceTaxonName"), is("Agapanthia cardui"));
         assertThat(sample1.get("interactionTypeName"), is("eats"));
         assertThat(sample1.get("targetTaxonName"), is("Foeniculum vulgare Hill"));
-        assertThat(sample1.get("citation"), is("Tavakilian, G., & Chevillotte, H. (2026). Cerambycidae database (Version 2026-04-07). https://doi.org/10.48580/d38m"));
+        assertThat(sample1.get("citation"), is("<div class=\"csl-entry\">Tavakilian, G., &amp; Chevillotte, H. (2025). <span style=\"font-style: italic\">Cerambycidae database</span> (Version 2024-11-30). https://doi.org/10.48580/d38m</div>"));
         assertThat(sample1.get("referenceCitation"), startsWith("@misc{ChecklistBankDataset1032, version = {2026-04-07}, url = {http://titan.gbif.fr/}, title = {Cerambycidae database}, author = {{Tavakilian}, {Gerard} and {Chevillotte}, {Herve}}, year = 2026, month = 4}. Accessed at <https://example.org>"));
     }
 

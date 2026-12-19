@@ -1,0 +1,122 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "en"
+    }
+  ],
+  "rdfs:comment": [
+    "inspired by https://www.w3.org/TR/2015/REC-tabular-data-model-20151217/"
+  ],
+  "dcterms:bibliographicCitation": "@misc{ChecklistBankDataset2317, version = {Mar 2026}, url = {https://hoppers.speciesfile.org/}, title = {3i World Auchenorrhyncha Database}, author = {{Dmitriev}, {D.A.}}, year = 2026, month = 3}",
+  "url": "Taxon.tsv",
+  "delimiter": "\t",
+  "headerRowCount": 1,
+  "null": [
+    ""
+  ],
+  "tableSchema": {
+    "primaryKey": "taxonId",
+    "foreignKeys": [
+      {
+        "columnReference": "nameId",
+        "reference": {
+          "resource": "Name.tsv",
+          "columnReference": "nameId"
+        }
+      }
+    ],
+    "columns": [
+      {
+        "name": "taxonId",
+        "titles": "ID",
+        "datatype": "string"
+      },
+      {
+        "name": "parentID",
+        "titles": "parentID",
+        "datatype": "string"
+      },
+      {
+        "name": "nameId",
+        "titles": "nameID",
+        "datatype": "string"
+      },
+      {
+        "name": "namePhrase",
+        "titles": "namePhrase",
+        "datatype": "string"
+      },
+      {
+        "name": "provisional",
+        "titles": "provisional",
+        "datatype": "string"
+      },
+      {
+        "name": "accordingToID",
+        "titles": "accordingToID",
+        "datatype": "string"
+      },
+      {
+        "name": "scrutinizer",
+        "titles": "scrutinizer",
+        "datatype": "string"
+      },
+      {
+        "name": "scrutinizerID",
+        "titles": "scrutinizerID",
+        "datatype": "string"
+      },
+      {
+        "name": "scrutinizerDate",
+        "titles": "scrutinizerDate",
+        "datatype": "string"
+      },
+      {
+        "name": "referenceID",
+        "titles": "referenceID",
+        "datatype": "string"
+      },
+      {
+        "name": "extinct",
+        "titles": "extinct",
+        "datatype": "string"
+      },
+      {
+        "name": "temporalRangeStart",
+        "titles": "temporalRangeStart",
+        "datatype": "string"
+      },
+      {
+        "name": "temporalRangeEnd",
+        "titles": "temporalRangeEnd",
+        "datatype": "string"
+      },
+      {
+        "name": "environment",
+        "titles": "environment",
+        "datatype": "string"
+      },
+      {
+        "name": "link",
+        "titles": "link",
+        "datatype": "string"
+      },
+      {
+        "name": "remarks",
+        "titles": "remarks",
+        "datatype": "string"
+      },
+      {
+        "name": "modified",
+        "titles": "modified",
+        "datatype": "string"
+      },
+      {
+        "name": "modifiedBy",
+        "titles": "modifiedBy",
+        "datatype": "string"
+      }
+    ]
+  }
+}

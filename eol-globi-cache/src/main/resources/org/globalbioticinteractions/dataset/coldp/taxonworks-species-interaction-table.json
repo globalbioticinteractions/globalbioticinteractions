@@ -1,0 +1,85 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "en"
+    }
+  ],
+  "rdfs:comment": [
+    "inspired by https://www.w3.org/TR/2015/REC-tabular-data-model-20151217/"
+  ],
+  "dcterms:bibliographicCitation": "@misc{ChecklistBankDataset2317, version = {Mar 2026}, url = {https://hoppers.speciesfile.org/}, title = {3i World Auchenorrhyncha Database}, author = {{Dmitriev}, {D.A.}}, year = 2026, month = 3}",
+  "url": "SpeciesInteraction.tsv",
+  "delimiter": "\t",
+  "headerRowCount": 1,
+  "null": [
+    "-1"
+  ],
+  "tableSchema": {
+    "foreignKeys": [
+      {
+        "columnReference": "sourceTaxonId",
+        "reference": {
+          "resource": "Taxon.tsv",
+          "columnReference": "taxonId"
+        }
+      },
+      {
+        "columnReference": "targetTaxonId",
+        "reference": {
+          "resource": "Taxon.tsv",
+          "columnReference": "taxonId"
+        }
+      },
+      {
+        "columnReference": "referenceId",
+        "reference": {
+          "resource": "References.tsv",
+          "columnReference": "referenceId"
+        }
+      }
+    ],
+    "columns": [
+      {
+        "name": "sourceTaxonId",
+        "titles": "taxonID",
+        "datatype": "string"
+      },
+      {
+        "name": "targetTaxonId",
+        "titles": "relatedTaxonID",
+        "datatype": "string"
+      },
+      {
+        "name": "targetTaxonName",
+        "titles": "relatedTaxonScientificName",
+        "datatype": "string"
+      },
+      {
+        "name": "interactionTypeName",
+        "titles": "type",
+        "datatype": "string"
+      },
+      {
+        "name": "referenceId",
+        "titles": "referenceID",
+        "datatype": "string"
+      },
+      {
+        "name": "modified",
+        "titles": "modified",
+        "datatype": "string"
+      },
+      {
+        "name": "modifiedBy",
+        "titles": "modifiedBy",
+        "datatype": "string"
+      },
+      {
+        "name": "remarks",
+        "titles": "remarks",
+        "datatype": "string"
+      }
+    ]
+  }
+}

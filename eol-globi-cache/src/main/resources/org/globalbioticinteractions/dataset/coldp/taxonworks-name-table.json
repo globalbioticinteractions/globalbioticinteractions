@@ -1,0 +1,108 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "en"
+    }
+  ],
+  "rdfs:comment": [
+    "inspired by https://www.w3.org/TR/2015/REC-tabular-data-model-20151217/"
+  ],
+  "dcterms:bibliographicCitation": "@misc{ChecklistBankDataset2317, version = {Mar 2026}, url = {https://hoppers.speciesfile.org/}, title = {3i World Auchenorrhyncha Database}, author = {{Dmitriev}, {D.A.}}, year = 2026, month = 3}",
+  "url": "Name.tsv",
+  "delimiter": "\t",
+  "headerRowCount": 1,
+  "null": [
+    ""
+  ],
+  "tableSchema": {
+    "primaryKey": "nameId",
+    "columns": [
+      {
+        "name" : "nameId",
+        "titles" : "ID",
+        "datatype" : "string"
+      }, {
+        "name" : "basionymID",
+        "titles" : "basionymID",
+        "datatype" : "string"
+      }, {
+        "name" : "taxonName",
+        "titles" : "scientificName",
+        "datatype" : "string"
+      }, {
+        "name" : "taxonAuthorship",
+        "titles" : "authorship",
+        "datatype" : "string"
+      }, {
+        "name" : "taxonRankName",
+        "titles" : "rank",
+        "datatype" : "string"
+      }, {
+        "name" : "uninomial",
+        "titles" : "uninomial",
+        "datatype" : "string"
+      }, {
+        "name" : "taxonGenusName",
+        "titles" : "genus",
+        "datatype" : "string"
+      }, {
+        "name" : "taxonInfragenericEpithetName",
+        "titles" : "infragenericEpithet",
+        "datatype" : "string"
+      }, {
+        "name" : "taxonSpecificEpithetName",
+        "titles" : "specificEpithet",
+        "datatype" : "string"
+      }, {
+        "name" : "taxonInfraspecificEpithetName",
+        "titles" : "infraspecificEpithet",
+        "datatype" : "string"
+      }, {
+        "name" : "referenceID",
+        "titles" : "referenceID",
+        "datatype" : "string"
+      }, {
+        "name" : "publishedInPage",
+        "titles" : "publishedInPage",
+        "datatype" : "string"
+      }, {
+        "name" : "publishedInYear",
+        "titles" : "publishedInYear",
+        "datatype" : "string"
+      }, {
+        "name" : "code",
+        "titles" : "code",
+        "datatype" : "string"
+      }, {
+        "name" : "status",
+        "titles" : "status",
+        "datatype" : "string"
+      }, {
+        "name" : "etymology",
+        "titles" : "etymology",
+        "datatype" : "string"
+      }, {
+        "name" : "gender",
+        "titles" : "gender",
+        "datatype" : "string"
+      }, {
+        "name" : "link",
+        "titles" : "link",
+        "datatype" : "string"
+      }, {
+        "name" : "remarks",
+        "titles" : "remarks",
+        "datatype" : "string"
+      }, {
+        "name" : "modified",
+        "titles" : "modified",
+        "datatype" : "string"
+      }, {
+        "name" : "modifiedBy",
+        "titles" : "modifiedBy",
+        "datatype" : "string"
+      }
+    ]
+  }
+}

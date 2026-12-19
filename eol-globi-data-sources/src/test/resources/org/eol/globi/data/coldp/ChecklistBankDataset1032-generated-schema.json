@@ -1,0 +1,284 @@
+{
+  "citation": "<div class=\"csl-entry\">Tavakilian, G., &amp; Chevillotte, H. (2025). <span style=\"font-style: italic\">Cerambycidae database</span> (Version 2024-11-30). https://doi.org/10.48580/d38m</div>",
+  "format": "application/coldp",
+  "tables": [
+    {
+      "@context": [
+        "http://www.w3.org/ns/csvw",
+        {
+          "@language": "en"
+        }
+      ],
+      "rdfs:comment": [
+        "inspired by https://www.w3.org/TR/2015/REC-tabular-data-model-20151217/"
+      ],
+      "dcterms:bibliographicCitation": "@misc{ChecklistBankDataset1032, version = {2026-04-07}, url = {http://titan.gbif.fr/}, title = {Cerambycidae database}, author = {{Tavakilian}, {Gerard} and {Chevillotte}, {Herve}}, year = 2026, month = 4}",
+      "url": "Reference.tsv",
+      "delimiter": "\t",
+      "headerRowCount": 1,
+      "null": [
+        ""
+      ],
+      "tableSchema": {
+        "primaryKey": "referenceId",
+        "columns": [
+          {
+            "name": "referenceId",
+            "titles": "id",
+            "datatype": "string"
+          },
+          {
+            "name": "author",
+            "titles": "author",
+            "datatype": "string"
+          },
+          {
+            "name": "year",
+            "titles": "year",
+            "datatype": "string"
+          },
+          {
+            "name": "title",
+            "titles": "title",
+            "datatype": "string"
+          },
+          {
+            "name": "details",
+            "titles": "details",
+            "datatype": "string"
+          },
+          {
+            "name": "remarks",
+            "titles": "remarks",
+            "datatype": "string"
+          }
+        ]
+      }
+    },
+    {
+      "@context": [
+        "http://www.w3.org/ns/csvw",
+        {
+          "@language": "en"
+        }
+      ],
+      "rdfs:comment": [
+        "inspired by https://www.w3.org/TR/2015/REC-tabular-data-model-20151217/"
+      ],
+      "dcterms:bibliographicCitation": "@misc{ChecklistBankDataset1032, version = {2026-04-07}, url = {http://titan.gbif.fr/}, title = {Cerambycidae database}, author = {{Tavakilian}, {Gerard} and {Chevillotte}, {Herve}}, year = 2026, month = 4}",
+      "url": "Name.tsv",
+      "delimiter": "\t",
+      "headerRowCount": 1,
+      "null": [
+        ""
+      ],
+      "tableSchema": {
+        "primaryKey": "nameId",
+        "columns": [
+          {
+            "name": "nameId",
+            "titles": "id",
+            "datatype": "string"
+          },
+          {
+            "name": "basionymID",
+            "titles": "basionymID",
+            "datatype": "string"
+          },
+          {
+            "name": "taxonName",
+            "titles": "scientificName",
+            "datatype": "string"
+          },
+          {
+            "name": "taxonAuthorship",
+            "titles": "authorship",
+            "datatype": "string"
+          },
+          {
+            "name": "taxonRankName",
+            "titles": "rank",
+            "datatype": "string"
+          },
+          {
+            "name": "uninomial",
+            "titles": "uninomial",
+            "datatype": "string"
+          },
+          {
+            "name": "taxonSpecificEpithetName",
+            "titles": "specificEpithet",
+            "datatype": "string"
+          },
+          {
+            "name": "taxonInfraspecificEpithetName",
+            "titles": "infraspecificEpithet",
+            "datatype": "string"
+          },
+          {
+            "name": "taxonGenusName",
+            "titles": "genus",
+            "datatype": "string"
+          },
+          {
+            "name": "taxonInfragenericEpithetName",
+            "titles": "infragenericEpithet",
+            "datatype": "string"
+          },
+          {
+            "name": "code",
+            "titles": "code",
+            "datatype": "string"
+          },
+          {
+            "name": "referenceID",
+            "titles": "referenceID",
+            "datatype": "string"
+          },
+          {
+            "name": "publishedInYear",
+            "titles": "publishedInYear",
+            "datatype": "string"
+          },
+          {
+            "name": "publishedInPage",
+            "titles": "publishedInPage",
+            "datatype": "string"
+          },
+          {
+            "name": "link",
+            "titles": "link",
+            "datatype": "string"
+          }
+        ]
+      }
+    },
+    {
+      "@context": [
+        "http://www.w3.org/ns/csvw",
+        {
+          "@language": "en"
+        }
+      ],
+      "rdfs:comment": [
+        "inspired by https://www.w3.org/TR/2015/REC-tabular-data-model-20151217/"
+      ],
+      "dcterms:bibliographicCitation": "@misc{ChecklistBankDataset1032, version = {2026-04-07}, url = {http://titan.gbif.fr/}, title = {Cerambycidae database}, author = {{Tavakilian}, {Gerard} and {Chevillotte}, {Herve}}, year = 2026, month = 4}",
+      "url": "Taxon.tsv",
+      "delimiter": "\t",
+      "headerRowCount": 1,
+      "null": [
+        ""
+      ],
+      "tableSchema": {
+        "primaryKey": "taxonId",
+        "foreignKeys": [
+          {
+            "columnReference": "nameId",
+            "reference": {
+              "resource": "Name.tsv",
+              "columnReference": "nameId"
+            }
+          }
+        ],
+        "columns": [
+          {
+            "name": "taxonId",
+            "titles": "id",
+            "datatype": "string"
+          },
+          {
+            "name": "parentID",
+            "titles": "parentID",
+            "datatype": "string"
+          },
+          {
+            "name": "nameId",
+            "titles": "nameID",
+            "datatype": "string"
+          },
+          {
+            "name": "referenceID",
+            "titles": "referenceID",
+            "datatype": "string"
+          },
+          {
+            "name": "extinct",
+            "titles": "extinct",
+            "datatype": "string"
+          },
+          {
+            "name": "link",
+            "titles": "link",
+            "datatype": "string"
+          }
+        ]
+      }
+    },
+    {
+      "@context": [
+        "http://www.w3.org/ns/csvw",
+        {
+          "@language": "en"
+        }
+      ],
+      "rdfs:comment": [
+        "inspired by https://www.w3.org/TR/2015/REC-tabular-data-model-20151217/"
+      ],
+      "dcterms:bibliographicCitation": "@misc{ChecklistBankDataset1032, version = {2026-04-07}, url = {http://titan.gbif.fr/}, title = {Cerambycidae database}, author = {{Tavakilian}, {Gerard} and {Chevillotte}, {Herve}}, year = 2026, month = 4}",
+      "url": "SpeciesInteraction.tsv",
+      "delimiter": "\t",
+      "headerRowCount": 1,
+      "null": [
+        "-1"
+      ],
+      "tableSchema": {
+        "foreignKeys": [
+          {
+            "columnReference": "sourceTaxonId",
+            "reference": {
+              "resource": "Taxon.tsv",
+              "columnReference": "taxonId"
+            }
+          },
+          {
+            "columnReference": "targetTaxonId",
+            "reference": {
+              "resource": "Taxon.tsv",
+              "columnReference": "taxonId"
+            }
+          },
+          {
+            "columnReference": "referenceId",
+            "reference": {
+              "resource": "Reference.tsv",
+              "columnReference": "referenceId"
+            }
+          }
+        ],
+        "columns": [
+          {
+            "name": "sourceTaxonId",
+            "titles": "taxonID",
+            "datatype": "string"
+          },
+          {
+            "name": "targetTaxonName",
+            "titles": "relatedTaxonScientificName",
+            "datatype": "string"
+          },
+          {
+            "name": "interactionTypeName",
+            "titles": "type",
+            "datatype": "string"
+          },
+          {
+            "name": "referenceId",
+            "titles": "referenceID",
+            "datatype": "string"
+          }
+        ]
+      }
+    }
+  ]
+}
