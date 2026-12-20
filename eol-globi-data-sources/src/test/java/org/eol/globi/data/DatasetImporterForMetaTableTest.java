@@ -669,7 +669,7 @@ public class DatasetImporterForMetaTableTest {
         assertThat(sample1.get("targetTaxonName"), is("Ungulata"));
         assertThat(sample1.get("targetTaxonRank"), is("grandorder"));
         assertThat(sample1.get("citation"), is("Some Citation To Be Replaced"));
-        assertThat(sample1.get("referenceCitation"), startsWith("@misc{ChecklistBankDatasetWikidata, version = {2026-08-02}, url = {https://www.wikidata.org/}, title = {Wikidata Species}, year = 2026, month = 8}. Accessed at <https://example.org> on 19 Dec 2026."));
+        assertThat(sample1.get("referenceCitation"), startsWith("@misc{ChecklistBankDatasetWikidata, version = {2026-08-02}, url = {https://www.wikidata.org/}, title = {Wikidata Species}, year = 2026, month = 8}. Accessed at <https://example.org>"));
     }
 
     private static void populateConfig(ResourceService service, DatasetImpl dataset) throws IOException {
