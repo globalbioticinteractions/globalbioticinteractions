@@ -463,6 +463,36 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
     }
 
     @Test
+    public void findInteractionsAccordingToWithTaxaLimit15() {
+        Map<String, String[]> fieldParams = new HashMap<String, String[]>() {{
+            put("field", new String[]{"source_taxon_name", "target_taxon_name"});
+        }};
+
+        HashMap<String, String[]> params = new HashMap<String, String[]>() {
+            {
+                put("accordingTo", new String[]{"foo"});
+                put("targetTaxon", new String[]{"Arthropoda"});
+                put("sourceTaxon", new String[]{"Arthropoda"});
+
+            }
+        };
+        params.putAll(fieldParams);
+
+
+        query = buildInteractionQuery(params, MULTI_TAXON_DISTINCT);
+        assertVersionedQuery(EXPECTED_ACCORDING_TO_MATCH_CLAUSE +
+                EXPECTED_MATCH_CLAUSE_DISTINCT +
+                "WHERE " + hasTargetTaxon("Arthropoda") + "AND " + hasTaxon("Arthropoda", "source") +
+                "WITH distinct targetTaxon, interaction.label as iType, sourceTaxon RETURN sourceTaxon.name as source_taxon_name,targetTaxon.name as target_taxon_name");
+        assertThat(query.getParams().toString(),
+                is(is("{" +
+                        "according_to_0=foo, " +
+                        "source_taxon_name_0=Arthropoda, " +
+                        "target_taxon_name_0=Arthropoda" +
+                        "}")));
+    }
+
+    @Test
     public void findInteractionsAccordingToWithTaxaWithCommaFields() {
         Map<String, String[]> fieldParams = new HashMap<String, String[]>() {{
             put("fields", new String[]{"source_taxon_name,target_taxon_name"});
@@ -1946,7 +1976,7 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
     }
 
     private void assertVersionedQuery(String expectedQuery) {
-        assertThat(query.getVersionedQuery(), is(expectedQuery + " SKIP 0 LIMIT 1024"));
+        assertThat(query.renderVersionedQuery(), is(expectedQuery + " SKIP 0 LIMIT 1024"));
     }
 
 
@@ -2039,32 +2069,41 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
 
     @Test
     public void parsePagedPropertyInScientificNotation() {
-        long actualValue = CypherQueryBuilder.parsePagedQueryLongValue("bla", 10, "1e+5");
+        long actualValue = CypherQueryBuilder.parsePagedQueryLongValue("bla", "1e+5", 10);
         assertThat(actualValue, is(100000L));
+    }
+
+    @Test
+    public void parsePagedPropertyDefault() {
+        assertThat(CypherQueryBuilder.parsePagedQueryLongValue("bla", null, 10),
+                is(10L)
+        );
     }
 
     @Test
     public void parsePagedPropertyInScientificNotationMinus() {
-        long actualValue = CypherQueryBuilder.parsePagedQueryLongValue("bla", 10, "1e-5");
-        assertThat(actualValue, is(0L));
+        assertThat(CypherQueryBuilder.parsePagedQueryLongValue("bla", "1e-5", 10),
+                is(0L)
+        );
     }
 
     @Test
     public void parsePagedPropertyInScientificNotation2() {
-        long actualValue = CypherQueryBuilder.parsePagedQueryLongValue("bla", 10, "1+E5");
-        assertThat(actualValue, is(100000L));
+        assertThat(CypherQueryBuilder.parsePagedQueryLongValue("bla", "1+E5", 10),
+                is(100000L)
+        );
     }
 
     @Test
     public void parsePagedPropertyInScientificNotation3() {
-        long actualValue = CypherQueryBuilder.parsePagedQueryLongValue("bla", 10, "1-E5");
-        assertThat(actualValue, is(0L));
+        assertThat(CypherQueryBuilder.parsePagedQueryLongValue("bla", "1-E5", 10),
+                is(0L));
     }
 
     @Test(expected = IllegalArgumentException.class)
     public void malformedPagedProperty() {
         try {
-            CypherQueryBuilder.parsePagedQueryLongValue("bla", 10, "thisaintnonumber");
+            CypherQueryBuilder.parsePagedQueryLongValue("bla", "thisaintnonumber", 10);
         } catch (IllegalArgumentException ex) {
             assertThat(ex.getMessage(), is("malformed query value [bla] found: [thisaintnonumber]. Expected some positive integer value (e.g., 1, 2, 400, 1000)."));
             throw ex;
@@ -2075,7 +2114,7 @@ public class CypherQueryBuilderTest extends Neo4jTestBase {
     @Test(expected = IllegalArgumentException.class)
     public void negativePagedProperty() {
         try {
-            CypherQueryBuilder.parsePagedQueryLongValue("bla", 10, "-1");
+            CypherQueryBuilder.parsePagedQueryLongValue("bla", "-1", 10);
         } catch (IllegalArgumentException ex) {
             assertThat(ex.getMessage(), is("malformed query value [bla] found: [-1]. Expected some positive integer value (e.g., 1, 2, 400, 1000)."));
             throw ex;

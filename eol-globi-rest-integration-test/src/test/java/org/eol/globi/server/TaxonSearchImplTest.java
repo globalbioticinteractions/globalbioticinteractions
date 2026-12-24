@@ -5,7 +5,6 @@ import org.hamcrest.core.Is;
 import org.junit.Test;
 
 import java.io.IOException;
-import java.util.HashMap;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 
@@ -15,7 +14,7 @@ public class TaxonSearchImplTest extends Neo4jTestBase {
     public void findTaxon() throws IOException {
         CypherQuery query = new TaxonSearchImpl().findTaxonQuery("Apidae");
         validate(query);
-        assertThat(query.getVersionedQuery(), Is.is(
+        assertThat(query.renderVersionedQuery(), Is.is(
                 "CYPHER 5 MATCH (taxon:Taxon)-[:SAME_AS*0..1]-(otherTaxon:Taxon) " +
                         "WHERE (taxon.externalIds IS NOT NULL AND taxon.externalIds CONTAINS '| ' + $taxonPathQuery + ' |') " +
                         "AND ((taxon.name IS NOT NULL AND taxon.name = $taxonName) OR (otherTaxon.externalId IS NOT NULL AND otherTaxon.externalId = $taxonName)) " +
@@ -32,7 +31,7 @@ public class TaxonSearchImplTest extends Neo4jTestBase {
     public void findTaxonWithImage() throws IOException {
         CypherQuery query = new TaxonSearchImpl().findTaxonWithImageQuery("Apidae");
         validate(query);
-        assertThat(query.getVersionedQuery(), Is.is(
+        assertThat(query.renderVersionedQuery(), Is.is(
                 "CYPHER 5 MATCH (taxon:Taxon)-[:SAME_AS*0..1]-(otherTaxon:Taxon) " +
                         "WHERE (taxon.externalIds IS NOT NULL AND taxon.externalIds CONTAINS '| ' + $taxonPathQuery + ' |') " +
                         "AND ((taxon.name IS NOT NULL AND taxon.name = $taxonName) OR (otherTaxon.externalId IS NOT NULL " +
@@ -51,7 +50,7 @@ public class TaxonSearchImplTest extends Neo4jTestBase {
     public void findCloseMatchesFamily() throws IOException {
         CypherQuery query = new TaxonSearchImpl().findCloseMatches("Apidea", null);
         validate(query);
-        assertThat(query.getVersionedQuery(), Is.is(
+        assertThat(query.renderVersionedQuery(), Is.is(
                 "CYPHER 5 MATCH (taxon:Taxon {name: $taxonName}) " +
                         "RETURN taxon.name as taxon_name,taxon.commonNames as taxon_common_names,taxon.path as taxon_path,taxon.pathIds as taxon_path_ids " +
                         "LIMIT 1 " +
@@ -73,7 +72,7 @@ public class TaxonSearchImplTest extends Neo4jTestBase {
     public void findCloseMatchesNameWithParenthesis() throws IOException {
         CypherQuery query = new TaxonSearchImpl().findCloseMatches("Sphagnum fallax)Sphagnum fallax)", null);
         validate(query);
-        assertThat(query.getVersionedQuery(), Is.is(
+        assertThat(query.renderVersionedQuery(), Is.is(
                 "CYPHER 5 MATCH (taxon:Taxon {name: $taxonName}) " +
                         "RETURN taxon.name as taxon_name,taxon.commonNames as taxon_common_names,taxon.path as taxon_path,taxon.pathIds as taxon_path_ids " +
                         "LIMIT 1 " +
@@ -88,7 +87,7 @@ public class TaxonSearchImplTest extends Neo4jTestBase {
     public void findCloseMatchesSpecies() throws IOException {
         CypherQuery query = new TaxonSearchImpl().findCloseMatches("Apiz mellifera", null);
         validate(query);
-        assertThat(query.getVersionedQuery(), Is.is(
+        assertThat(query.renderVersionedQuery(), Is.is(
                 "CYPHER 5 MATCH (taxon:Taxon {name: $taxonName}) " +
                         "RETURN taxon.name as taxon_name,taxon.commonNames as taxon_common_names,taxon.path as taxon_path,taxon.pathIds as taxon_path_ids " +
                         "LIMIT 1 " +

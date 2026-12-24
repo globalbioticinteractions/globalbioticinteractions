@@ -2,7 +2,6 @@ package org.eol.globi.server;
 
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
-import org.apache.commons.text.StringEscapeUtils;
 import org.eol.globi.domain.InteractType;
 import org.eol.globi.domain.PropertyAndValueDictionary;
 import org.eol.globi.domain.RelType;
@@ -737,13 +736,19 @@ public class CypherQueryBuilder {
     }
 
     protected static List<String> collectParamValues(Map parameterMap, ParamName name) {
-        List<String> paramValues = new ArrayList<String>();
-        if (parameterMap != null && parameterMap.containsKey(name.getName())) {
-            Object paramObject = parameterMap.get(name.getName());
-            if (paramObject instanceof String[]) {
-                Collections.addAll(paramValues, (String[]) paramObject);
-            } else if (paramObject instanceof String) {
-                paramValues.add((String) paramObject);
+        return collectParamValues(parameterMap, name.getName());
+    }
+
+    private static List<String> collectParamValues(Map parameterMap, String paramName) {
+        List<String> paramValues = new ArrayList<>();
+        if (parameterMap != null) {
+            if (parameterMap.containsKey(paramName)) {
+                Object paramObject = parameterMap.get(paramName);
+                if (paramObject instanceof String[]) {
+                    Collections.addAll(paramValues, (String[]) paramObject);
+                } else if (paramObject instanceof String) {
+                    paramValues.add((String) paramObject);
+                }
             }
         }
         return paramValues.stream()
@@ -759,10 +764,10 @@ public class CypherQueryBuilder {
     }
 
     public static CypherQuery createPagedQuery(HttpServletRequest request, CypherQuery query, long defaultLimit) {
-        long defaultValue = 0L;
-        long offset = getPagedQueryLongProperty(request, "offset", defaultValue);
-        if (offset == defaultValue) {
-            offset = getPagedQueryLongProperty(request, "skip", defaultValue);
+        long defaultOffset = 0L;
+        long offset = getPagedQueryLongProperty(request, "offset", defaultOffset);
+        if (offset == defaultOffset) {
+            offset = getPagedQueryLongProperty(request, "skip", defaultOffset);
         }
         long limit = getPagedQueryLongProperty(request, "limit", defaultLimit);
         return createPagedQuery(query, offset, limit);
@@ -772,24 +777,31 @@ public class CypherQueryBuilder {
         return new CypherQuery(query.getQuery(), query.getParams(), query.getVersion(), offset, limit);
     }
 
-    static long getPagedQueryLongProperty(HttpServletRequest request, String paramName, long defaultValue) {
-        long offset = defaultValue;
+    static long getPagedQueryLongProperty(HttpServletRequest request, String propertyName, long propertyValueDefault) {
+        long propertyValue = propertyValueDefault;
         if (request != null) {
-            String offsetValue = request.getParameter(paramName);
-            offset = parsePagedQueryLongValue(paramName, offset, offsetValue);
+            Map parameterMap = request.getParameterMap();
+            List<String> values = collectParamValues(parameterMap, propertyName);
+            if (!values.isEmpty()) {
+                propertyValue = parsePagedQueryLongValue(
+                        propertyName,
+                        values.get(0),
+                        propertyValueDefault
+                );
+            }
         }
-        return offset;
+        return propertyValue;
     }
 
-    static long parsePagedQueryLongValue(String paramName, long offset, String value) {
+    static long parsePagedQueryLongValue(String paramName, String value, long defaultValue) {
         if (StringUtils.isNotBlank(value)) {
             try {
                 String valLowerCase = StringUtils.lowerCase(value);
                 String valTranslatePlusE = StringUtils.replace(valLowerCase, "+e", "e+");
                 String valTranslateMinusE = StringUtils.replace(valTranslatePlusE, "-e", "e-");
                 BigDecimal bigDecimal = new BigDecimal(valTranslateMinusE);
-                offset = bigDecimal.toBigInteger().longValue();
-                if (offset < 0) {
+                defaultValue = bigDecimal.toBigInteger().longValue();
+                if (defaultValue < 0) {
                     throw new NumberFormatException("expected positive number, not [" + value + "]");
                 }
             } catch (NumberFormatException ex) {
@@ -798,7 +810,7 @@ public class CypherQueryBuilder {
                 throw new IllegalArgumentException(o, ex);
             }
         }
-        return offset;
+        return defaultValue;
     }
 
     public static CypherQuery spatialInfo(Map<String, String[]> parameterMap) {

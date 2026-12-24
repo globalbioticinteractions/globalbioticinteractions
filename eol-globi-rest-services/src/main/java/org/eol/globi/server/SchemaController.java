@@ -15,9 +15,13 @@ import org.springframework.web.bind.annotation.ResponseBody;
 
 import javax.servlet.http.HttpServletRequest;
 import java.io.IOException;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
 
-import static org.eol.globi.server.InteractionController.getParamMap;
 import static org.eol.globi.util.ExternalIdUtil.getURLPrefixMap;
 import static org.eol.globi.util.ExternalIdUtil.getURLSuffixMap;
 

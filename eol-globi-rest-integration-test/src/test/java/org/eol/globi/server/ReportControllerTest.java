@@ -15,7 +15,7 @@ public class ReportControllerTest extends Neo4jTestBase {
     @Test
     public void distinctSourceNoPrefix() throws IOException {
         CypherQuery source = new ReportController().sources("someSourceId", null);
-        assertThat(source.getVersionedQuery(), is(CYPHER_VERSION +
+        assertThat(source.renderVersionedQuery(), is(CYPHER_VERSION +
                 "MATCH (report:Report {sourceId: $sourceId}) " +
                 "RETURN report.citation as study_citation, " +
                 "report.externalId as study_url, " +
@@ -36,7 +36,7 @@ public class ReportControllerTest extends Neo4jTestBase {
     @Test
     public void distinctSourcePrefix() throws IOException {
         CypherQuery source = new ReportController().sources("bla:someSourceId", null);
-        assertThat(source.getVersionedQuery(), is(CYPHER_VERSION +
+        assertThat(source.renderVersionedQuery(), is(CYPHER_VERSION +
                 "MATCH (report:Report {sourceId: $sourceId}) " +
                 "RETURN report.citation as study_citation, " +
                 "report.externalId as study_url, " +
@@ -57,7 +57,7 @@ public class ReportControllerTest extends Neo4jTestBase {
     @Test
     public void distinctSourceOrgName() throws IOException {
         CypherQuery source = new ReportController().sourceOrgName("some", "name", null);
-        assertThat(source.getVersionedQuery(), is(CYPHER_VERSION +
+        assertThat(source.renderVersionedQuery(), is(CYPHER_VERSION +
                 "MATCH (dataset:Dataset {namespace: $namespace}), " +
                 "(report:Report) " +
                 "WHERE ('globi:' + dataset.namespace) = report.sourceId " +
@@ -85,7 +85,7 @@ public class ReportControllerTest extends Neo4jTestBase {
     @Test
     public void collections() throws IOException {
         CypherQuery source = new ReportController().collections();
-        assertThat(source.getVersionedQuery(), is(CYPHER_VERSION +
+        assertThat(source.renderVersionedQuery(), is(CYPHER_VERSION +
                 "MATCH (report:Report) " +
                 "WHERE " +
                 "report.title IS NULL " +
@@ -109,7 +109,7 @@ public class ReportControllerTest extends Neo4jTestBase {
     @Test
     public void distinctSourceOrg() throws IOException {
         CypherQuery source = new ReportController().sourceOrg("some", null);
-        assertThat(source.getVersionedQuery(), is(CYPHER_VERSION +
+        assertThat(source.renderVersionedQuery(), is(CYPHER_VERSION +
                 "MATCH (dataset:Dataset {namespace: $namespace}), (report:Report) " +
                 "WHERE ('globi:' + dataset.namespace) = report.sourceId " +
                 "RETURN report.citation as study_citation, " +
@@ -136,7 +136,7 @@ public class ReportControllerTest extends Neo4jTestBase {
     @Test
     public void distinctSourceRoot() throws IOException {
         CypherQuery source = new ReportController().sourceRoot(null);
-        assertThat(source.getVersionedQuery(), is(CYPHER_VERSION +
+        assertThat(source.renderVersionedQuery(), is(CYPHER_VERSION +
                 "MATCH (dataset:Dataset), (report:Report) " +
                 "WHERE ('globi:' + dataset.namespace) = report.sourceId " +
                 "RETURN report.citation as study_citation, " +
@@ -163,7 +163,7 @@ public class ReportControllerTest extends Neo4jTestBase {
     @Test
     public void sources() throws IOException {
         CypherQuery source = new ReportController().sources(null, null);
-        assertThat(source.getVersionedQuery(), is(CYPHER_VERSION +
+        assertThat(source.renderVersionedQuery(), is(CYPHER_VERSION +
                 "MATCH (report:Report) " +
                 "RETURN report.citation as study_citation, " +
                 "report.externalId as study_url, " +
@@ -184,7 +184,7 @@ public class ReportControllerTest extends Neo4jTestBase {
     @Test
     public void studiesForSource() throws IOException {
         CypherQuery source = new ReportController().studies("a source", null);
-        assertThat(source.getVersionedQuery(), is(CYPHER_VERSION +
+        assertThat(source.renderVersionedQuery(), is(CYPHER_VERSION +
                 "MATCH (report:Report {source: $source}) " +
                 "WHERE report.title IS NOT NULL " +
                 "RETURN report.citation as study_citation, " +
@@ -205,7 +205,7 @@ public class ReportControllerTest extends Neo4jTestBase {
     @Test
     public void studies() throws IOException {
         CypherQuery source = new ReportController().studies(null, null);
-        assertThat(source.getVersionedQuery(), is(CYPHER_VERSION +
+        assertThat(source.renderVersionedQuery(), is(CYPHER_VERSION +
                 "MATCH (report:Report) " +
                 "WHERE report.title IS NOT NULL " +
                 "RETURN report.citation as study_citation, " +

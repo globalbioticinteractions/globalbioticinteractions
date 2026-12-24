@@ -47,6 +47,10 @@ public class CypherQuery {
     }
 
     public String getQuery() {
+        return query;
+    }
+
+    public String renderQuery() {
         return (LIMIT_PATTERN.matcher(query).matches()
                 ? query : appendOffsetAndLimit())
                 .replaceAll("\\s+", " ");
@@ -56,8 +60,8 @@ public class CypherQuery {
         return query + " SKIP " + offset + " LIMIT " + limit;
     }
 
-    public String getVersionedQuery() {
-        return ("CYPHER " + version + " " + StringUtils.trim(getQuery()));
+    public String renderVersionedQuery() {
+        return ("CYPHER " + version + " " + StringUtils.trim(renderQuery()));
     }
 
     public String getVersion() {

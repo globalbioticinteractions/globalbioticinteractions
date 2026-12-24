@@ -14,14 +14,14 @@ public class CypherHttpMessageConverterTest {
     public void optimizeQuerySVG() {
         CypherQuery cypherQuery = CypherHttpMessageConverter
                 .optimizeQueryForType(new CypherQuery("bla bal limit 10"), new ResultFormatterSVG());
-        assertThat(cypherQuery.getQuery(), Is.is ("bla bal limit 1"));
+        assertThat(cypherQuery.renderQuery(), Is.is ("bla bal limit 1"));
     }
 
     @Test
     public void optimizeQuerySVG2() {
         CypherQuery cypherQuery = CypherHttpMessageConverter
                 .optimizeQueryForType(new CypherQuery("bla bal LIMIT 10"), new ResultFormatterSVG());
-        assertThat(cypherQuery.getQuery(), Is.is ("bla bal LIMIT 1"));
+        assertThat(cypherQuery.renderQuery(), Is.is ("bla bal LIMIT 1"));
     }
 
     @Test
@@ -35,7 +35,7 @@ public class CypherHttpMessageConverterTest {
         nonSvg.forEach(x -> {
             CypherQuery cypherQuery = CypherHttpMessageConverter
                     .optimizeQueryForType(new CypherQuery("bla bal LIMIT 10"), new ResultFormatterFactory().create(x));
-            assertThat(cypherQuery.getQuery(), Is.is ("bla bal LIMIT 10"));
+            assertThat(cypherQuery.renderQuery(), Is.is ("bla bal LIMIT 10"));
         });
     }
 

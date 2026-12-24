@@ -34,7 +34,7 @@ public class Neo4jTestBase {
             }
 
         };
-        neo4j.defaultDatabaseService().executeTransactionally(query.getVersionedQuery(), params);
+        neo4j.defaultDatabaseService().executeTransactionally(query.renderVersionedQuery(), params);
     }
 
 }

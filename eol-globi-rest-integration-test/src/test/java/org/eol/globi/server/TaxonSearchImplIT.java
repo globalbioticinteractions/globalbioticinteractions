@@ -92,7 +92,7 @@ public class TaxonSearchImplIT extends ITBase {
         //CypherTestUtil.validate(cypherQuery, neo4j.getGraphDatabaseService());
 
         String response = new CypherQueryExecutorHTTP(cypherQuery).execute(request);
-        assertThat(cypherQuery.getQuery(), StringContains.containsString("LIMIT 10"));
+        assertThat(cypherQuery.renderQuery(), StringContains.containsString("LIMIT 10"));
         assertThat(response, StringContains.containsString("taxon_external_id"));
         assertThat(response, StringContains.containsString("taxon_name"));
     }

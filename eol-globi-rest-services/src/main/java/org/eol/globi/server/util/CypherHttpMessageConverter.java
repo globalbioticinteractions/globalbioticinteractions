@@ -81,10 +81,10 @@ public class CypherHttpMessageConverter extends AbstractHttpMessageConverter<Cyp
         return cypherQuery;
     }
 
-    private static CypherQuery attemptQueryRewrite(CypherQuery cypherQuery, String limit_) {
-        if (StringUtils.contains(cypherQuery.getQuery(), limit_)) {
-            String[] queryParts = StringUtils.splitByWholeSeparator(cypherQuery.getQuery(), limit_);
-            cypherQuery = new CypherQuery(queryParts[0] + limit_ + "1", cypherQuery.getParams());
+    private static CypherQuery attemptQueryRewrite(CypherQuery cypherQuery, String limitKeyWord) {
+        if (StringUtils.contains(cypherQuery.renderQuery(), limitKeyWord)) {
+            String[] queryParts = StringUtils.splitByWholeSeparator(cypherQuery.renderQuery(), limitKeyWord);
+            cypherQuery = new CypherQuery(queryParts[0] + limitKeyWord + "1", cypherQuery.getParams());
         }
         return cypherQuery;
     }

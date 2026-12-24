@@ -1,6 +1,5 @@
 package org.eol.globi.server;
 
-import org.eol.globi.domain.PropertyAndValueDictionary;
 import org.eol.globi.server.util.RequestHelper;
 import org.eol.globi.util.CypherQuery;
 import org.eol.globi.util.CypherUtil;
@@ -29,7 +28,7 @@ public class InteractionController {
     @ResponseBody
     protected String atLeastOneInteraction(HttpServletRequest request) throws IOException {
         // see https://github.com/globalbioticinteractions/globalbioticinteractions/issues/401
-        Map parameterMap = getParamMap(request);
+        Map parameterMap = request.getParameterMap();
         CypherQuery query = CypherQueryBuilder
                 .buildInteractionQuery(
                         parameterMap,
@@ -48,8 +47,7 @@ public class InteractionController {
     @RequestMapping(value = "/interaction", method = {RequestMethod.GET})
     @ResponseBody
     protected CypherQuery findInteractions(HttpServletRequest request) {
-        Map parameterMap = getParamMap(request);
-        return findInteractions(request, parameterMap);
+        return findInteractions(request, request.getParameterMap());
     }
 
     private static CypherQuery findInteractions(HttpServletRequest request, Map parameterMap) {
@@ -61,20 +59,16 @@ public class InteractionController {
     @ResponseBody
     protected CypherQuery findInteractionsAsCSV(HttpServletRequest request, @PathVariable("extension") String extension) {
         TreeMap<String, String[]> modifiedParameters = new TreeMap<String, String[]>() {{
-            putAll(getParamMap(request));
+            putAll(request.getParameterMap());
             put("type", new String[]{extension});
         }};
         return findInteractions(request, modifiedParameters);
     }
 
-    public static Map getParamMap(HttpServletRequest request) {
-        return request.getParameterMap();
-    }
-
     @RequestMapping(value = "/taxon", method = RequestMethod.GET, headers = "content-type=*/*")
     @ResponseBody
     public CypherQuery findDistinctTaxa(HttpServletRequest request) throws IOException {
-        CypherQuery query = CypherQueryBuilder.createDistinctTaxaInLocationQuery((Map<String, String[]>) getParamMap(request));
+        CypherQuery query = CypherQueryBuilder.createDistinctTaxaInLocationQuery((Map<String, String[]>) request.getParameterMap());
         return CypherQueryBuilder.createPagedQuery(request, query);
     }
 
@@ -94,7 +88,8 @@ public class InteractionController {
                                         @PathVariable("interactionType") String interactionType,
                                         @PathVariable("targetTaxonName") String targetTaxonName)
             throws IOException {
-        Map parameterMap = request == null ? null : getParamMap(request);
+        Map parameterMap;
+        parameterMap = request == null ? null : request.getParameterMap();
         CypherQuery query = createQuery(sourceTaxonName, interactionType, targetTaxonName, parameterMap);
         return CypherQueryBuilder.createPagedQuery(request, query);
     }

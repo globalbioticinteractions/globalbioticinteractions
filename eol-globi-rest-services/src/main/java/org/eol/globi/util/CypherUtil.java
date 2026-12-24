@@ -55,7 +55,7 @@ public class CypherUtil {
         req.set("statements", statements);
 
         ObjectNode statementObj = objectMapper.createObjectNode();
-        statementObj.put("statement", StringEscapeUtils.escapeJava(cypherQuery.getVersionedQuery()));
+        statementObj.put("statement", StringEscapeUtils.escapeJava(cypherQuery.renderVersionedQuery()));
         statements.add(statementObj);
 
 
@@ -78,11 +78,11 @@ public class CypherUtil {
     }
 
     private static void logQuery(CypherQuery query, String status) {
-        LOG.info(status + " query: [" + query.getVersionedQuery() + "] with params [" + query.getParams() + "]");
+        LOG.info(status + " query: [" + query.renderVersionedQuery() + "] with params [" + query.getParams() + "]");
     }
 
     private static void logSlowQuery(CypherQuery query, String status) {
-        LOG.warn(status + " query: [" + query.getVersionedQuery() + "] with params [" + query.getParams() + "]");
+        LOG.warn(status + " query: [" + query.renderVersionedQuery() + "] with params [" + query.getParams() + "]");
     }
 
     public static HttpResponse execute(CypherQuery cypherQuery) throws IOException {
